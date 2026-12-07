@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#151917">
+  <meta name="description" content="Стокдекор — декоративные покрытия и эффекты San Marco, материалы и нанесение в Москве. Шоурум в Artplay, колеровка, работа мастеров.">
+  <title>Стокдекор — декоративные покрытия</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">К содержанию</a>
+
+  <header class="site-header" data-header>
+    <div class="header-inner container">
+      <a class="brand pressable" href="#/" aria-label="Стокдекор, на главную">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-name">Стокдекор</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Основная навигация">
+        <a class="nav-link pressable" href="#/effects" data-nav="effects">Эффекты</a>
+        <a class="nav-link pressable" href="#/catalog" data-nav="catalog">Материалы</a>
+        <a class="nav-link pressable" href="#/showroom" data-nav="showroom">Шоурум</a>
+        <a class="nav-link pressable" href="#/showroom#process" data-nav="process">Как работаем</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-phone pressable" href="tel:+74951092977">+7 495 109-29-77</a>
+        <a class="button button--accent button--sm pressable" href="tel:+74951092977">Позвонить</a>
+        <button class="menu-toggle pressable" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu-panel" id="mobile-menu" data-menu-panel aria-hidden="true" inert>
+    <div class="menu-panel__grabber" aria-hidden="true"></div>
+    <nav class="menu-panel__nav" aria-label="Мобильная навигация">
+      <a class="pressable" href="#/effects">Эффекты</a>
+      <a class="pressable" href="#/catalog">Материалы</a>
+      <a class="pressable" href="#/showroom">Шоурум</a>
+      <a class="pressable" href="#/showroom#process">Как работаем</a>
+    </nav>
+    <div class="menu-panel__foot">
+      <a class="button button--accent pressable" href="tel:+74951092977">Позвонить</a>
+      <span>Ежедневно, 10:00–18:30</span>
+    </div>
+  </div>
+  <div class="menu-scrim" data-menu-scrim hidden></div>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand pressable" href="#/">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="brand-name">Стокдекор</span>
+        </a>
+        <p>Поверхности с характером.<br>Материалы для тех, кто смотрит глубже.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Разделы</h2>
+        <a class="pressable" href="#/effects">Эффекты</a>
+        <a class="pressable" href="#/catalog">Материалы</a>
+        <a class="pressable" href="#/showroom">Шоурум</a>
+      </div>
+      <div class="footer-col">
+        <h2>Контакты</h2>
+        <a class="pressable" href="tel:+74951092977">+7 495 109-29-77</a>
+        <a class="pressable" href="tel:+79252895583">+7 925 289-55-83</a>
+        <span>Москва, Artplay<br>ул. Нижняя Сыромятническая, 10, стр. 9<br>помещения 321 и 344</span>
+      </div>
+      <div class="footer-col">
+        <h2>Режим работы</h2>
+        <span>Каждый день<br>10:00–18:30<br>Без перерыва, без записи</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© Стокдекор</span>
+      <span>Демонстрационная версия: цены и фактуры требуют подтверждения владельцем</span>
+    </div>
+  </footer>
+
+  <div class="sheet-scrim" data-sheet-scrim hidden></div>
+  <aside class="quick-sheet" data-quick-sheet aria-hidden="true" inert aria-label="Быстрый просмотр товара">
+    <div class="quick-sheet__grabber" aria-hidden="true"></div>
+    <button class="quick-sheet__close pressable" type="button" data-sheet-close aria-label="Закрыть">×</button>
+    <div class="quick-sheet__body" data-sheet-body></div>
+  </aside>
+
+  <a class="mobile-call pressable" href="tel:+74951092977" aria-label="Позвонить в Стокдекор">
+    <span class="mobile-call__icon" aria-hidden="true">✦</span><span>Позвонить</span>
+  </a>
+
+  <script src="data.js"></script>
+  <script src="motion.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,764 @@
+/* =========================================================
+   Стокдекор — новая_light-галерея
+   ========================================================= */
+
+(() => {
+  const app = document.getElementById('app');
+  const header = document.querySelector('[data-header]');
+  const menuPanel = document.querySelector('[data-menu-panel]');
+  const menuScrim = document.querySelector('[data-menu-scrim]');
+  const menuToggle = document.querySelector('.menu-toggle');
+  const sheet = document.querySelector('[data-quick-sheet]');
+  const sheetScrim = document.querySelector('[data-sheet-scrim]');
+  const sheetBody = document.querySelector('[data-sheet-body]');
+  const sheetClose = document.querySelector('[data-sheet-close]');
+
+  const rub = (v) => new Intl.NumberFormat('ru-RU').format(Number(v) || 0) + ' ₽';
+  const plural = (n, one, few, many) => {
+    const mod10 = n % 10, mod100 = n % 100;
+    if (mod10 === 1 && mod100 !== 11) return one;
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return few;
+    return many;
+  };
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const cut = (s, n = 150) => s.length > n ? s.slice(0, n).trimEnd() + '…' : s;
+  const tidy = (s) => String(s || '')
+    .replace(/водой на (\d+\s*[-–]\s*\d+)\s*%\s*водой/gi, 'водой на $1%')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const productImage = (p) => `assets/products/${p.slug}.webp`;
+
+  const categories = ['all', ...new Set(products.map((p) => p.category))];
+  const families = ['all', ...new Set(effects.map((e) => e.family))];
+  const productBySlug = (slug) => products.find((p) => p.slug === slug);
+  const effectById = (id) => effects.find((e) => e.id === id || e.number === id);
+
+  let revealObserver = null;
+  let menuDrag = null;
+  let sheetDrag = null;
+  let lastFocused = null;
+  let effectLimit = 18;
+
+  const button = (label, href, extra = '') => `<a class="button pressable ${extra}" href="${href}">${label}</a>`;
+
+  const sectionHead = (index, eyebrow, title, lead, link) => `
+    <div class="section-head reveal">
+      <div class="section-head__text">
+        <p class="eyebrow"><span class="index">${index}</span> &nbsp; ${esc(eyebrow)}</p>
+        <h2 class="h2">${esc(title)}</h2>
+        <p class="lead">${esc(lead)}</p>
+      </div>
+      ${link || ''}
+    </div>`;
+
+  const productCard = (p, level = 3) => `
+    <article class="card product-card reveal">
+      <div class="card__media"><img src="${productImage(p)}" alt="${esc(p.name)}" loading="lazy" decoding="async"></div>
+      <div class="card__body">
+        <span class="card__kicker">${esc(p.category)} · San Marco</span>
+        <h${level} class="card__title"><a href="#/product/${encodeURIComponent(p.slug)}">${esc(p.name)}</a></h${level}>
+        <p class="card__copy">${esc(cut(p.description, 130))}</p>
+        <div class="feature-tags">${p.features.slice(0, 3).map((f) => `<span>${esc(cut(f, 34))}</span>`).join('')}</div>
+        <div class="card__foot">
+          <span class="price">от ${rub(p.priceFrom)}</span>
+          <button class="text-link pressable" type="button" data-quick="${esc(p.slug)}">Подробнее <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </article>`;
+
+  const effectCard = (e, level = 3, eager = false) => `
+    <a class="card reveal" href="#/effect/${encodeURIComponent(e.id)}">
+      <div class="card__media"><img src="${e.mainLocal}" alt="${esc(e.title)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async"></div>
+      <div class="card__body">
+        <span class="card__kicker">№${esc(e.number)} · ${esc(e.family)}</span>
+        <h${level} class="card__title">${esc(e.title)}</h${level}>
+        <p class="card__copy">${esc(cut(e.intro, 110))}</p>
+        <div class="card__foot">
+          <span class="note">${e.steps.length} этапа · ${e.tools.length} инструментов</span>
+          <span class="card__arrow" aria-hidden="true">→</span>
+        </div>
+      </div>
+    </a>`;
+
+  const processSteps = [
+    ['Звонок', 'Обсуждаем задачу, площадь и характер помещения. Договариваемся о выезде.'],
+    ['Выезд и замер', 'Смотрим основание, оцениваем освещение и делаем замеры.'],
+    ['Расчёт', 'Считаем материалы и работы, называем стоимость до начала.'],
+    ['Согласование', 'Утверждаем решение, цвет и технологию. Оформляем договор.'],
+    ['Подготовка', 'При необходимости выравниваем и грутуем основание.'],
+    ['Нанесение', 'Свои мастера наносят покрытие по технологической карте.'],
+    ['Финиш', 'Защита лаком или воском, приёмка и рекомендации по уходу.']
+  ];
+
+  const processSection = () => `
+    <section class="section process" id="process" data-process>
+      <div class="container">
+        ${sectionHead('04', 'Процесс', 'Как проходит работа', 'От первого звонка до готовой поверхности — понятная последовательность без сюрпризов.', '<span class="note">Тяните горизонтально →</span>')}
+      </div>
+      <div class="process-viewport" data-process-viewport>
+        <div class="process-track" data-process-track>
+          ${processSteps.map(([title, copy], i) => `
+            <article class="process-step">
+              <span class="process-step__num">${String(i + 1).padStart(2, '0')}</span>
+              <h3>${esc(title)}</h3>
+              <p>${esc(copy)}</p>
+            </article>`).join('')}
+        </div>
+      </div>
+      <div class="container">
+        <div class="process-bar">
+          <div class="process-bar__track"><div class="process-bar__fill" data-process-fill></div></div>
+          <span class="process-bar__count" data-process-count>01 / 07</span>
+        </div>
+      </div>
+    </section>`;
+
+  const showroomPanel = () => `
+    <div class="showroom-panel reveal">
+      <div>
+        <p class="eyebrow">Шоурум · можно приехать без записи</p>
+        <h2 class="h2">Приезжайте, потрогайте фактуры</h2>
+        <p class="showroom-address">Москва, ул. Нижняя Сыромятническая, 10, стр. 9<br>Центр дизайна Artplay, помещения 321 и 344</p>
+        <ul class="info-list">
+          <li>Выкрасы и образцы поверхностей — можно посмотреть и потрогать</li>
+          <li>Подбор покрытия и цвета, колеровка на месте</li>
+          <li>Покупка материалов и самовывоз, помощь с доставкой на объект</li>
+          <li>Каждый день с 10:00 до 18:30, без обеденного перерыва</li>
+        </ul>
+        <div class="showroom-actions">
+          ${button('Позвонить', 'tel:+74951092977', 'button--accent')}
+          <a class="button pressable" href="https://yandex.ru/maps/org/stokdekor/123768342778/" target="_blank" rel="noopener noreferrer">Построить маршрут</a>
+        </div>
+      </div>
+      <div class="map-card" role="img" aria-label="Схематичная карта: центр дизайна Artplay, Москва">
+        <span class="map-card__text">Artplay · помещения 321 и 344<br>Точная карта откроется по кнопке маршрута</span>
+      </div>
+    </div>`;
+
+  /* ---------------- Страницы ---------------- */
+
+  function home() {
+    const collectionIds = [
+      'sm-389-389-art-beton',
+      'sm-385-385-travertino',
+      'sm-379-379-stucco-veneziano',
+      'sm-392-392-rustik',
+      'sm-378-378-sabbia-di-luna',
+      'sm-347-347-seta-argento',
+      'sm-301-dekorativniy-effekt-301-intonachino-minerale-t511-velature-a642-70',
+      'sm-365-365-alcantara',
+      'sm-390-390'
+    ];
+    const collection = collectionIds.map(effectById).filter(Boolean);
+    const hero = collection[0] || effects[0];
+    const picks = effects.slice(1, 7);
+    const works = [effects[8], effects[9], effects[10]].filter(Boolean);
+
+    return `
+      <section class="container hero hero--collection" data-hero>
+        <div class="hero__copy">
+          <p class="eyebrow">Стокдекор · Москва, Artplay</p>
+          <h1 class="display">Поверхности<br>с характером</h1>
+          <p class="lead">Подберём фактуру и цвет под ваш интерьер, покажем выкрасы в Artplay и рассчитаем систему материалов.</p>
+          <div class="hero__actions">
+            ${button('Подобрать покрытие', '#/effects', 'button--accent')}
+            ${button('Приехать за образцами', '#/showroom')}
+          </div>
+          <div class="hero__meta">
+            <span>Образцы можно потрогать и забрать с собой</span>
+            <span>Колеровка, расчёт и нанесение в Москве</span>
+            <span>Своими мастерами · по технологической карте</span>
+          </div>
+          <div class="hero__proof"><span class="hero__proof-dot"></span><span>Живая коллекция фактур</span><span class="hero__proof-line"></span><span>Artplay, Москва</span></div>
+          <div class="hero__categories" aria-label="Быстрый выбор характера фактуры">
+            <span class="hero__categories-label">Искать по характеру</span>
+            <a class="hero__category pressable" href="#/effects?search=бетон">Бетон</a>
+            <a class="hero__category pressable" href="#/effects?search=травертин">Травертин</a>
+            <a class="hero__category pressable" href="#/effects?search=венецианская">Венецианская</a>
+            <a class="hero__category pressable" href="#/effects?search=металл">Металл</a>
+          </div>
+        </div>
+        <div class="hero__stage collection-stage" data-collection>
+          <div class="collection-backdrop collection-backdrop--a" data-collection-backdrop-a aria-hidden="true"></div>
+          <div class="collection-backdrop collection-backdrop--b" data-collection-backdrop-b aria-hidden="true"></div>
+          <div class="collection-stage__topline"><span>Коллекция покрытий</span><span>Свет меняет поверхность</span></div>
+          <div class="collection-viewport" data-collection-viewport tabindex="0" aria-label="Коллекция фактур. Проведите вверх или вниз">
+            <div class="collection-track" data-collection-track>
+              ${collection.map((e, i) => `<a class="collection-card ${i === 0 ? 'is-active' : ''}" data-collection-card data-index="${i}" data-effect-id="${esc(e.id)}" data-texture="${esc(e.mainLocal)}" data-interior="${esc(e.interiorLocal?.[0] || e.mainLocal)}" href="#/effect/${encodeURIComponent(e.id)}" aria-label="Открыть ${esc(e.title)}">
+                <img src="${e.mainLocal}" alt="${esc(e.title)}" ${i < 3 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
+                <span class="collection-card__shade"></span><span class="collection-card__label">${esc(e.title)}</span>
+              </a>`).join('')}
+            </div>
+          </div>
+          <div class="collection-caption" aria-live="polite">
+            <div><span class="collection-caption__kicker" data-collection-family>${esc(hero.family)}</span><strong data-collection-title>${esc(hero.title)}</strong></div>
+            <span class="collection-caption__hint">Проведите или используйте стрелки</span>
+          </div>
+          <div class="collection-controls" aria-label="Управление коллекцией">
+            <div class="collection-modes" role="group" aria-label="Режим просмотра">
+              <button type="button" class="collection-mode is-active pressable" data-collection-mode="texture" aria-pressed="true">Фактура</button>
+              <button type="button" class="collection-mode pressable" data-collection-mode="interior" aria-pressed="false">В интерьере</button>
+            </div>
+            <div class="collection-arrows"><button type="button" class="collection-control pressable" data-collection-prev aria-label="Предыдущая фактура">↑</button><button type="button" class="collection-control pressable" data-collection-next aria-label="Следующая фактура">↓</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="effects">
+        <div class="container">
+          ${sectionHead('01', 'Эффекты', 'Фактуры, которые работают на интерьер', 'Каждая карточка — готовая система: материалы, инструменты и последовательность нанесения.',
+            `<a class="text-link pressable" href="#/effects">Все эффекты <span aria-hidden="true">→</span></a>`)}
+          ${works.length ? `<div class="grid-3">${works.map((e, i) => effectCard(e, 3, i === 0)).join('')}</div>` : ''}
+        </div>
+      </section>
+
+      ${processSection()}
+
+      <section class="section section--tight">
+        <div class="container">
+          ${sectionHead('05', 'Материалы', 'Товары в шоуруме', 'Краски, грунты, декоративные штукатурки и защитные составы — можно посмотреть, потрогать и заколеровать на месте.',
+            `<a class="text-link pressable" href="#/catalog">Весь каталог <span aria-hidden="true">→</span></a>`)}
+          <div class="grid-4">${products.slice(0, 4).map((p) => productCard(p, 3)).join('')}</div>
+        </div>
+      </section>
+
+      <section class="section section--tight">
+        <div class="container">
+          ${sectionHead('06', 'Подборка', 'Начать с этих эффектов', 'Шесть направлений с разной фактурой и характером поверхности.',
+            `<a class="text-link pressable" href="#/effects">Смотреть каталог <span aria-hidden="true">→</span></a>`)}
+          <div class="grid-3">${picks.map((e) => effectCard(e, 3)).join('')}</div>
+        </div>
+      </section>
+
+      <section class="section section--tight"><div class="container">${showroomPanel()}</div></section>`;
+  }
+
+  function catalog() {
+    return `
+      <section class="page-head"><div class="container">
+        <p class="eyebrow">Каталог · ${products.length} позиций</p>
+        <h1 class="display">Материалы</h1>
+        <p class="lead">Товары, которые можно купить в шоуруме. Цены и фасовки из приложенного каталога — уточняйте при звонке.</p>
+      </div></section>
+      <section class="container grid-section">
+        <div class="toolbar">
+          <label class="search"><input type="search" data-product-search placeholder="Найти по названию или эффекту" aria-label="Поиск по материалам"></label>
+          <div class="chips" data-product-filters>${categories.map((c) => `<button class="chip pressable ${c === 'all' ? 'is-active' : ''}" type="button" data-category="${esc(c)}">${c === 'all' ? 'Все' : esc(c)}</button>`).join('')}</div>
+          <span class="result-count" data-product-count></span>
+        </div>
+        <div class="grid-4" data-product-grid></div>
+      </section>`;
+  }
+
+  function effectsPage(initialSearch = '') {
+    return `
+      <section class="page-head"><div class="container">
+        <p class="eyebrow">Каталог эффектов · ${effects.length} вариантов</p>
+        <h1 class="display">Декоративные покрытия</h1>
+        <p class="lead">Фактура, система материалов и технологическая карта для каждого эффекта. Материалы со ссылкой ведут на карточки товаров Стокдекора.</p>
+      </div></section>
+      <section class="container grid-section">
+        <div class="toolbar">
+          <label class="search"><input type="search" data-effect-search value="${esc(initialSearch)}" placeholder="Найти по названию или эффекту" aria-label="Поиск по эффектам"></label>
+          <div class="chips" data-effect-filters>${families.map((f) => `<button class="chip pressable ${f === 'all' ? 'is-active' : ''}" type="button" data-family="${esc(f)}">${f === 'all' ? 'Все' : esc(f)}</button>`).join('')}</div>
+          <span class="result-count" data-effect-count></span>
+        </div>
+        <div class="grid-3" data-effect-grid></div>
+        <div class="toolbar" data-effect-more-wrap hidden><button class="button pressable" type="button" data-effect-more>Показать ещё</button></div>
+      </section>`;
+  }
+
+  function productDetail(slug) {
+    const p = productBySlug(slug);
+    if (!p) return notFound();
+    return `
+      <section class="detail-head"><div class="container">
+        <nav class="breadcrumbs" aria-label="Навигация"><a href="#/">Главная</a><span>/</span><a href="#/catalog">Материалы</a><span>/</span><span>${esc(p.name)}</span></nav>
+      </div></section>
+      <section class="container detail-layout">
+        <div class="detail-visual reveal"><img src="${productImage(p)}" alt="${esc(p.name)}" decoding="async"></div>
+        <div class="reveal">
+          <p class="detail-kicker">${esc(p.category)} · San Marco</p>
+          <h1 class="detail-title">${esc(p.name)}</h1>
+          <p class="detail-copy">${esc(p.description)}</p>
+          <div class="price-block"><strong>от ${rub(p.priceFrom)}</strong><span class="note">цена уточняется при заказе</span></div>
+          <table class="price-table"><tbody>${p.prices.map((x) => `<tr><td>${esc(x.pack)}</td><td>${rub(x.price)}</td></tr>`).join('')}</tbody></table>
+          <ul class="feature-list">${p.features.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
+          <ul class="spec-list">
+            <li><span>Расход</span><span>${esc(p.consumption || 'уточняется')}</span></li>
+            <li><span>Категория</span><span>${esc(p.category)}</span></li>
+            <li><span>Фасовка</span><span>${p.packaging ? p.packaging.join(', ') : p.prices.map((x) => x.pack).join(', ')}</span></li>
+          </ul>
+          <div class="detail-actions">${button('Позвонить', 'tel:+74951092977', 'button--accent')}${button('Приехать в шоурум', '#/showroom')}</div>
+          <p class="disclaimer">Цены, фасовки и характеристики перенесены из приложенного каталога Стокдекора. Перед публикацией подтвердите их по официальной документации.</p>
+        </div>
+      </section>`;
+  }
+
+  function effectDetail(id) {
+    const e = effectById(id);
+    if (!e) return notFound();
+    const related = effects.filter((x) => x.family === e.family && x.id !== e.id).slice(0, 3);
+
+    return `
+      <section class="detail-head"><div class="container">
+        <nav class="breadcrumbs" aria-label="Навигация"><a href="#/">Главная</a><span>/</span><a href="#/effects">Эффекты</a><span>/</span><span>${esc(e.title)}</span></nav>
+      </div></section>
+      <section class="container detail-layout">
+        <div class="reveal">
+          <div class="detail-visual"><img src="${e.mainLocal}" alt="${esc(e.title)}" decoding="async"></div>
+          ${e.interiorLocal.length ? `<div class="interior-grid">${e.interiorLocal.map((src, i) => `<img src="${src}" alt="${esc(e.title)} в интерьере ${i + 1}" loading="lazy" decoding="async">`).join('')}</div>` : ''}
+        </div>
+        <div class="reveal">
+          <p class="detail-kicker">№${esc(e.number)} · ${esc(e.family)}</p>
+          <h1 class="detail-title">${esc(e.title)}</h1>
+          <p class="lead">${esc(e.intro)}</p>
+          <div class="tools-row">${e.tools.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
+          <div class="detail-actions">${button('Позвонить', 'tel:+74951092977', 'button--accent')}${button('Приехать в шоурум', '#/showroom')}</div>
+
+          <div class="tech-map">
+            <p class="eyebrow">Технологическая карта</p>
+            ${e.steps.map((s, i) => `
+              <div class="tech-step">
+                <span class="tech-step__num">${String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <p>${esc(tidy(s.text))}</p>
+                  ${s.materialSlug
+                    ? `<a class="material-link pressable" href="#/product/${encodeURIComponent(s.materialSlug)}">${esc(s.materialName || 'Материал')}</a>`
+                    : s.materialName ? `<span class="material-plain">${esc(s.materialName)} · уточните в шоуруме</span>` : ''}
+                </div>
+              </div>`).join('')}
+          </div>
+          <p class="disclaimer">Описание и техкарта адаптированы для Стокдекора на основе открытого каталога San Marco. Наличие материалов и точные расходы уточняйте в шоуруме.</p>
+        </div>
+      </section>
+      ${related.length ? `<section class="section section--tight"><div class="container">
+        ${sectionHead('', 'Похожие', 'Другие эффекты этой группы', 'Тот же характер поверхности — другие решения.', '')}
+        <div class="grid-3">${related.map((r) => effectCard(r, 3)).join('')}</div>
+      </div></section>` : ''}`;
+  }
+
+  function showroom() {
+    return `
+      <section class="page-head"><div class="container">
+        <p class="eyebrow">Контакты · Artplay</p>
+        <h1 class="display">Шоурум</h1>
+        <p class="lead">Приезжайте без записи: посмотрите образцы, выберите цвет, закажите колеровку и обсудите ремонт с нашими мастерами.</p>
+      </div></section>
+      <section class="section section--tight"><div class="container">${showroomPanel()}</div></section>
+      ${processSection()}`;
+  }
+
+  function notFound() {
+    return `<section class="page-head"><div class="container">
+      <p class="eyebrow">404</p><h1 class="display">Страница не найдена</h1>
+      <p class="lead">Возможно, ссылка устарела. Вернитесь на главную или откройте каталог.</p>
+      <div class="detail-actions">${button('На главную', '#/')}${button('Каталог', '#/catalog')}</div>
+    </div></section>`;
+  }
+
+  /* ---------------- Роутинг ---------------- */
+
+  function parseRoute() {
+    const raw = location.hash.replace(/^#/, '');
+    const [pathAndQuery, anchor] = raw.split('#');
+    const [pathPart, queryString = ''] = pathAndQuery.split('?');
+    const parts = pathPart.split('/').filter(Boolean);
+    const query = new URLSearchParams(queryString);
+    return { name: parts[0] || 'home', param: parts[1] || '', anchor: anchor || '', search: query.get('search') || '' };
+  }
+
+  function render() {
+    const { name, param, anchor, search } = parseRoute();
+    let html, title = 'Стокдекор — декоративные покрытия';
+    switch (name) {
+      case 'catalog': html = catalog(); title = 'Материалы — Стокдекор'; break;
+      case 'product': html = productDetail(decodeURIComponent(param)); title = 'Материал — Стокдекор'; break;
+      case 'effects': case 'solutions': html = effectsPage(search); title = 'Эффекты — Стокдекор'; break;
+      case 'effect': case 'solution': html = effectDetail(decodeURIComponent(param)); title = 'Эффект — Стокдекор'; break;
+      case 'showroom': html = showroom(); title = 'Шоурум — Стокдекор'; break;
+      default: html = home();
+    }
+    app.innerHTML = html;
+    document.title = title;
+    app.classList.remove('route-ready');
+    requestAnimationFrame(() => app.classList.add('route-ready'));
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    bindPage(name);
+    updateNav(name);
+    closeMenu(true);
+    closeSheet(true);
+    if (anchor) requestAnimationFrame(() => {
+      const target = document.getElementById(anchor);
+      if (target) target.scrollIntoView({ behavior: Motion.prefersReduced() ? 'auto' : 'smooth', block: 'start' });
+    });
+  }
+
+  function updateNav(name) {
+    const key = name === 'effect' || name === 'solution' ? 'effects' : name === 'product' ? 'catalog' : name;
+    document.querySelectorAll('[data-nav]').forEach((link) => link.classList.toggle('is-active', link.dataset.nav === key));
+  }
+
+  /* ---------------- Привязки ---------------- */
+
+  function bindPage(name) {
+    bindReveal();
+    if (name === 'home' || name === 'showroom') {
+      const hero = app.querySelector('[data-hero]');
+      if (hero) { bindHero(hero); bindCollection(hero); }
+      const process = app.querySelector('[data-process]');
+      if (process) bindProcess(process);
+    }
+    if (name === 'catalog') bindCatalog();
+    if (name === 'effects' || name === 'solutions') bindEffects();
+    app.querySelectorAll('[data-quick]').forEach((b) => b.addEventListener('click', () => openSheet(b.dataset.quick)));
+  }
+
+  function bindReveal() {
+    if (revealObserver) revealObserver.disconnect();
+    const nodes = [...app.querySelectorAll('.reveal')];
+    if (!('IntersectionObserver' in window) || Motion.prefersReduced()) { nodes.forEach((n) => n.classList.add('is-inview')); return; }
+    revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { entry.target.classList.add('is-inview'); revealObserver.unobserve(entry.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+    nodes.forEach((n) => revealObserver.observe(n));
+  }
+
+  function bindHero(hero) {
+    const media = hero.querySelector('[data-hero-media]');
+    const lens = hero.querySelector('[data-lens]');
+    const hint = hero.querySelector('[data-hero-hint]');
+    const img = media?.querySelector('img');
+    if (!media || !lens || Motion.prefersReduced() || window.matchMedia('(hover: none)').matches) { if (hint) hint.textContent = ''; return; }
+    const zoom = 1.85;
+    let frame = 0, last = null;
+
+    function update() {
+      frame = 0;
+      if (!last) return;
+      const e = last;
+      const r = media.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      if (x < 0 || y < 0 || x > r.width || y > r.height) { lens.classList.remove('is-visible'); return; }
+      const size = lens.offsetWidth || 210;
+      const iw = img?.naturalWidth || 1000, ih = img?.naturalHeight || 700;
+      const scale = Math.max(r.width / iw, r.height / ih);
+      const rw = iw * scale, rh = ih * scale;
+      const ox = (r.width - rw) / 2, oy = (r.height - rh) / 2;
+      lens.style.backgroundImage = `url("${img.src}")`;
+      lens.style.backgroundSize = `${rw * zoom}px ${rh * zoom}px`;
+      lens.style.backgroundPosition = `${size / 2 - (x - ox) * zoom}px ${size / 2 - (y - oy) * zoom}px`;
+      lens.style.transform = `translate3d(${x - size / 2}px, ${y - size / 2}px, 0)`;
+      lens.classList.add('is-visible');
+    }
+
+    media.addEventListener('pointermove', (e) => { last = e; if (!frame) frame = requestAnimationFrame(update); });
+    media.addEventListener('pointerleave', () => { lens.classList.remove('is-visible'); last = null; });
+  }
+
+  function bindCollection(hero) {
+    const root = hero.querySelector('[data-collection]');
+    const viewport = root?.querySelector('[data-collection-viewport]');
+    const track = root?.querySelector('[data-collection-track]');
+    const cards = [...(root?.querySelectorAll('[data-collection-card]') || [])];
+    const title = root?.querySelector('[data-collection-title]');
+    const family = root?.querySelector('[data-collection-family]');
+    const backdropA = root?.querySelector('[data-collection-backdrop-a]');
+    const backdropB = root?.querySelector('[data-collection-backdrop-b]');
+    const modeButtons = [...(root?.querySelectorAll('[data-collection-mode]') || [])];
+    if (!root || !viewport || !track || cards.length < 2) return;
+    let orbitPosition = 0;
+    let activeIndex = 0;
+    let mode = 'texture';
+    let backdropFront = true;
+    const count = cards.length;
+    const step = () => Math.max(1, viewport.clientHeight * 0.34);
+    const updateBackdrop = (card, immediate = false) => {
+      const src = mode === 'interior' ? card.dataset.interior : card.dataset.texture;
+      if (!src || !backdropA || !backdropB) return;
+      const front = backdropFront ? backdropA : backdropB;
+      const back = backdropFront ? backdropB : backdropA;
+      back.style.backgroundImage = `url("${src}")`;
+      back.classList.add('is-visible');
+      if (immediate) front.classList.remove('is-visible');
+      else front.classList.remove('is-visible');
+      backdropFront = !backdropFront;
+    };
+    const updateCaption = (index) => {
+      const target = cards[index];
+      const effect = target ? effectById(target.dataset.effectId) : null;
+      if (title) title.textContent = effect?.title || '';
+      if (family) family.textContent = effect?.family || '';
+      updateBackdrop(target, index === 0 && !backdropA.style.backgroundImage);
+    };
+    const update = (value) => {
+      orbitPosition = -value / step();
+      const radiusX = Math.min(viewport.clientWidth * .24, 145);
+      const radiusY = viewport.clientHeight * (viewport.clientWidth < 680 ? .37 : .43);
+      const radiusZ = Math.min(viewport.clientWidth * .3, 190);
+      let nearest = 0;
+      let nearestDistance = Infinity;
+      cards.forEach((card) => card.classList.remove('is-active'));
+      cards.forEach((card, i) => {
+        const angle = ((i - orbitPosition) / count) * Math.PI * 2;
+        const front = Math.cos(angle);
+        const x = Math.sin(angle) * radiusX;
+        const y = Math.sin(angle) * radiusY;
+        const z = front * radiusZ;
+        const depth = (front + 1) / 2;
+        const scale = .58 + depth * .42;
+        const distance = Math.abs(Math.atan2(Math.sin(angle), Math.cos(angle)));
+        if (distance < nearestDistance) { nearestDistance = distance; nearest = i; }
+        card.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateX(0deg) rotateY(0deg) rotateZ(${Math.sin(angle) * -2}deg) scale(${scale})`;
+        card.style.opacity = String(.12 + depth * .88);
+        card.style.zIndex = String(Math.round(100 + z));
+        card.style.filter = `saturate(${.58 + depth * .42}) blur(${Math.max(0, (1 - depth) * 1.5)}px)`;
+      });
+      cards[nearest]?.classList.add('is-active');
+      if (nearest !== activeIndex || !backdropA.style.backgroundImage) {
+        activeIndex = nearest;
+        updateCaption(activeIndex);
+      }
+    };
+    const drag = Motion.createDrag(viewport, {
+      axis: 'y', dimension: viewport.clientHeight, value: 0, min: -Infinity, max: Infinity,
+      snaps: [], onChange: update, momentumDamping: .86, response: .4
+    });
+    const go = (direction) => {
+      const target = -(orbitPosition + direction) * step();
+      drag.animateTo(target, direction > 0 ? -120 : 120);
+    };
+    root.querySelector('[data-collection-prev]')?.addEventListener('click', () => go(-1));
+    root.querySelector('[data-collection-next]')?.addEventListener('click', () => go(1));
+    modeButtons.forEach((button) => button.addEventListener('click', () => {
+      mode = button.dataset.collectionMode || 'texture';
+      modeButtons.forEach((item) => {
+        const active = item === button;
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+      cards.forEach((card) => {
+        const img = card.querySelector('img');
+        if (img) {
+          img.classList.add('is-changing');
+          img.src = mode === 'interior' ? card.dataset.interior : card.dataset.texture;
+          img.addEventListener('load', () => img.classList.remove('is-changing'), { once: true });
+        }
+      });
+      root.classList.add('is-mode-switching');
+      requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('is-mode-switching')));
+      updateCaption(activeIndex);
+    }));
+    viewport.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowRight') { event.preventDefault(); go(1); }
+      if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') { event.preventDefault(); go(-1); }
+    });
+    window.addEventListener('resize', () => drag.setBounds({ min: -Infinity, max: Infinity, snaps: [] }));
+    viewport.addEventListener('pointermove', (event) => {
+      if (event.pointerType === 'touch') return;
+      const rect = viewport.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      track.style.setProperty('--orbit-tilt-x', `${-y * 5}deg`);
+      track.style.setProperty('--orbit-tilt-y', `${x * 7}deg`);
+      root.style.setProperty('--light-x', `${50 + x * 28}%`);
+      root.style.setProperty('--light-y', `${36 + y * 24}%`);
+    });
+    viewport.addEventListener('pointerleave', () => {
+      track.style.setProperty('--orbit-tilt-x', '0deg');
+      track.style.setProperty('--orbit-tilt-y', '0deg');
+      root.style.setProperty('--light-x', '50%');
+      root.style.setProperty('--light-y', '34%');
+    });
+    update(0);
+  }
+
+  function bindProcess(section) {
+    const viewport = section.querySelector('[data-process-viewport]');
+    const track = section.querySelector('[data-process-track]');
+    const fill = section.querySelector('[data-process-fill]');
+    const counter = section.querySelector('[data-process-count]');
+    if (!viewport || !track) return;
+    let maxScroll = 0, snaps = [0];
+    const drag = Motion.createDrag(viewport, {
+      axis: 'x', dimension: viewport.clientWidth, min: 0, max: 0, snaps: [0],
+      onChange: (value) => {
+        track.style.transform = `translate3d(${value}px, 0, 0)`;
+        const progress = maxScroll ? Math.min(1, Math.abs(value) / maxScroll) : 0;
+        if (fill) fill.style.width = `${progress * 100}%`;
+        if (counter) {
+          let index = 0;
+          snaps.forEach((s, i) => { if (Math.abs(s - value) < Math.abs(snaps[index] - value)) index = i; });
+          counter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(snaps.length).padStart(2, '0')}`;
+        }
+      }
+    });
+    function measure() {
+      const style = getComputedStyle(viewport);
+      const available = viewport.clientWidth - (parseFloat(style.paddingLeft) || 0);
+      maxScroll = Math.max(0, track.scrollWidth - available);
+      snaps = [0, ...[...track.children].map((i) => -Math.min(i.offsetLeft, maxScroll))].filter((v, i, a) => a.indexOf(v) === i);
+      drag.setBounds({ min: -maxScroll, max: 0, snaps });
+      drag.animateTo(Math.max(-maxScroll, Math.min(0, drag.value)), 0);
+    }
+    measure();
+    window.addEventListener('resize', measure);
+  }
+
+  function bindCatalog() {
+    const search = app.querySelector('[data-product-search]');
+    const grid = app.querySelector('[data-product-grid]');
+    const count = app.querySelector('[data-product-count]');
+    if (!search || !grid) return;
+    let category = 'all';
+    function update() {
+      const term = search.value.trim().toLowerCase();
+      const shown = products.filter((p) => (category === 'all' || p.category === category) &&
+        `${p.name} ${p.category} ${p.features.join(' ')} ${p.description}`.toLowerCase().includes(term));
+      grid.innerHTML = shown.length ? shown.map((p) => productCard(p, 2)).join('') : '<p class="empty">Ничего не найдено.</p>';
+      count.textContent = `${shown.length} ${plural(shown.length, 'позиция', 'позиции', 'позиций')}`;
+      grid.querySelectorAll('[data-quick]').forEach((b) => b.addEventListener('click', () => openSheet(b.dataset.quick)));
+      if (revealObserver) grid.querySelectorAll('.reveal').forEach((n) => revealObserver.observe(n));
+    }
+    search.addEventListener('input', update);
+    app.querySelectorAll('[data-product-filters] .chip').forEach((chip) => chip.addEventListener('click', () => {
+      category = chip.dataset.category;
+      app.querySelectorAll('[data-product-filters] .chip').forEach((c) => c.classList.toggle('is-active', c === chip));
+      update();
+    }));
+    update();
+  }
+
+  function bindEffects() {
+    const search = app.querySelector('[data-effect-search]');
+    const grid = app.querySelector('[data-effect-grid]');
+    const count = app.querySelector('[data-effect-count]');
+    const moreWrap = app.querySelector('[data-effect-more-wrap]');
+    const more = app.querySelector('[data-effect-more]');
+    if (!search || !grid) return;
+    let family = 'all';
+    effectLimit = 18;
+    const filtered = () => {
+      const term = search.value.trim().toLowerCase();
+      return effects.filter((e) => (family === 'all' || e.family === family) && `${e.title} ${e.family} ${e.tools.join(' ')} ${e.tags.join(' ')}`.toLowerCase().includes(term));
+    };
+    function update() {
+      const shown = filtered();
+      grid.innerHTML = shown.slice(0, effectLimit).map((e) => effectCard(e, 2)).join('') || '<p class="empty">Ничего не найдено.</p>';
+      count.textContent = `${shown.length} ${plural(shown.length, 'эффект', 'эффекта', 'эффектов')}`;
+      if (moreWrap) moreWrap.hidden = shown.length <= effectLimit;
+      if (more) more.textContent = `Показать ещё · осталось ${shown.length - effectLimit}`;
+      if (revealObserver) grid.querySelectorAll('.reveal').forEach((n) => revealObserver.observe(n));
+    }
+    search.addEventListener('input', () => { effectLimit = 18; update(); });
+    app.querySelectorAll('[data-effect-filters] .chip').forEach((chip) => chip.addEventListener('click', () => {
+      family = chip.dataset.family; effectLimit = 18;
+      app.querySelectorAll('[data-effect-filters] .chip').forEach((c) => c.classList.toggle('is-active', c === chip));
+      update();
+    }));
+    if (more) more.addEventListener('click', () => { effectLimit += 18; update(); });
+    update();
+  }
+
+  /* ---------------- Chrome ---------------- */
+
+  function initChrome() {
+    Motion.initPressFeedback();
+    if ('IntersectionObserver' in window && !Motion.prefersReduced()) document.documentElement.classList.add('js-motion');
+
+    menuDrag = Motion.createDrag(menuPanel, {
+      axis: 'y', min: -menuPanel.offsetHeight, max: 0, snaps: [-menuPanel.offsetHeight, 0], value: -menuPanel.offsetHeight, dimension: menuPanel.offsetHeight,
+      onChange: (v) => { menuPanel.style.transform = `translate3d(0, ${v}px, 0)`; },
+      onEnd: (v) => { if (v <= -menuPanel.offsetHeight + 4) closeMenu(true); }
+    });
+    menuPanel.style.transform = `translate3d(0, ${-menuPanel.offsetHeight}px, 0)`;
+    menuToggle.addEventListener('click', () => menuPanel.classList.contains('is-open') ? closeMenu() : openMenu());
+    menuScrim.addEventListener('click', closeMenu);
+    menuPanel.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => closeMenu(true)));
+
+    sheetDrag = Motion.createDrag(sheet, {
+      axis: 'y', min: 0, max: sheet.offsetHeight, snaps: [0, sheet.offsetHeight], value: sheet.offsetHeight, dimension: sheet.offsetHeight,
+      onChange: (v) => { sheet.style.transform = `translate3d(0, ${v}px, 0)`; },
+      onEnd: (v) => { if (v >= sheet.offsetHeight - 4) closeSheet(true); }
+    });
+    sheet.style.transform = `translate3d(0, ${sheet.offsetHeight}px, 0)`;
+    sheetClose.addEventListener('click', closeSheet);
+    sheetScrim.addEventListener('click', closeSheet);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (sheet.classList.contains('is-open')) closeSheet();
+      else if (menuPanel.classList.contains('is-open')) closeMenu();
+    });
+    window.addEventListener('scroll', () => header.classList.toggle('is-scrolled', window.scrollY > 24), { passive: true });
+    header.classList.toggle('is-scrolled', window.scrollY > 24);
+    window.addEventListener('hashchange', render);
+    window.addEventListener('popstate', render);
+  }
+
+  function openMenu() {
+    lastFocused = document.activeElement;
+    menuScrim.hidden = false;
+    requestAnimationFrame(() => menuScrim.classList.add('is-visible'));
+    menuPanel.inert = false;
+    menuPanel.setAttribute('aria-hidden', 'false');
+    menuPanel.classList.add('is-open');
+    menuToggle.setAttribute('aria-expanded', 'true');
+    menuToggle.setAttribute('aria-label', 'Закрыть меню');
+    menuDrag.setBounds({ min: -menuPanel.offsetHeight, max: 0, snaps: [-menuPanel.offsetHeight, 0] });
+    menuDrag.animateTo(0, 0);
+    menuPanel.querySelector('a')?.focus({ preventScroll: true });
+  }
+
+  function closeMenu(immediate = false) {
+    if (!menuPanel.classList.contains('is-open')) return;
+    menuPanel.classList.remove('is-open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Открыть меню');
+    menuScrim.classList.remove('is-visible');
+    const target = -menuPanel.offsetHeight;
+    if (immediate || Motion.prefersReduced()) { menuDrag.setValue(target); finishMenuClose(); }
+    else menuDrag.animateTo(target, 0, finishMenuClose);
+    if (lastFocused && document.contains(lastFocused)) lastFocused.focus({ preventScroll: true });
+  }
+  function finishMenuClose() { menuPanel.inert = true; menuPanel.setAttribute('aria-hidden', 'true'); menuScrim.hidden = true; }
+
+  function openSheet(slug) {
+    const p = productBySlug(slug);
+    if (!p) return;
+    lastFocused = document.activeElement;
+    sheetBody.innerHTML = `
+      <p class="eyebrow">${esc(p.category)} · San Marco</p>
+      <h2 class="h3">${esc(p.name)}</h2>
+      <div class="card__media"><img src="${productImage(p)}" alt="${esc(p.name)}"></div>
+      <p class="detail-copy">${esc(p.description)}</p>
+      <div class="price-block"><strong>от ${rub(p.priceFrom)}</strong></div>
+      <table class="price-table"><tbody>${p.prices.map((x) => `<tr><td>${esc(x.pack)}</td><td>${rub(x.price)}</td></tr>`).join('')}</tbody></table>
+      <div class="detail-actions">${button('Позвонить', 'tel:+74951092977', 'button--accent')}<a class="button pressable" href="#/product/${encodeURIComponent(p.slug)}">Открыть карточку</a></div>`;
+    sheetScrim.hidden = false;
+    requestAnimationFrame(() => sheetScrim.classList.add('is-visible'));
+    sheet.inert = false;
+    sheet.setAttribute('aria-hidden', 'false');
+    sheet.classList.add('is-open');
+    sheetDrag.setBounds({ min: 0, max: sheet.offsetHeight, snaps: [0, sheet.offsetHeight] });
+    sheetDrag.animateTo(0, 0);
+    sheetClose.focus({ preventScroll: true });
+    sheet.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => closeSheet(true)));
+  }
+
+  function closeSheet(immediate = false) {
+    if (!sheet.classList.contains('is-open')) return;
+    sheet.classList.remove('is-open');
+    sheetScrim.classList.remove('is-visible');
+    const target = sheet.offsetHeight;
+    if (immediate || Motion.prefersReduced()) { sheetDrag.setValue(target); finishSheetClose(); }
+    else sheetDrag.animateTo(target, 0, finishSheetClose);
+    if (lastFocused && document.contains(lastFocused)) lastFocused.focus({ preventScroll: true });
+  }
+  function finishSheetClose() { sheet.inert = true; sheet.setAttribute('aria-hidden', 'true'); sheetScrim.hidden = true; }
+
+  initChrome();
+  render();
+})();
