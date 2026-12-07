@@ -1,4 +1,6 @@
-// Сгенерировано из каталога Стокдекора и sanmarco-vernici.ru. Тексты адаптированы, требуют редакторской проверки.
+// Данные каталога Стокдекор. Источники: sanmarco-vernici.ru и kraskibrizmoscow.ru.
+// Изображения — локальные ассеты в assets/. Файл генерируется, но правится вручную.
+
 const products = [
   {
     "slug": "maggiore-bianco",
@@ -27,7 +29,14 @@ const products = [
     ],
     "description": "Суперстойкая акриловая краска San Marco Maggiore образует защитную плёнку, устойчивую к химическим и механическим воздействиям. Она относится к 1 классу стойкости к влажной уборке (более 10 000 циклов) и подходит для самых нагруженных поверхностей, включая бетон, гаражи и балконы. Краска устойчива к влаге и перепадам температур. Приезжайте в Artplay — заколеруем в любой цвет по вееру NCS и при необходимости выполним покраску нашими мастерами.",
     "category": "Материалы",
-    "sourceUrl": "https://sanmarco-vernici.ru/maggiore.html"
+    "sourceUrl": "https://sanmarco-vernici.ru/maggiore.html",
+    "gallery": [
+      "assets/products/maggiore-bianco/gal-1.webp",
+      "assets/products/maggiore-bianco/gal-2.webp",
+      "assets/products/maggiore-bianco/gal-3.webp",
+      "assets/products/maggiore-bianco/gal-4.webp",
+      "assets/products/maggiore-bianco/gal-5.webp"
+    ]
   },
   {
     "slug": "riviera-bianco",
@@ -56,7 +65,15 @@ const products = [
     ],
     "description": "Супермоющаяся краска San Marco Riviera специально разработана для помещений с высоким уровнем влажности. В её составе силоксан и защита от плесени, что делает её идеальной для ванных комнат, бассейнов и кухонь. Она имеет 1 класс стойкости к мокрому истиранию, обладает высокими водоотталкивающими свойствами и низкой загрязняемостью. В шоуруме Artplay можно заколеровать краску в любой цвет по вееру NCS и сразу обсудить покраску с нашими мастерами.",
     "category": "Материалы",
-    "sourceUrl": "https://sanmarco-vernici.ru/riviera.html"
+    "sourceUrl": "https://sanmarco-vernici.ru/riviera.html",
+    "gallery": [
+      "assets/products/riviera-bianco/gal-1.webp",
+      "assets/products/riviera-bianco/gal-2.webp",
+      "assets/products/riviera-bianco/gal-3.webp",
+      "assets/products/riviera-bianco/gal-4.webp",
+      "assets/products/riviera-bianco/gal-5.webp",
+      "assets/products/riviera-bianco/gal-6.webp"
+    ]
   },
   {
     "slug": "interofis-1-2",
@@ -81,7 +98,10 @@ const products = [
     ],
     "description": "Грунт глубокого проникновения San Marco Interofis — это концентрат, который разводится водой в пропорции 1:2. Он укрепляет основание, обеспыливает поверхность и улучшает адгезию краски, а также снижает её расход. Расход готового раствора: 4 л — до 80 м², 1 л — до 20 м². Этот грунт — обязательный этап перед покраской для долговечного результата. В шоуруме Artplay поможем подобрать систему грунтов и при необходимости выполним все работы нашими мастерами.",
     "category": "Материалы",
-    "sourceUrl": "https://sanmarco-vernici.ru/interofis.html"
+    "sourceUrl": "https://sanmarco-vernici.ru/interofis.html",
+    "gallery": [
+      "assets/products/interofis-1-2.webp"
+    ]
   },
   {
     "slug": "tintofis",
@@ -110,7 +130,10 @@ const products = [
     ],
     "description": "Колеруемый грунт San Marco Tintofis позволяет подготовить поверхность под декоративные покрытия, создав идеальную цветовую подложку. Он обеспечивает равномерное впитывание краски и позволяет сэкономить дорогостоящий декоративный материал. Грунт можно колеровать в любой цвет по вееру NCS. Расход: 10 л — до 100 м², 4 л — до 40 м², 1 л — до 10 м². Рекомендуем для использования под декоративные краски San Marco. В шоуруме Artplay заколеруем в любой цвет и при необходимости выполним отделку нашими мастерами.",
     "category": "Материалы",
-    "sourceUrl": "https://sanmarco-vernici.ru/tintofis.html"
+    "sourceUrl": "https://sanmarco-vernici.ru/tintofis.html",
+    "gallery": [
+      "assets/products/tintofis.webp"
+    ]
   },
   {
     "slug": "colorquarzprimer",
@@ -139,7 +162,10 @@ const products = [
     ],
     "description": "Колеруемый грунт San Marco ColorQuarzPrimer с кварцевым наполнителем создаёт шероховатую поверхность, которая значительно улучшает адгезию фактурных покрытий. Он идеален для подготовки под декоративные штукатурки, увеличивает сцепление в разы и создаёт эффект «наждачной бумаги». Расход: 10 л — до 60 м², 4 л — до 25 м², 1 л — до 10 м². Для фактурных покрытий это лучший выбор. В шоуруме Artplay заколеруем в любой цвет по вееру NCS и выполним отделку нашими мастерами.",
     "category": "Материалы",
-    "sourceUrl": "https://sanmarco-vernici.ru/colorquarzprimer.html"
+    "sourceUrl": "https://sanmarco-vernici.ru/colorquarzprimer.html",
+    "gallery": [
+      "assets/products/colorquarzprimer.webp"
+    ]
   },
   {
     "slug": "acsil-compatto-14-bianco",
@@ -164,7 +190,12 @@ const products = [
     ],
     "description": "Acsil Compatto 1,4 — акрил-силоксановая фасадная штукатурка с компактным эффектом и гранулами 1,4 мм. Предназначена для создания тонкослойных декоративных покрытий с зернистой фактурой «шуба». Обладает высокой паропроницаемостью, предотвращает возникновение плесени и грибка. Устойчива к щелочным воздействиям и атмосферным осадкам. В шоуруме Artplay заколеруем в любой цвет по вееру NCS и выполним отделку нашими мастерами.",
     "category": "Материалы",
-    "sourceUrl": "https://sanmarco-vernici.ru/acsil-compatto.html"
+    "sourceUrl": "https://sanmarco-vernici.ru/acsil-compatto.html",
+    "gallery": [
+      "assets/products/acsil-compatto-14-bianco/gal-1.webp",
+      "assets/products/acsil-compatto-14-bianco/gal-2.webp",
+      "assets/products/acsil-compatto-14-bianco/gal-3.webp"
+    ]
   },
   {
     "slug": "cadoro-bianco",
@@ -189,7 +220,15 @@ const products = [
     ],
     "description": "Cadoro Bianco — декоративная краска с эффектом классического муарового шёлка. Создаёт на стенах благородное мерцание и глубину, играет со светом и подчёркивает фактуру поверхности. Колеруется в 140 оттенков по вееру NCS. Идеальна для гостиных, спален, ресторанов и бутиков. В шоуруме Artplay можно увидеть выкрасы и заказать нанесение нашими мастерами с гарантией 1 год.",
     "category": "Материалы",
-    "sourceUrl": "https://sanmarco-vernici.ru/cadoro.html"
+    "sourceUrl": "https://sanmarco-vernici.ru/cadoro.html",
+    "gallery": [
+      "assets/products/cadoro-bianco/gal-1.webp",
+      "assets/products/cadoro-bianco/gal-2.webp",
+      "assets/products/cadoro-bianco/gal-3.webp",
+      "assets/products/cadoro-bianco/gal-4.webp",
+      "assets/products/cadoro-bianco/gal-5.webp",
+      "assets/products/cadoro-bianco/gal-6.webp"
+    ]
   },
   {
     "slug": "cavenier-argento",
@@ -214,7 +253,14 @@ const products = [
     ],
     "description": "Cavenier Argento — декоративная краска с фактурным перламутровым эффектом шёлка. Создаёт глубокую текстуру с серебристым свечением, которая меняется в зависимости от освещения. Подходит для акцентных стен в гостиных, спальнях и коммерческих интерьерах. В шоуруме Artplay можно увидеть выкрасы и заказать нанесение нашими мастерами с гарантией 1 год.",
     "category": "Материалы",
-    "sourceUrl": "https://sanmarco-vernici.ru/cavenier.html"
+    "sourceUrl": "https://sanmarco-vernici.ru/cavenier.html",
+    "gallery": [
+      "assets/products/cavenier-argento/gal-1.webp",
+      "assets/products/cavenier-argento/gal-2.webp",
+      "assets/products/cavenier-argento/gal-3.webp",
+      "assets/products/cavenier-argento/gal-4.webp",
+      "assets/products/cavenier-argento/gal-5.webp"
+    ]
   },
   {
     "slug": "cadoro-velvet-argento",
@@ -239,7 +285,12 @@ const products = [
     ],
     "description": "Cadoro Velvet Argento — декоративная краска с эффектом текстуры вельвета. Создаёт на стенах мягкую бархатистую поверхность с деликатным серебристым свечением. Идеальна для спален, гостиных и зон отдыха. В шоуруме Artplay можно увидеть выкрасы и заказать нанесение нашими мастерами с гарантией 1 год.",
     "category": "Материалы",
-    "sourceUrl": "https://sanmarco-vernici.ru/cadoro-velvet.html"
+    "sourceUrl": "https://sanmarco-vernici.ru/cadoro-velvet.html",
+    "gallery": [
+      "assets/products/cadoro-velvet-argento/gal-1.webp",
+      "assets/products/cadoro-velvet-argento/gal-2.webp",
+      "assets/products/cadoro-velvet-argento/gal-3.webp"
+    ]
   },
   {
     "slug": "marco-polo-luxury-argento",
@@ -264,7 +315,15 @@ const products = [
     ],
     "description": "Marco Polo Luxury Argento — декоративная краска с эффектом классического перламутрового песка. Создаёт на стенах лёгкое мерцание, напоминающее блеск натурального песка под солнцем. Идеальна для гостиных, спален и коммерческих интерьеров. В шоуруме Artplay можно увидеть выкрасы и заказать нанесение нашими мастерами с гарантией 1 год.",
     "category": "Материалы",
-    "sourceUrl": "https://sanmarco-vernici.ru/marcopolo-luxury.html"
+    "sourceUrl": "https://sanmarco-vernici.ru/marcopolo-luxury.html",
+    "gallery": [
+      "assets/products/marco-polo-luxury-argento/gal-1.webp",
+      "assets/products/marco-polo-luxury-argento/gal-2.webp",
+      "assets/products/marco-polo-luxury-argento/gal-3.webp",
+      "assets/products/marco-polo-luxury-argento/gal-4.webp",
+      "assets/products/marco-polo-luxury-argento/gal-5.webp",
+      "assets/products/marco-polo-luxury-argento/gal-6.webp"
+    ]
   },
   {
     "slug": "venere",
@@ -289,7 +348,10 @@ const products = [
     ],
     "description": "Venere — декоративная краска с матовым эффектом «замша». Создаёт на стенах мягкую бархатистую поверхность, которая приятна на ощупь и благородно выглядит в интерьере. Идеальна для спален, гостиных и зон отдыха. В шоуруме Artplay можно увидеть выкрасы и заказать нанесение нашими мастерами с гарантией 1 год.",
     "category": "Материалы",
-    "sourceUrl": "https://sanmarco-vernici.ru/venere.html"
+    "sourceUrl": "https://sanmarco-vernici.ru/venere.html",
+    "gallery": [
+      "assets/products/venere.webp"
+    ]
   },
   {
     "slug": "velature-neutro",
@@ -314,7 +376,12 @@ const products = [
     ],
     "description": "Velature Neutro — лессирующее защитное покрытие с эффектом «старения». Создаёт на поверхности благородный винтажный налёт, подчёркивает фактуру и защищает декоративное покрытие. Наносится губкой, кистью или перчаткой. Идеально для интерьеров в стиле прованс, шебби-шик и лофт. В шоуруме Artplay можно увидеть выкрасы и заказать нанесение нашими мастерами с гарантией 1 год.",
     "category": "Материалы",
-    "sourceUrl": "https://sanmarco-vernici.ru/velatura.html"
+    "sourceUrl": "https://sanmarco-vernici.ru/velatura.html",
+    "gallery": [
+      "assets/products/velature-neutro/gal-1.webp",
+      "assets/products/velature-neutro/gal-2.webp",
+      "assets/products/velature-neutro/gal-3.webp"
+    ]
   },
   {
     "slug": "muratore-bianco",
@@ -339,7 +406,12 @@ const products = [
     ],
     "description": "Muratore bianco — среднезернистая декоративная акриловая штукатурка. Создаёт на стенах выразительную фактуру с лёгким рельефом. Подходит для внутренних и наружных работ. Обладает высокой паропроницаемостью и устойчивостью к атмосферным воздействиям. В шоуруме Artplay заколеруем в любой цвет по вееру NCS и выполним отделку нашими мастерами с гарантией 1 год.",
     "category": "Материалы",
-    "sourceUrl": "https://sanmarco-vernici.ru/muratore.html"
+    "sourceUrl": "https://sanmarco-vernici.ru/muratore.html",
+    "gallery": [
+      "assets/products/muratore-bianco/gal-1.webp",
+      "assets/products/muratore-bianco/gal-2.webp",
+      "assets/products/muratore-bianco/gal-3.webp"
+    ]
   },
   {
     "slug": "intonachino-minerale",
@@ -360,7 +432,15 @@ const products = [
     ],
     "description": "Intonachino Minerale — среднезернистая декоративная известковая штукатурка. Создаёт на стенах натуральную минеральную фактуру с мягким матовым финишем. Обладает высокой паропроницаемостью, регулирует влажность в помещении, предотвращает появление плесени. Идеальна для экологичных интерьеров. В шоуруме Artplay заколеруем в любой цвет по вееру NCS и выполним отделку нашими мастерами с гарантией 1 год.",
     "category": "Материалы",
-    "sourceUrl": "https://sanmarco-vernici.ru/intonachino-minerale.html"
+    "sourceUrl": "https://sanmarco-vernici.ru/intonachino-minerale.html",
+    "gallery": [
+      "assets/products/intonachino-minerale/gal-1.webp",
+      "assets/products/intonachino-minerale/gal-2.webp",
+      "assets/products/intonachino-minerale/gal-3.webp",
+      "assets/products/intonachino-minerale/gal-4.webp",
+      "assets/products/intonachino-minerale/gal-5.webp",
+      "assets/products/intonachino-minerale/gal-6.webp"
+    ]
   },
   {
     "slug": "marmorino",
@@ -381,7 +461,15 @@ const products = [
     ],
     "description": "Marmorino — мелкозернистая известковая штукатурка с эффектом полированного мрамора. Создаёт на стенах глубокую текстуру с мягкими переливами, напоминающую срез натурального камня. Обладает высокой паропроницаемостью и экологичностью. Идеальна для гостиных, холлов и коммерческих интерьеров. В шоуруме Artplay заколеруем в любой цвет по вееру NCS и выполним отделку нашими мастерами с гарантией 1 год.",
     "category": "Материалы",
-    "sourceUrl": "https://sanmarco-vernici.ru/marmorino-classico---marmorino-klassiko---25kg.html"
+    "sourceUrl": "https://sanmarco-vernici.ru/marmorino-classico---marmorino-klassiko---25kg.html",
+    "gallery": [
+      "assets/products/marmorino/gal-1.webp",
+      "assets/products/marmorino/gal-2.webp",
+      "assets/products/marmorino/gal-3.webp",
+      "assets/products/marmorino/gal-4.webp",
+      "assets/products/marmorino/gal-5.webp",
+      "assets/products/marmorino/gal-6.webp"
+    ]
   },
   {
     "slug": "stucco-veneto",
@@ -406,16 +494,25 @@ const products = [
     ],
     "description": "Stucco Veneto — венецианская штукатурка премиум-класса. Создаёт на стенах текстуру полированного итальянского мрамора с глубиной и объёмом. Наносится в 2–3 слоя шпателем или кельмой. Идеальна для гостиных, холлов, ресторанов и бутиков. В шоуруме Artplay заколеруем в любой цвет по вееру NCS и выполним отделку нашими мастерами с гарантией 1 год.",
     "category": "Материалы",
-    "sourceUrl": "https://sanmarco-vernici.ru/stucco-veneto-stucco-veneto.html"
+    "sourceUrl": "https://sanmarco-vernici.ru/stucco-veneto-stucco-veneto.html",
+    "gallery": [
+      "assets/products/stucco-veneto/gal-1.webp",
+      "assets/products/stucco-veneto/gal-2.webp",
+      "assets/products/stucco-veneto/gal-3.webp",
+      "assets/products/stucco-veneto/gal-4.webp",
+      "assets/products/stucco-veneto/gal-5.webp",
+      "assets/products/stucco-veneto/gal-6.webp"
+    ]
   }
 ];
+
 const effects = [
   {
     "id": "sm-392-392-rustik",
     "number": "392",
     "title": "392 Рустик",
     "family": "Фактурные",
-    "intro": "392 Рустик: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Рустик — фактурная штукатурка, которую наносят в два слоя: первый кладут гладко, а второй, после полного высыхания, сразу прорабатывают кельмой, шпателем, жёсткой кистью или фактурным валиком. Выступающие места приглаживают, когда материал начинает подсыхать. Основание готовят грунтом глубокого проникновения Фикс Супер и грунтовкой Фон.",
     "tools": [
       "Кельма Pavan 816/PIT 200*80 трапеция из нержавеющей стали"
     ],
@@ -440,6 +537,19 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-392-392-rustik/interior-1.webp",
       "assets/effects/sm-392-392-rustik/interior-2.webp"
+    ],
+    "specs": {
+      "base": "Грунт глубокого проникновения Фикс Супер + грунтовка Фон",
+      "layers": "2 слоя штукатурки Рустик по грунтам Фикс Супер и Фон",
+      "finish": "",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-392-392-rustik/main.webp",
+      "assets/effects/sm-392-392-rustik/interior-1.webp",
+      "assets/effects/sm-392-392-rustik/interior-2.webp",
+      "assets/effects/sm-392-392-rustik/step-1.webp",
+      "assets/effects/sm-392-392-rustik/step-2.webp"
     ]
   },
   {
@@ -447,7 +557,7 @@ const effects = [
     "number": "389",
     "title": "389 Art Beton",
     "family": "Бетон и лофт",
-    "intro": "389 Art Beton: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Art Beton даёт поверхность, похожую на хорошо заглаженный бетон: тонкий слой Art beton наносят кельмой, сразу проходят велюровым валиком, создавая шагрень, а после лёгкого подсыхания приглаживают кельмой. Второй слой добавляют при желании, чтобы усилить глубину рисунка. Перед этим стены покрывают грунт-краской Colore Struttura; для защиты рекомендуются лаки VELETTA или BARRIERA.",
     "tools": [],
     "steps": [
       {
@@ -473,6 +583,19 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-389-389-art-beton/interior-1.webp",
       "assets/effects/sm-389-389-art-beton/interior-2.webp"
+    ],
+    "specs": {
+      "base": "Грунт-краска Colore Struttura с кварцевым наполнителем, 1 слой, валик",
+      "layers": "2 слоя: Colore Struttura → Art beton (второй слой при желании)",
+      "finish": "под защитным лаком VELETTA или BARRIERA",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-389-389-art-beton/main.webp",
+      "assets/effects/sm-389-389-art-beton/interior-1.webp",
+      "assets/effects/sm-389-389-art-beton/interior-2.webp",
+      "assets/effects/sm-389-389-art-beton/step-1.webp",
+      "assets/effects/sm-389-389-art-beton/step-2.webp"
     ]
   },
   {
@@ -480,7 +603,7 @@ const effects = [
     "number": "387",
     "title": "387 Plastica-Decoro",
     "family": "Венецианские",
-    "intro": "386 Plastica-Decoro: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Plastica Decoro строит мягкую венецианскую поверхность из двух слоёв: первый кельмой заполняет плоскость однородно, второй наносят участками и, пока материал сырой, вводят второй оттенок и приглаживают. Такая последовательность даёт плавные переходы цвета и лёгкую глубину, без резких границ. Под штукатурку идёт грунт-краска Colore в один слой, нанесённая валиком.",
     "tools": [],
     "steps": [
       {
@@ -505,6 +628,19 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-387-387-plastica-decoro/interior-1.webp",
       "assets/effects/sm-387-387-plastica-decoro/interior-2.webp"
+    ],
+    "specs": {
+      "base": "Грунт-краска Colore, 1 слой, валик",
+      "layers": "2 слоя: Colore → Plastica Decoro (второй слой со вторым оттенком)",
+      "finish": "",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-387-387-plastica-decoro/main.webp",
+      "assets/effects/sm-387-387-plastica-decoro/interior-1.webp",
+      "assets/effects/sm-387-387-plastica-decoro/interior-2.webp",
+      "assets/effects/sm-387-387-plastica-decoro/step-1.webp",
+      "assets/effects/sm-387-387-plastica-decoro/step-2.webp"
     ]
   },
   {
@@ -512,7 +648,7 @@ const effects = [
     "number": "385",
     "title": "385 Travertino",
     "family": "Травертин",
-    "intro": "385 Travertino: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Известковая Travertino уложена в два слоя: второй идёт участками вторым цветом, и его приглаживают, пока материал не высох. Допускается наносить второй слой кельмой «на отлип» или валиком с последующим приглаживанием. Основание — Colore Struttura с кварцевым наполнителем; для защиты от влажной уборки поверх рекомендуют матовый лак Barriera.",
     "tools": [
       "Кельма PAVAN 894 нерж. 200*80 с пластиковой ручкой"
     ],
@@ -543,6 +679,19 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-385-385-travertino/interior-1.webp",
       "assets/effects/sm-385-385-travertino/interior-2.webp"
+    ],
+    "specs": {
+      "base": "Грунт-краска Colore Struttura, 1 слой, валик",
+      "layers": "2 слоя: Colore Struttura → Travertino (второй слой вторым цветом)",
+      "finish": "матовая, под защитным матовым лаком Barriera",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-385-385-travertino/main.webp",
+      "assets/effects/sm-385-385-travertino/interior-1.webp",
+      "assets/effects/sm-385-385-travertino/interior-2.webp",
+      "assets/effects/sm-385-385-travertino/step-1.webp",
+      "assets/effects/sm-385-385-travertino/step-2.webp"
     ]
   },
   {
@@ -550,7 +699,7 @@ const effects = [
     "number": "379",
     "title": "379 Stucco Veneziano",
     "family": "Венецианские",
-    "intro": "379 Stucco Veneziano: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Классическая венецианская штукатурка Stucco Veneziano: первый слой кельмой заполняет поверхность, второй наносят в хаотичных направлениях — след кельмы и формирует рисунок, поэтому однонаправленных движений избегают. Третий слой добавляют для большей глубины. Грунт-краска Colore колеруется в цвет финиша, а защитный воск La lucentezza наносят кельмой или войлочным полотенцем.",
     "tools": [
       "Шпатель PAVAN венецианский 80 мм"
     ],
@@ -581,6 +730,19 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-379-379-stucco-veneziano/interior-1.webp",
       "assets/effects/sm-379-379-stucco-veneziano/interior-2.webp"
+    ],
+    "specs": {
+      "base": "Грунт-краска Colore в цвет финиша, 1 слой, валик",
+      "layers": "2–3 слоя: Colore → Stucco Veneziano → воск La lucentezza",
+      "finish": "под защитным воском La lucentezza",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-379-379-stucco-veneziano/main.webp",
+      "assets/effects/sm-379-379-stucco-veneziano/interior-1.webp",
+      "assets/effects/sm-379-379-stucco-veneziano/interior-2.webp",
+      "assets/effects/sm-379-379-stucco-veneziano/step-1.webp",
+      "assets/effects/sm-379-379-stucco-veneziano/step-2.webp"
     ]
   },
   {
@@ -588,7 +750,7 @@ const effects = [
     "number": "378",
     "title": "378 Sabbia di Luna",
     "family": "Шёлк и песок",
-    "intro": "378 Sabbia di Luna: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Sabbia di Luna — декоративная краска с песчаной составляющей, которую наносят кистью всего в один слой. Пока материал не высох, песчинки распределяют кистью, собирая нужный узор; именно это движение и задаёт рисунок поверхности. Цвет финиша поддерживает грунт-краска Colore, а матовый лак Barriera добавляет стойкость к влажной уборке.",
     "tools": [
       "Кисть плоская для декора фуксия 102 мм"
     ],
@@ -620,6 +782,19 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-378-378-sabbia-di-luna/interior-1.webp",
       "assets/effects/sm-378-378-sabbia-di-luna/interior-2.webp"
+    ],
+    "specs": {
+      "base": "Грунт-краска Colore в цвет финиша, 1 слой",
+      "layers": "1 слой: Colore → Sabbia di luna → лак Barriera",
+      "finish": "матовая, под защитным матовым лаком Barriera",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-378-378-sabbia-di-luna/main.webp",
+      "assets/effects/sm-378-378-sabbia-di-luna/interior-1.webp",
+      "assets/effects/sm-378-378-sabbia-di-luna/interior-2.webp",
+      "assets/effects/sm-378-378-sabbia-di-luna/step-1.webp",
+      "assets/effects/sm-378-378-sabbia-di-luna/step-2.webp"
     ]
   },
   {
@@ -627,7 +802,7 @@ const effects = [
     "number": "301",
     "title": "301 Intonachino Minerale T511 + Velature A642 - 70%",
     "family": "Камень и минералы",
-    "intro": "301 Intonachino Minerale T511 + Velature A642 - 70%: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Известковая штукатурка Intonachino minerale ложится в два слоя, рисунок формируется уже при нанесении; затем по высохшей поверхности губкой проходят лессирующий состав Velature. Получается минеральная, слегка неоднородная плоскость с глубиной цвета. Основание — грунт глубокого проникновения Color Quarz Primer в один слой; работа ведётся кельмой PAVAN 803.",
     "tools": [
       "Кельма PAVAN 803 нерж. 240*100 с деревянной ручкой"
     ],
@@ -654,6 +829,19 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-301-dekorativniy-effekt-301-intonachino-minerale-t511-velature-a642-70/interior-1.webp",
       "assets/effects/sm-301-dekorativniy-effekt-301-intonachino-minerale-t511-velature-a642-70/interior-2.webp"
+    ],
+    "specs": {
+      "base": "Грунт глубокого проникновения Color Quarz Primer, 1 слой",
+      "layers": "2 слоя: Color Quarz Primer → Intonachino minerale (2 слоя) → Velature",
+      "finish": "",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-301-dekorativniy-effekt-301-intonachino-minerale-t511-velature-a642-70/main.webp",
+      "assets/effects/sm-301-dekorativniy-effekt-301-intonachino-minerale-t511-velature-a642-70/interior-1.webp",
+      "assets/effects/sm-301-dekorativniy-effekt-301-intonachino-minerale-t511-velature-a642-70/interior-2.webp",
+      "assets/effects/sm-301-dekorativniy-effekt-301-intonachino-minerale-t511-velature-a642-70/step-1.webp",
+      "assets/effects/sm-301-dekorativniy-effekt-301-intonachino-minerale-t511-velature-a642-70/step-2.webp"
     ]
   },
   {
@@ -661,7 +849,7 @@ const effects = [
     "number": "391",
     "title": "391 Рустик",
     "family": "Фактурные",
-    "intro": "391 Рустик: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Второй слой Рустика не ждут до полного высыхания — по нему сразу работают шпателем, кельмой, жёсткой кистью или фактурным валиком, а слишком высокие выступы приглаживают шпателем. Первый слой кладут гладко, полностью перекрывая основу. Подготовка включает грунт Фикс Супер и грунтовку Фон, которую наносят кистью, валиком или краскопультом.",
     "tools": [],
     "steps": [
       {
@@ -685,6 +873,19 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-391-391-rustik/interior-1.webp",
       "assets/effects/sm-391-391-rustik/interior-2.webp"
+    ],
+    "specs": {
+      "base": "Грунт Фикс Супер + грунтовка Фон, кисть, валик или краскопульт",
+      "layers": "2 слоя штукатурки Рустик по грунтам Фикс Супер и Фон",
+      "finish": "",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-391-391-rustik/main.webp",
+      "assets/effects/sm-391-391-rustik/interior-1.webp",
+      "assets/effects/sm-391-391-rustik/interior-2.webp",
+      "assets/effects/sm-391-391-rustik/step-1.webp",
+      "assets/effects/sm-391-391-rustik/step-2.webp"
     ]
   },
   {
@@ -692,7 +893,7 @@ const effects = [
     "number": "339",
     "title": "339 Stucco Veneziano",
     "family": "Венецианские",
-    "intro": "339 Stucco Veneziano: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Stucco Veneziano в паре с грунт-краской Base: первый слой кельмой заполняет плоскость, второй ведут шпателем или кельмой в разных направлениях, оставляя характерные следы. Для глубины рисунка допускается третий слой. Финиш закрепляют воском Cera Di Veneziano — его наносят кельмой или войлочным полотенцем в один слой.",
     "tools": [
       "Шпатель PAVAN венецианский 120 мм"
     ],
@@ -719,6 +920,17 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-339-339-stucco-veneziano/interior-1.webp",
       "assets/effects/sm-339-339-stucco-veneziano/interior-2.webp"
+    ],
+    "specs": {
+      "base": "Грунт-краска Base в цвет финиша, 1 слой",
+      "layers": "2–3 слоя: Base → Stucco Veneziano → воск Cera Di Veneziano",
+      "finish": "под защитным воском Cera Di Veneziano",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-339-339-stucco-veneziano/main.webp",
+      "assets/effects/sm-339-339-stucco-veneziano/interior-1.webp",
+      "assets/effects/sm-339-339-stucco-veneziano/interior-2.webp"
     ]
   },
   {
@@ -726,7 +938,7 @@ const effects = [
     "number": "365",
     "title": "365 Alcantara",
     "family": "Авторские",
-    "intro": "365 Alcantara: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Alcantara — декоративная краска, которую ведут кельмой: первый слой заполняет поверхность, второй идёт в хаотичных направлениях и создаёт тонкий рисунок следа. Грунт-краска Base колеруется в цвет финиша. Защитное матовое лессирующее покрытие Finitura наносят валиком в один слой — оно добавляет стойкость к мокрой уборке.",
     "tools": [
       "Кельма PAVAN 844 нерж. 200*80 с резиновой ручкой box \"Золото Венеции\"",
       "Шпатель PAVAN венецианский 60 мм"
@@ -754,6 +966,17 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-365-365-alcantara/interior-1.webp",
       "assets/effects/sm-365-365-alcantara/interior-2.webp"
+    ],
+    "specs": {
+      "base": "Грунт-краска Base в цвет финиша, 1 слой",
+      "layers": "2 слоя: Base → Alcantara → Finitura",
+      "finish": "матовая, под защитным матовым лессирующим покрытием Finitura",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-365-365-alcantara/main.webp",
+      "assets/effects/sm-365-365-alcantara/interior-1.webp",
+      "assets/effects/sm-365-365-alcantara/interior-2.webp"
     ]
   },
   {
@@ -761,7 +984,7 @@ const effects = [
     "number": "299",
     "title": "299 Marmo Antico 119Y + Velature A641-50%",
     "family": "Камень и минералы",
-    "intro": "299 Marmo Antico 119Y + Velature A641-50%: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Marmo Antico даёт каменную фактуру: два слоя кельмой, на втором по сырому материалу проводят ребром кельмы, а затем приглаживают плоскость. Завершает композицию Velature — лессировку наносят губкой в технике патинирования, подбирая оттенок. Основание — Color Quarz Primer в один слой, нанесённый валиком.",
     "tools": [
       "Кельма PAVAN 844 нерж. 200*80 с резиновой ручкой box \"Золото Венеции\""
     ],
@@ -788,6 +1011,19 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-299-299-marmo-antico-119y---velature-a641-50/interior-1.webp",
       "assets/effects/sm-299-299-marmo-antico-119y---velature-a641-50/interior-2.webp"
+    ],
+    "specs": {
+      "base": "Грунт глубокого проникновения Color Quarz Primer, 1 слой",
+      "layers": "2 слоя: Color Quarz Primer → Marmo Antico (2 слоя) → Velature",
+      "finish": "",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-299-299-marmo-antico-119y---velature-a641-50/main.webp",
+      "assets/effects/sm-299-299-marmo-antico-119y---velature-a641-50/interior-1.webp",
+      "assets/effects/sm-299-299-marmo-antico-119y---velature-a641-50/interior-2.webp",
+      "assets/effects/sm-299-299-marmo-antico-119y---velature-a641-50/step-1.webp",
+      "assets/effects/sm-299-299-marmo-antico-119y---velature-a641-50/step-2.webp"
     ]
   },
   {
@@ -795,7 +1031,7 @@ const effects = [
     "number": "390",
     "title": "390 Рустик",
     "family": "Фактурные",
-    "intro": "390 Рустик: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Здесь Рустик показан как авторская фактура: штукатурку кладут в два слоя, и по второму, ещё влажному, прорабатывают рисунок подручным инструментом — шпателем, кельмой, жёсткой кистью или фактурным валиком. Выступающие места приглаживают, когда поверхность начинает подсыхать. Грунты Фикс Супер и Фон готовят основание и выравнивают впитывание.",
     "tools": [],
     "steps": [
       {
@@ -818,6 +1054,19 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-390-390/interior-1.webp",
       "assets/effects/sm-390-390/interior-2.webp"
+    ],
+    "specs": {
+      "base": "Грунт Фикс Супер + грунтовка Фон",
+      "layers": "2 слоя штукатурки Рустик по грунтам Фикс Супер и Фон",
+      "finish": "",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-390-390/main.webp",
+      "assets/effects/sm-390-390/interior-1.webp",
+      "assets/effects/sm-390-390/interior-2.webp",
+      "assets/effects/sm-390-390/step-1.webp",
+      "assets/effects/sm-390-390/step-2.webp"
     ]
   },
   {
@@ -825,7 +1074,7 @@ const effects = [
     "number": "347",
     "title": "347 Seta Argento",
     "family": "Металл и перламутр",
-    "intro": "347 Seta Argento: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Seta Argento — декоративная краска с перламутровым отливом. После первого слоя кельмой второй наносят в два этапа: материал распределяют кельмой или валиком и, пока он сырой, прорабатывают кельмой или специальной шайбой, получая мерцающий рисунок. Завершает матовое лессирующее покрытие Finitura в один слой; грунт — Base в цвет финиша.",
     "tools": [
       "Кельма круглая пластик шайба 100/3 мм Kuhlen",
       "Шпатель PAVAN венецианский 100 мм"
@@ -853,6 +1102,19 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-347-347-seta-argento/interior-1.webp",
       "assets/effects/sm-347-347-seta-argento/interior-2.webp"
+    ],
+    "specs": {
+      "base": "Грунт-краска Base в цвет финиша, 1 слой",
+      "layers": "2 слоя: Base → Seta → Finitura",
+      "finish": "матовая, под защитным матовым лессирующим покрытием Finitura",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-347-347-seta-argento/main.webp",
+      "assets/effects/sm-347-347-seta-argento/interior-1.webp",
+      "assets/effects/sm-347-347-seta-argento/interior-2.webp",
+      "assets/effects/sm-347-347-seta-argento/step-1.webp",
+      "assets/effects/sm-347-347-seta-argento/step-2.webp"
     ]
   },
   {
@@ -860,7 +1122,7 @@ const effects = [
     "number": "364",
     "title": "364 Traverta",
     "family": "Авторские",
-    "intro": "364 Traverta: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Traverta строит поверхность с кавернами и тонкими линиями: второй слой кладут почти полностью, а во время высыхания можно прочертить острым металлическим предметом борозды. Затем поверхность приглаживают. Для подчёркивания фактуры и защиты идёт матовый состав Cera Decor, который наносят губкой; основание — Primer Di Quarzo.",
     "tools": [
       "Кельма PAVAN 894 нерж. 240*100 с пластиковой ручкой",
       "Шпатель PAVAN венецианский 80 мм"
@@ -888,6 +1150,17 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-364-364-traverta/interior-1.webp",
       "assets/effects/sm-364-364-traverta/interior-2.webp"
+    ],
+    "specs": {
+      "base": "Грунт-краска Primer Di Quarzo, 1 слой",
+      "layers": "2 слоя: Primer Di Quarzo → Traverta → Cera Decor",
+      "finish": "матовая, под защитным матовым составом Cera Decor",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-364-364-traverta/main.webp",
+      "assets/effects/sm-364-364-traverta/interior-1.webp",
+      "assets/effects/sm-364-364-traverta/interior-2.webp"
     ]
   },
   {
@@ -895,7 +1168,7 @@ const effects = [
     "number": "336",
     "title": "336 Perline",
     "family": "Металл и перламутр",
-    "intro": "336 Perline: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Perline — декоративная краска, которую ведут кистью: оба слоя наносят однородно, но избегают однонаправленных движений, потому что след ворса и создаёт рисунок. Поверхность получается тонкой, с мягким переливом. Грунт-краска Colore колеруется в цвет финиша, а матовый лак Barriera в один слой защищает от влажной уборки.",
     "tools": [
       "Кисть плоская 120 мм"
     ],
@@ -922,6 +1195,19 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-336-336-perline/interior-1.webp",
       "assets/effects/sm-336-336-perline/interior-2.webp"
+    ],
+    "specs": {
+      "base": "Грунт-краска Colore в цвет финиша, 1 слой",
+      "layers": "2 слоя: Colore → Perline → лак Barriera",
+      "finish": "матовая, под защитным матовым лаком Barriera",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-336-336-perline/main.webp",
+      "assets/effects/sm-336-336-perline/interior-1.webp",
+      "assets/effects/sm-336-336-perline/interior-2.webp",
+      "assets/effects/sm-336-336-perline/step-1.webp",
+      "assets/effects/sm-336-336-perline/step-2.webp"
     ]
   },
   {
@@ -929,7 +1215,7 @@ const effects = [
     "number": "340",
     "title": "340 Travertino",
     "family": "Травертин",
-    "intro": "340 Travertino: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Известковая Travertino Naturale укладывается в два слоя: первый заполняет поверхность и задаёт рисунок, второй идёт участками и приглаживается по сырому. Фактура читается спокойно, без резкого рельефа. Под штукатурку — Primer Di Quarzo с кварцевым наполнителем, сверху — матовый защитный состав Pastello Vernici.",
     "tools": [
       "Кельма Pavan 816/PIT 200*80 трапеция из нержавеющей стали"
     ],
@@ -956,6 +1242,17 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-340-340-travertino/interior-1.webp",
       "assets/effects/sm-340-340-travertino/interior-2.webp"
+    ],
+    "specs": {
+      "base": "Грунт-краска Primer Di Quarzo, 1 слой",
+      "layers": "2 слоя: Primer Di Quarzo → Travertino Naturale → Pastello Vernici",
+      "finish": "матовая, под защитным матовым составом Pastello Vernici",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-340-340-travertino/main.webp",
+      "assets/effects/sm-340-340-travertino/interior-1.webp",
+      "assets/effects/sm-340-340-travertino/interior-2.webp"
     ]
   },
   {
@@ -963,7 +1260,7 @@ const effects = [
     "number": "363",
     "title": "363 Barilievo",
     "family": "Авторские",
-    "intro": "363 Barilievo: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Barilievo — пластичная шпаклёвка, из которой строится тонко рельефная текстура: второй слой наносят шпателями участками и приглаживают по сырому, а после высыхания при необходимости проходят шкуркой. Первый слой кельмой закрывает плоскость. Фактуру подчёркивает перламутровый лак Perla Vernici, который наносят металлическим или резиновым шпателем.",
     "tools": [
       "Губка морская натуральная PAVAN",
       "Кельма PAVAN 825 нерж. 200*80 с деревянной ручкой"
@@ -991,6 +1288,17 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-363-363-barilievo/interior-1.webp",
       "assets/effects/sm-363-363-barilievo/interior-2.webp"
+    ],
+    "specs": {
+      "base": "Грунт-краска Base, 1 слой",
+      "layers": "2 слоя: Base → Barilievo → Perla Vernici",
+      "finish": "под защитным перламутровым лаком Perla Vernici",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-363-363-barilievo/main.webp",
+      "assets/effects/sm-363-363-barilievo/interior-1.webp",
+      "assets/effects/sm-363-363-barilievo/interior-2.webp"
     ]
   },
   {
@@ -998,7 +1306,7 @@ const effects = [
     "number": "343",
     "title": "343 Art Beton",
     "family": "Бетон и лофт",
-    "intro": "343 Art Beton: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "В этом Art Beton под фактурной штукатуркой лежит перламутровая металлизированная краска Effetto Metallico — она даёт мягкое свечение из-под слоя. Перед нанесением Art Beton поверхность оклеивают малярным скотчем, задавая геометрию, штукатурку кладут кельмой в один слой, а после поверхностного высыхания скотч снимают. Основание — Primer Di Quarzo.",
     "tools": [
       "Кельма PAVAN 894 нерж. 240*100 с пластиковой ручкой"
     ],
@@ -1022,14 +1330,26 @@ const effects = [
     "tags": [],
     "sourceUrl": "https://sanmarco-vernici.ru/343-art-beton.html",
     "mainLocal": "assets/effects/sm-343-343-art-beton/main.webp",
-    "interiorLocal": []
+    "interiorLocal": [],
+    "specs": {
+      "base": "Грунт-краска Primer Di Quarzo, 1 слой",
+      "layers": "2 слоя: Primer Di Quarzo → Effetto Metallico → Art Beton (1 слой по скотчу)",
+      "finish": "",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-343-343-art-beton/main.webp",
+      "assets/effects/sm-343-343-art-beton/extra-1.webp",
+      "assets/effects/sm-343-343-art-beton/extra-2.webp",
+      "assets/effects/sm-343-343-art-beton/extra-3.webp"
+    ]
   },
   {
     "id": "sm-335-335-plastica---decoro",
     "number": "335",
     "title": "335 Plastica - Decoro",
     "family": "Металл и перламутр",
-    "intro": "335 Plastica - Decoro: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Plastica Decoro здесь работает как двухцветная фактура: первый слой кельмой ложится однородно, второй наносят участками и по сырому вводят второй оттенок, после чего приглаживают. Переходы получаются мягкими, с глубиной. Грунт-краска Colore в один слой готовит основание и задаёт общий тон.",
     "tools": [],
     "steps": [
       {
@@ -1049,6 +1369,19 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-335-335-plastica---decoro/interior-1.webp",
       "assets/effects/sm-335-335-plastica---decoro/interior-2.webp"
+    ],
+    "specs": {
+      "base": "Грунт-краска Colore, 1 слой",
+      "layers": "2 слоя: Colore → Plastica Decoro (второй слой со вторым оттенком)",
+      "finish": "",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-335-335-plastica---decoro/main.webp",
+      "assets/effects/sm-335-335-plastica---decoro/interior-1.webp",
+      "assets/effects/sm-335-335-plastica---decoro/interior-2.webp",
+      "assets/effects/sm-335-335-plastica---decoro/step-1.webp",
+      "assets/effects/sm-335-335-plastica---decoro/step-2.webp"
     ]
   },
   {
@@ -1056,7 +1389,7 @@ const effects = [
     "number": "376",
     "title": "376 Provence",
     "family": "Травертин",
-    "intro": "376 Provence: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Provence — фактурная штукатурка, которую наносят кельмой в один-два слоя в зависимости от нужной толщины рельефа; второй слой наращивает рисунок участками. После полного высыхания идёт полупрозрачный лессирующий слой Safari, который проявляет рельеф. Основание — Colore Struttura, защита — матовый лак Barriera.",
     "tools": [
       "Кельма PAVAN 817 PV пластиковая белая 240*100"
     ],
@@ -1087,6 +1420,19 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-376-376-provence/interior-1.webp",
       "assets/effects/sm-376-376-provence/interior-2.webp"
+    ],
+    "specs": {
+      "base": "Грунт-краска Colore Struttura, 1 слой",
+      "layers": "1–2 слоя: Colore Struttura → Provence → Safari → лак Barriera",
+      "finish": "матовая, под защитным матовым лаком Barriera",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-376-376-provence/main.webp",
+      "assets/effects/sm-376-376-provence/interior-1.webp",
+      "assets/effects/sm-376-376-provence/interior-2.webp",
+      "assets/effects/sm-376-376-provence/step-1.webp",
+      "assets/effects/sm-376-376-provence/step-2.webp"
     ]
   },
   {
@@ -1094,7 +1440,7 @@ const effects = [
     "number": "330",
     "title": "330 Art Beton",
     "family": "Бетон и лофт",
-    "intro": "330 Art Beton: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Art Beton строит сдержанную бетонную плоскость: первый слой кельмой заполняет поверхность, второй наносят участками, дают подсохнуть и приглаживают. Второй слой можно вести другим цветом — тогда рисунок становится заметнее. Грунт-краска Colore Struttura с кварцевым наполнителем и матовый лак Barriera завершают систему.",
     "tools": [],
     "steps": [
       {
@@ -1119,40 +1465,19 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-330-330-art-beton/interior-1.webp",
       "assets/effects/sm-330-330-art-beton/interior-2.webp"
-    ]
-  },
-  {
-    "id": "sm-305-305-marmorino-classico-t505---marmorino-classico-baza---velature-baza",
-    "number": "305",
-    "title": "304 Marmorino Classico T505 + Marmorino Classico T505-90% + Velature (база)",
-    "family": "Венецианские",
-    "intro": "304 Marmorino Classico T505 + Marmorino Classico T505-90% + Velature (база): декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
-    "tools": [
-      "Кельма SB-PT-E нерж. 200*80 с эргономичной ручкой"
     ],
-    "steps": [
-      {
-        "text": "Грунтовка глубокого проникновения с кварцевым наполнителем ColorQuarzPrimer. Наносится валиком в один слой. Можно разбавить водой на 5-15% водой в зависимости от впитывающей способности поверхности.",
-        "materialName": "ColorQuarzPrimer",
-        "materialSlug": "colorquarzprimer"
-      },
-      {
-        "text": "Наносим известковую штукатурку Marmorino Classico. Наносится кельмой в 2 слоя. Первый слой наносят однородно, заполняя поверхность. Второй слой наносят участками, добавляя второй оттенок и создавая рисунок.",
-        "materialName": "Marmorino Classico",
-        "materialSlug": "marmorino"
-      },
-      {
-        "text": "Наносим декоративное покрытие Велатура в выбранном цвете. Материал разбавляется водой от 70 до 100%, наносится при помощи губки или кисти хаотичными мазками.",
-        "materialName": "Велатура",
-        "materialSlug": null
-      }
-    ],
-    "tags": [],
-    "sourceUrl": "https://sanmarco-vernici.ru/305-marmorino-classico-t505---marmorino-classico-baza---velature-baza.html",
-    "mainLocal": "assets/effects/sm-305-305-marmorino-classico-t505---marmorino-classico-baza---velature-baza/main.webp",
-    "interiorLocal": [
-      "assets/effects/sm-305-305-marmorino-classico-t505---marmorino-classico-baza---velature-baza/interior-1.webp",
-      "assets/effects/sm-305-305-marmorino-classico-t505---marmorino-classico-baza---velature-baza/interior-2.webp"
+    "specs": {
+      "base": "Грунт-краска Colore Struttura, 1 слой",
+      "layers": "2 слоя: Colore Struttura → Art Beton → лак Barriera",
+      "finish": "матовая, под защитным матовым лаком Barriera",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-330-330-art-beton/main.webp",
+      "assets/effects/sm-330-330-art-beton/interior-1.webp",
+      "assets/effects/sm-330-330-art-beton/interior-2.webp",
+      "assets/effects/sm-330-330-art-beton/step-1.webp",
+      "assets/effects/sm-330-330-art-beton/step-2.webp"
     ]
   },
   {
@@ -1160,7 +1485,7 @@ const effects = [
     "number": "311",
     "title": "311 Art Beton",
     "family": "Бетон и лофт",
-    "intro": "311 Art Beton: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Бетонная фактура Art Beton держится на двух слоях штукатурки: первый кладут кельмой ровно, второй — участками, с приглаживанием по подсохшему материалу. Поверхность выходит матовой, с мягкими перепадами тона. Перед работой стены покрывают Colore Struttura в один слой, а для стойкости к влажной уборке рекомендуют матовый лак Barriera.",
     "tools": [],
     "steps": [
       {
@@ -1185,6 +1510,19 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-311-311-art-beton/interior-1.webp",
       "assets/effects/sm-311-311-art-beton/interior-2.webp"
+    ],
+    "specs": {
+      "base": "Грунт-краска Colore Struttura, 1 слой",
+      "layers": "2 слоя: Colore Struttura → Art Beton → лак Barriera",
+      "finish": "матовая, под защитным матовым лаком Barriera",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-311-311-art-beton/main.webp",
+      "assets/effects/sm-311-311-art-beton/interior-1.webp",
+      "assets/effects/sm-311-311-art-beton/interior-2.webp",
+      "assets/effects/sm-311-311-art-beton/step-1.webp",
+      "assets/effects/sm-311-311-art-beton/step-2.webp"
     ]
   },
   {
@@ -1192,7 +1530,7 @@ const effects = [
     "number": "304",
     "title": "304 Marmorino Classico T505 + Marmorino Classico T505-90% + Velature (база)",
     "family": "Венецианские",
-    "intro": "304 Marmorino Classico T505 + Marmorino Classico T505-90% + Velature (база): декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Marmorino Classico наносят кельмой в два слоя: первый однородно закрывает плоскость, второй идёт участками со вторым оттенком и формирует рисунок. Сверху — Велатура, разведённая водой и нанесённая губкой или кистью хаотичными мазками. Основание — ColorQuarzPrimer с кварцевым наполнителем в один слой.",
     "tools": [
       "Кельма PAVAN 894 нерж. 200*80 с пластиковой ручкой"
     ],
@@ -1219,6 +1557,19 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-304-304-marmorino-classico-t505---marmorino-classico-t505-90---velature-baza/interior-1.webp",
       "assets/effects/sm-304-304-marmorino-classico-t505---marmorino-classico-t505-90---velature-baza/interior-2.webp"
+    ],
+    "specs": {
+      "base": "Грунтовка глубокого проникновения ColorQuarzPrimer, 1 слой",
+      "layers": "2 слоя: ColorQuarzPrimer → Marmorino Classico (2 слоя) → Велатура",
+      "finish": "",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-304-304-marmorino-classico-t505---marmorino-classico-t505-90---velature-baza/main.webp",
+      "assets/effects/sm-304-304-marmorino-classico-t505---marmorino-classico-t505-90---velature-baza/interior-1.webp",
+      "assets/effects/sm-304-304-marmorino-classico-t505---marmorino-classico-t505-90---velature-baza/interior-2.webp",
+      "assets/effects/sm-304-304-marmorino-classico-t505---marmorino-classico-t505-90---velature-baza/step-1.webp",
+      "assets/effects/sm-304-304-marmorino-classico-t505---marmorino-classico-t505-90---velature-baza/step-2.webp"
     ]
   },
   {
@@ -1226,7 +1577,7 @@ const effects = [
     "number": "358",
     "title": "358 Rustic",
     "family": "Авторские",
-    "intro": "358 Rustic: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Rustic — фактурная штукатурка, которую можно вести в один или два слоя, подбирая толщину под задуманный рельеф. Готовую поверхность закрепляют матовым лессирующим составом Cera Decor: его наносят губкой в один слой, и он же выделяет фактуру. Основание — Primer Di Quarzo с кварцевым наполнителем.",
     "tools": [
       "Губка целлюлоза полумесяц",
       "Кельма Pavan 816/PIT 240*100 трапеция из нержавеющей стали"
@@ -1254,6 +1605,17 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-358-358-rustic/interior-1.webp",
       "assets/effects/sm-358-358-rustic/interior-2.webp"
+    ],
+    "specs": {
+      "base": "Грунт-краска Primer Di Quarzo, 1 слой",
+      "layers": "1–2 слоя: Primer Di Quarzo → Rustic → Cera Decor",
+      "finish": "матовая, под защитным матовым лессирующим составом Cera Decor",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-358-358-rustic/main.webp",
+      "assets/effects/sm-358-358-rustic/interior-1.webp",
+      "assets/effects/sm-358-358-rustic/interior-2.webp"
     ]
   },
   {
@@ -1261,7 +1623,7 @@ const effects = [
     "number": "302",
     "title": "302 Rilievo + Cadoro 0617",
     "family": "Металл и перламутр",
-    "intro": "302 Rilievo + Cadoro 0617: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Рильево кладут кельмой в один-два слоя хаотичными мазками — так складывается неровный каменный рисунок. По высохшей поверхности губкой проходят краску Cadoro в технике патинирования, и она проявляет рельеф цветом. Основание — Color Quarz Primer; между слоями штукатурки выдерживают технологические паузы.",
     "tools": [
       "Шпатель PAVAN венецианский 100 мм"
     ],
@@ -1288,6 +1650,19 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-302-302-rilievo---cadoro-0617/interior-1.webp",
       "assets/effects/sm-302-302-rilievo---cadoro-0617/interior-2.webp"
+    ],
+    "specs": {
+      "base": "Грунт глубокого проникновения Color Quarz Primer, 1 слой",
+      "layers": "1–2 слоя: Color Quarz Primer → Рильево → Cadoro (патинирование)",
+      "finish": "",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-302-302-rilievo---cadoro-0617/main.webp",
+      "assets/effects/sm-302-302-rilievo---cadoro-0617/interior-1.webp",
+      "assets/effects/sm-302-302-rilievo---cadoro-0617/interior-2.webp",
+      "assets/effects/sm-302-302-rilievo---cadoro-0617/step-1.webp",
+      "assets/effects/sm-302-302-rilievo---cadoro-0617/step-2.webp"
     ]
   },
   {
@@ -1295,7 +1670,7 @@ const effects = [
     "number": "357",
     "title": "357 Romano",
     "family": "Авторские",
-    "intro": "357 Romano: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Romano начинают с ровного тонкого слоя от угла до угла; после высыхания второй слой наносят фактурным валиком или кельмой и проходят специальной щёткой-гребёнкой, которая и создаёт рисунок. Завершает перламутровый лак Perla Vernici, нанесённый губкой или валиком в один слой, причём в несколько цветов. Основание — Primer Di Quarzo.",
     "tools": [
       "Губка целлюлоза полумесяц",
       "Кельма SB-PT-E нерж. 200*80 с эргономичной ручкой"
@@ -1323,6 +1698,17 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-357-357-romano/interior-1.webp",
       "assets/effects/sm-357-357-romano/interior-2.webp"
+    ],
+    "specs": {
+      "base": "Грунт-краска Primer Di Quarzo, 1 слой",
+      "layers": "2 слоя: Primer Di Quarzo → Romano → Perla Vernici",
+      "finish": "под защитным перламутровым лаком Perla Vernici",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-357-357-romano/main.webp",
+      "assets/effects/sm-357-357-romano/interior-1.webp",
+      "assets/effects/sm-357-357-romano/interior-2.webp"
     ]
   },
   {
@@ -1330,7 +1716,7 @@ const effects = [
     "number": "298",
     "title": "298 Marcopolo Luxury (Oro Zecchino) +Concret Art C124 + С120",
     "family": "Металл и перламутр",
-    "intro": "298 Marcopolo Luxury (Oro Zecchino) +Concret Art C124 + С120: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Сначала кистью хаотичными мазками наносят Marcopolo luxury — именно этот слой даёт золотое сияние изнутри, и его можно положить не на всю стену, а на выбранные участки. Сверху кельмой идут Concret Art в выбранных цветах, создавая фактурный рисунок. Основание — Color Quarz Primer в один слой.",
     "tools": [
       "Кельма PAVAN 844 нерж. 200*80 с резиновой ручкой box \"Золото Венеции\""
     ],
@@ -1357,6 +1743,19 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-298-298-marcopolo-luxury-oro-zecchino--concret-art-c124---s120/interior-1.webp",
       "assets/effects/sm-298-298-marcopolo-luxury-oro-zecchino--concret-art-c124---s120/interior-2.webp"
+    ],
+    "specs": {
+      "base": "Грунт глубокого проникновения Color Quarz Primer, 1 слой",
+      "layers": "3 этапа: Color Quarz Primer → Marcopolo luxury → Concret Art",
+      "finish": "",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-298-298-marcopolo-luxury-oro-zecchino--concret-art-c124---s120/main.webp",
+      "assets/effects/sm-298-298-marcopolo-luxury-oro-zecchino--concret-art-c124---s120/interior-1.webp",
+      "assets/effects/sm-298-298-marcopolo-luxury-oro-zecchino--concret-art-c124---s120/interior-2.webp",
+      "assets/effects/sm-298-298-marcopolo-luxury-oro-zecchino--concret-art-c124---s120/step-1.webp",
+      "assets/effects/sm-298-298-marcopolo-luxury-oro-zecchino--concret-art-c124---s120/step-2.webp"
     ]
   },
   {
@@ -1364,7 +1763,7 @@ const effects = [
     "number": "353",
     "title": "353 Barilievo",
     "family": "Авторские",
-    "intro": "353 Barilievo: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "В этой версии Barilievo второй слой наносят кельмой круговыми движениями, и на поверхности остаются завитки-вензели. Первый слой закрывает плоскость однородно, а после высыхания неровности при желании снимают шкуркой. Фактуру выделяет матовый восковой состав Cera Decor, нанесённый губкой в один слой.",
     "tools": [
       "Губка морская натуральная PAVAN",
       "Шпатель PAVAN венецианский 100 мм",
@@ -1393,6 +1792,19 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-353-353-barilievo/interior-1.webp",
       "assets/effects/sm-353-353-barilievo/interior-2.webp"
+    ],
+    "specs": {
+      "base": "Грунт-краска Base, 1 слой",
+      "layers": "2 слоя: Base → Barilievo → Cera Decor",
+      "finish": "матовая, под защитным матовым восковым составом Cera Decor",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-353-353-barilievo/main.webp",
+      "assets/effects/sm-353-353-barilievo/interior-1.webp",
+      "assets/effects/sm-353-353-barilievo/interior-2.webp",
+      "assets/effects/sm-353-353-barilievo/step-1.webp",
+      "assets/effects/sm-353-353-barilievo/step-2.webp"
     ]
   },
   {
@@ -1400,7 +1812,7 @@ const effects = [
     "number": "310",
     "title": "310 Travertino",
     "family": "Травертин",
-    "intro": "310 Travertino: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Travertino ведут в два слоя: первый кельмой задаёт рисунок, второй наносят другим цветом участками, а затем проявляют лессирующим составом Pelle. Получается травертиновая плоскость с цветовой глубиной и спокойным рельефом. Под штукатурку — Colore Struttura, поверх — матовый лак Barriera для стойкости к мокрой уборке.",
     "tools": [],
     "steps": [
       {
@@ -1425,6 +1837,19 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-310-310-travertino/interior-1.webp",
       "assets/effects/sm-310-310-travertino/interior-2.webp"
+    ],
+    "specs": {
+      "base": "Грунт-краска Colore Struttura, 1 слой",
+      "layers": "2 слоя: Colore Struttura → Travertino → Pelle → лак Barriera",
+      "finish": "матовая, под защитным матовым лаком Barriera",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-310-310-travertino/main.webp",
+      "assets/effects/sm-310-310-travertino/interior-1.webp",
+      "assets/effects/sm-310-310-travertino/interior-2.webp",
+      "assets/effects/sm-310-310-travertino/step-1.webp",
+      "assets/effects/sm-310-310-travertino/step-2.webp"
     ]
   },
   {
@@ -1432,7 +1857,7 @@ const effects = [
     "number": "350",
     "title": "350 Traverta",
     "family": "Авторские",
-    "intro": "350 Traverta: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Traverta создаёт травертиновую поверхность с продирами: второй слой кладут полностью и по сырому процарапывают ребром кельмы или специальной щёткой, после чего приглаживают. Штукатурка колеруется по каталогу. Фактуру подчёркивает матовый лессирующий Pastello Vernici, нанесённый губкой; основание — Primer Di Quarzo.",
     "tools": [
       "Губка целлюлоза полумесяц",
       "Кельма PAVAN 894 нерж. 240*100 с пластиковой ручкой"
@@ -1460,6 +1885,19 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-350-350-traverta/interior-1.webp",
       "assets/effects/sm-350-350-traverta/interior-2.webp"
+    ],
+    "specs": {
+      "base": "Грунт-краска Primer Di Quarzo, 1 слой",
+      "layers": "2 слоя: Primer Di Quarzo → Traverta → Pastello Vernici",
+      "finish": "матовая, под защитным матовым лессирующим составом Pastello Vernici",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-350-350-traverta/main.webp",
+      "assets/effects/sm-350-350-traverta/interior-1.webp",
+      "assets/effects/sm-350-350-traverta/interior-2.webp",
+      "assets/effects/sm-350-350-traverta/step-1.webp",
+      "assets/effects/sm-350-350-traverta/step-2.webp"
     ]
   },
   {
@@ -1467,7 +1905,7 @@ const effects = [
     "number": "348",
     "title": "348 Sollievo",
     "family": "Авторские",
-    "intro": "348 Sollievo: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Sollievo — фактурная штукатурка, которую кладут в один-два слоя, наращивая нужную толщину рельефа. Чем плотнее слой, тем заметнее игра света на выступах. Готовую поверхность закрепляют и подчёркивают матовым лессирующим составом Cera Decor, нанесённым губкой в один слой. Основание — Primer Di Quarzo с кварцевым наполнителем.",
     "tools": [
       "Губка искусственная для декора 160х110х60",
       "Кельма PAVAN 803 нерж. 240*100 с деревянной ручкой"
@@ -1495,6 +1933,19 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-348-348-sollievo/interior-1.webp",
       "assets/effects/sm-348-348-sollievo/interior-2.webp"
+    ],
+    "specs": {
+      "base": "Грунт-краска Primer Di Quarzo, 1 слой",
+      "layers": "1–2 слоя: Primer Di Quarzo → Sollievo → Cera Decor",
+      "finish": "матовая, под защитным матовым лессирующим составом Cera Decor",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-348-348-sollievo/main.webp",
+      "assets/effects/sm-348-348-sollievo/interior-1.webp",
+      "assets/effects/sm-348-348-sollievo/interior-2.webp",
+      "assets/effects/sm-348-348-sollievo/step-1.webp",
+      "assets/effects/sm-348-348-sollievo/step-2.webp"
     ]
   },
   {
@@ -1502,7 +1953,7 @@ const effects = [
     "number": "345",
     "title": "345 Traverta",
     "family": "Авторские",
-    "intro": "345 Traverta: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Здесь Traverta завершает перламутровый состав Seta: травертиновую фактуру с продирами получают во втором слое, процарапывая его ребром кельмы или щёткой, а затем приглаживают. Seta наносят губкой в один слой, и он даёт мягкое мерцание. Основание — Primer Di Quarzo; штукатурка колеруется по каталогу.",
     "tools": [
       "Губка целлюлоза полумесяц",
       "Кельма PAVAN 844 нерж. 240*100 с резиновой ручкой box \"Золото Венеции\""
@@ -1530,6 +1981,20 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-345-345-traverta/interior-1.webp",
       "assets/effects/sm-345-345-traverta/interior-2.webp"
+    ],
+    "specs": {
+      "base": "Грунт-краска Primer Di Quarzo, 1 слой",
+      "layers": "2 слоя: Primer Di Quarzo → Traverta → Seta",
+      "finish": "под защитным перламутровым лессирующим составом Seta",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-345-345-traverta/main.webp",
+      "assets/effects/sm-345-345-traverta/interior-1.webp",
+      "assets/effects/sm-345-345-traverta/interior-2.webp",
+      "assets/effects/sm-345-345-traverta/step-1.webp",
+      "assets/effects/sm-345-345-traverta/step-2.webp",
+      "assets/effects/sm-345-345-traverta/step-3.webp"
     ]
   },
   {
@@ -1537,7 +2002,7 @@ const effects = [
     "number": "344",
     "title": "344 Lucetezza Alluminio",
     "family": "Авторские",
-    "intro": "344 Lucetezza Alluminio: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Lucetezza — декоративная краска с песчаной составляющей: её наносят кистью в один слой вертикальными движениями, а в первые минуты после нанесения распределяют песок по поверхности, формируя текстуру. Рисунок получается сдержанным, с лёгким металлическим отблеском. Грунт — Base в цвет финиша, защита — матовое покрытие Finitura.",
     "tools": [
       "Кисть плоская 120 мм",
       "Кисть плоская для декора фуксия 102 мм"
@@ -1565,6 +2030,20 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-344-344-lucetezza-alluminio/interior-1.webp",
       "assets/effects/sm-344-344-lucetezza-alluminio/interior-2.webp"
+    ],
+    "specs": {
+      "base": "Грунт-краска Base в цвет финиша, 1 слой",
+      "layers": "1 слой: Base → Lucetezza → Finitura",
+      "finish": "матовая, под защитным матовым лессирующим покрытием Finitura",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-344-344-lucetezza-alluminio/main.webp",
+      "assets/effects/sm-344-344-lucetezza-alluminio/interior-1.webp",
+      "assets/effects/sm-344-344-lucetezza-alluminio/interior-2.webp",
+      "assets/effects/sm-344-344-lucetezza-alluminio/step-1.webp",
+      "assets/effects/sm-344-344-lucetezza-alluminio/step-2.webp",
+      "assets/effects/sm-344-344-lucetezza-alluminio/step-3.webp"
     ]
   },
   {
@@ -1572,7 +2051,7 @@ const effects = [
     "number": "337",
     "title": "337 Materica",
     "family": "Авторские",
-    "intro": "337 Materica: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Materica — акриловая штукатурка, которую ведут в два слоя: первый равномерно закрывает плоскость, второй идёт горизонтально и местами оставляет кратеры, похожие на природные выщерблины. При приглаживании они читаются как рельеф камня. Сверху губкой наносят Velature — он укрепляет поверхность и добавляет стойкость к мытью. Основание — Color Quarz Primer.",
     "tools": [
       "Кельма Pavan 816/PIT 200*80 трапеция из нержавеющей стали"
     ],
@@ -1599,6 +2078,17 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-337-337-materica/interior-1.webp",
       "assets/effects/sm-337-337-materica/interior-2.webp"
+    ],
+    "specs": {
+      "base": "Грунт глубокого проникновения Color Quarz Primer, 1 слой",
+      "layers": "2 слоя: Color Quarz Primer → Materica → Velature",
+      "finish": "",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-337-337-materica/main.webp",
+      "assets/effects/sm-337-337-materica/interior-1.webp",
+      "assets/effects/sm-337-337-materica/interior-2.webp"
     ]
   },
   {
@@ -1606,7 +2096,7 @@ const effects = [
     "number": "327",
     "title": "327 Bellisimo",
     "family": "Авторские",
-    "intro": "327 Bellisimo: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Bellissimo наносят кельмой в вертикальных направлениях: первый слой заполняет плоскость, второй идёт после высыхания, и по сырому вводится второй оттенок — неколерованная база. Для более контрастного или мягкого эффекта местами возвращают первый цвет. Грунт-краска Colore и матовый лак Barriera дополняют систему.",
     "tools": [],
     "steps": [
       {
@@ -1631,6 +2121,19 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-327-327-bellisimo/interior-1.webp",
       "assets/effects/sm-327-327-bellisimo/interior-2.webp"
+    ],
+    "specs": {
+      "base": "Грунт-краска Colore в цвет финиша, 1 слой",
+      "layers": "2 слоя: Colore → Bellissimo (второй слой со вторым оттенком) → лак Barriera",
+      "finish": "матовая, под защитным матовым лаком Barriera",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-327-327-bellisimo/main.webp",
+      "assets/effects/sm-327-327-bellisimo/interior-1.webp",
+      "assets/effects/sm-327-327-bellisimo/interior-2.webp",
+      "assets/effects/sm-327-327-bellisimo/step-1.webp",
+      "assets/effects/sm-327-327-bellisimo/step-2.webp"
     ]
   },
   {
@@ -1638,7 +2141,7 @@ const effects = [
     "number": "306",
     "title": "306 Barilievo",
     "family": "Авторские",
-    "intro": "306 Barilievo: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "В этой системе Barilievo получает выраженную фактуру: второй слой наносят морской губкой и затем приглаживают кельмой. Сверху идёт лессирующее покрытие Lucetezza, слегка разведённое водой и нанесённое губкой или кистью хаотичными мазками. Основание — Primer Di Quarzo в один слой.",
     "tools": [
       "Кельма PAVAN 894 нерж. 200*80 с пластиковой ручкой"
     ],
@@ -1665,6 +2168,17 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-306-306-barilievo-morskaya-gubka/interior-1.webp",
       "assets/effects/sm-306-306-barilievo-morskaya-gubka/interior-2.webp"
+    ],
+    "specs": {
+      "base": "Грунтовка глубокого проникновения Primer Di Quarzo, 1 слой",
+      "layers": "2 слоя: Primer Di Quarzo → Barilievo → Lucetezza",
+      "finish": "",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-306-306-barilievo-morskaya-gubka/main.webp",
+      "assets/effects/sm-306-306-barilievo-morskaya-gubka/interior-1.webp",
+      "assets/effects/sm-306-306-barilievo-morskaya-gubka/interior-2.webp"
     ]
   },
   {
@@ -1672,7 +2186,7 @@ const effects = [
     "number": "297",
     "title": "297 Concret Art C140 + база",
     "family": "Авторские",
-    "intro": "297 Concret Art C140 + база: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Concret Art укладывают кельмой в два слоя: первый однородно закрывает поверхность, второй наносят участками, создавая рисунок, и вводят второй выбранный цвет. Поверхность читается как бетон с цветовыми переливами. Основание — Color Quarz Primer глубокого проникновения в один слой.",
     "tools": [
       "Кельма PAVAN 894 нерж. 200*80 с пластиковой ручкой"
     ],
@@ -1694,6 +2208,19 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-297-297-concret-art-c140---baza/interior-1.webp",
       "assets/effects/sm-297-297-concret-art-c140---baza/interior-2.webp"
+    ],
+    "specs": {
+      "base": "Грунт глубокого проникновения Color Quarz Primer, 1 слой",
+      "layers": "2 слоя: Color Quarz Primer → Concret Art (второй слой со вторым цветом)",
+      "finish": "",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-297-297-concret-art-c140---baza/main.webp",
+      "assets/effects/sm-297-297-concret-art-c140---baza/interior-1.webp",
+      "assets/effects/sm-297-297-concret-art-c140---baza/interior-2.webp",
+      "assets/effects/sm-297-297-concret-art-c140---baza/step-1.webp",
+      "assets/effects/sm-297-297-concret-art-c140---baza/step-2.webp"
     ]
   },
   {
@@ -1701,7 +2228,7 @@ const effects = [
     "number": "296",
     "title": "296 Fenice T647 + T617 + база",
     "family": "Авторские",
-    "intro": "296 Fenice T647 + T617 + база: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Fenice — венецианская штукатурка, которую наносят шпателем или кельмой в два-три слоя и заглаживают до глянцевого блеска. Тон и глубина зависят от числа слоёв и движения инструмента. Основание — Color Quarz Primer в один слой; между слоями штукатурки нужны технологические паузы.",
     "tools": [
       "Шпатель нержавеющий пластик. ручка Pennelli TIGRE"
     ],
@@ -1723,6 +2250,19 @@ const effects = [
     "interiorLocal": [
       "assets/effects/sm-296-296-fenice-t647---t617---baza/interior-1.webp",
       "assets/effects/sm-296-296-fenice-t647---t617---baza/interior-2.webp"
+    ],
+    "specs": {
+      "base": "Грунт глубокого проникновения Color Quarz Primer, 1 слой",
+      "layers": "2–3 слоя: Color Quarz Primer → Fenice",
+      "finish": "глянцевая, заглаживание до блеска",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-296-296-fenice-t647---t617---baza/main.webp",
+      "assets/effects/sm-296-296-fenice-t647---t617---baza/interior-1.webp",
+      "assets/effects/sm-296-296-fenice-t647---t617---baza/interior-2.webp",
+      "assets/effects/sm-296-296-fenice-t647---t617---baza/step-1.webp",
+      "assets/effects/sm-296-296-fenice-t647---t617---baza/step-2.webp"
     ]
   },
   {
@@ -1730,7 +2270,7 @@ const effects = [
     "number": "293",
     "title": "293 Marmo Antico + Cadoro Velvet база",
     "family": "Бархат и замша",
-    "intro": "293 Marmo Antico + Cadoro Velvet база: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Marmo Antico даёт каменную основу: два слоя кельмой, на втором по сырому проводят ребром кельмы и приглаживают. Сверху губкой наносят Cadoro Velvet в технике патинирования — покрытие смягчает рисунок и добавляет бархатистую глубину. Основание — Color Quarz Primer в один слой.",
     "tools": [
       "Кельма PAVAN 894 нерж. 200*80 с пластиковой ручкой"
     ],
@@ -1754,14 +2294,26 @@ const effects = [
     "tags": [],
     "sourceUrl": "https://sanmarco-vernici.ru/293-marmo-antico---cadoro-velvet-baza.html",
     "mainLocal": "assets/effects/sm-293-293-marmo-antico---cadoro-velvet-baza/main.webp",
-    "interiorLocal": []
+    "interiorLocal": [],
+    "specs": {
+      "base": "Грунт глубокого проникновения Color Quarz Primer, 1 слой",
+      "layers": "2 слоя: Color Quarz Primer → Marmo Antico → Cadoro Velvet (патинирование)",
+      "finish": "",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-293-293-marmo-antico---cadoro-velvet-baza/main.webp",
+      "assets/effects/sm-293-293-marmo-antico---cadoro-velvet-baza/extra-1.webp",
+      "assets/effects/sm-293-293-marmo-antico---cadoro-velvet-baza/extra-2.webp",
+      "assets/effects/sm-293-293-marmo-antico---cadoro-velvet-baza/extra-3.webp"
+    ]
   },
   {
     "id": "sm-281-281-intonachino-minerale-t516-t524",
     "number": "281",
     "title": "281 Intonachino Minerale T516+T524",
     "family": "Камень и минералы",
-    "intro": "281 Intonachino Minerale T516+T524: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Intonachino Minerale G.F. наносят кельмой в два слоя: первый однородно заполняет плоскость, второй идёт участками со вторым оттенком и формирует рисунок. Поверхность остаётся минеральной, с мягкой неоднородностью цвета. Основание — Color Quarz Primer глубокого проникновения.",
     "tools": [
       "Кельма PAVAN 894 нерж. 240*100 с пластиковой ручкой"
     ],
@@ -1780,14 +2332,26 @@ const effects = [
     "tags": [],
     "sourceUrl": "https://sanmarco-vernici.ru/281-intonachino-minerale-t516-t524.html",
     "mainLocal": "assets/effects/sm-281-281-intonachino-minerale-t516-t524/main.webp",
-    "interiorLocal": []
+    "interiorLocal": [],
+    "specs": {
+      "base": "Грунт глубокого проникновения Color Quarz Primer, 1 слой",
+      "layers": "2 слоя: Color Quarz Primer → Intonachino Minerale G.F. (второй слой со вторым оттенком)",
+      "finish": "",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-281-281-intonachino-minerale-t516-t524/main.webp",
+      "assets/effects/sm-281-281-intonachino-minerale-t516-t524/extra-1.webp",
+      "assets/effects/sm-281-281-intonachino-minerale-t516-t524/extra-2.webp",
+      "assets/effects/sm-281-281-intonachino-minerale-t516-t524/extra-3.webp"
+    ]
   },
   {
     "id": "sm-200-200",
     "number": "200",
     "title": "200 Rilievo + Cadoro Velvet 0507 + Marcopolo Luxury alluminio",
     "family": "Бархат и замша",
-    "intro": "200 Rilievo + Cadoro Velvet 0507 + Marcopolo Luxury alluminio: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Здесь три слоя работают на глубину: Рильево кельмой создаёт неровный каменный рисунок, Cadoro губкой патинирует его, а Marcopolo luxury губкой или кистью добавляет мягкое свечение. Каждый слой наносят по высохшему предыдущему. Основание — Color Quarz Primer в один слой.",
     "tools": [],
     "steps": [
       {
@@ -1814,14 +2378,26 @@ const effects = [
     "tags": [],
     "sourceUrl": "https://sanmarco-vernici.ru/200.html",
     "mainLocal": "assets/effects/sm-200-200/main.webp",
-    "interiorLocal": []
+    "interiorLocal": [],
+    "specs": {
+      "base": "Грунт глубокого проникновения Color Quarz Primer, 1 слой",
+      "layers": "3 слоя: Color Quarz Primer → Рильево → Cadoro → Marcopolo luxury",
+      "finish": "",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-200-200/main.webp",
+      "assets/effects/sm-200-200/extra-1.webp",
+      "assets/effects/sm-200-200/extra-2.webp",
+      "assets/effects/sm-200-200/extra-3.webp"
+    ]
   },
   {
     "id": "sm-278-278-intonachino-minerale-t515---velature-a641-70",
     "number": "278",
     "title": "156 Intonachino Minerale база + Velature A642",
     "family": "Камень и минералы",
-    "intro": "156 Intonachino Minerale база + Velature A642: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Известковая Intonachino Minerale G.F. ложится в два слоя, второй создаёт рисунок участками, без добавления второго цвета. По высохшей поверхности губкой проходят Velatura — он проявляет фактуру и даёт дополнительную защиту. Основание — Color Quarz Primer в один слой; работа ведётся кельмой.",
     "tools": [
       "Кельма PAVAN 824 нерж. 200*80 с резиновой ручкой box"
     ],
@@ -1845,14 +2421,26 @@ const effects = [
     "tags": [],
     "sourceUrl": "https://sanmarco-vernici.ru/278-intonachino-minerale-t515---velature-a641-70.html",
     "mainLocal": "assets/effects/sm-278-278-intonachino-minerale-t515---velature-a641-70/main.webp",
-    "interiorLocal": []
+    "interiorLocal": [],
+    "specs": {
+      "base": "Грунт глубокого проникновения Color Quarz Primer, 1 слой",
+      "layers": "2 слоя: Color Quarz Primer → Intonachino Minerale G.F. → Velatura",
+      "finish": "",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-278-278-intonachino-minerale-t515---velature-a641-70/main.webp",
+      "assets/effects/sm-278-278-intonachino-minerale-t515---velature-a641-70/extra-1.webp",
+      "assets/effects/sm-278-278-intonachino-minerale-t515---velature-a641-70/extra-2.webp",
+      "assets/effects/sm-278-278-intonachino-minerale-t515---velature-a641-70/extra-3.webp"
+    ]
   },
   {
     "id": "sm-295-295-marcopolo-luxury-oro-zecchino---fenice",
     "number": "295",
     "title": "295 Marcopolo Luxury (Oro Zecchino) + Fenice",
     "family": "Металл и перламутр",
-    "intro": "295 Marcopolo Luxury (Oro Zecchino) + Fenice: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Золотой слой Marcopolo luxury наносят кистью хаотичными мазками — он светится изнутри и может закрывать не всю стену, а выбранные участки. Поверх шпателем или кельмой идут два-три слоя Fenice, местами оставляя золото видимым. Основание — Color Quarz Primer в один слой.",
     "tools": [
       "Кельма PAVAN 894 нерж. 240*100 с пластиковой ручкой"
     ],
@@ -1876,14 +2464,26 @@ const effects = [
     "tags": [],
     "sourceUrl": "https://sanmarco-vernici.ru/295-marcopolo-luxury-oro-zecchino---fenice.html",
     "mainLocal": "assets/effects/sm-295-295-marcopolo-luxury-oro-zecchino---fenice/main.webp",
-    "interiorLocal": []
+    "interiorLocal": [],
+    "specs": {
+      "base": "Грунт глубокого проникновения Color Quarz Primer, 1 слой",
+      "layers": "3 этапа: Color Quarz Primer → Marcopolo luxury → Fenice (2–3 слоя)",
+      "finish": "",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-295-295-marcopolo-luxury-oro-zecchino---fenice/main.webp",
+      "assets/effects/sm-295-295-marcopolo-luxury-oro-zecchino---fenice/extra-1.webp",
+      "assets/effects/sm-295-295-marcopolo-luxury-oro-zecchino---fenice/extra-2.webp",
+      "assets/effects/sm-295-295-marcopolo-luxury-oro-zecchino---fenice/extra-3.webp"
+    ]
   },
   {
     "id": "sm-095-dekorativniy-effekt-095-cadoro-cadoro-velvet",
     "number": "095",
     "title": "095 Cadoro + Cadoro Velvet",
     "family": "Бархат и замша",
-    "intro": "095 Cadoro + Cadoro Velvet: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Cadoro кладут кельмой в два слоя хаотичными мазками: первый максимально тонко, второй — по высохшему, создавая шелковистый рисунок. Сверху тонким слоем идёт Кадоро Вельвет, сквозь который просвечивает нижний рисунок. Основание готовят грунтом Интерофис и грунтовочной базой Фондекор в цвет финиша.",
     "tools": [
       "Кельма PAVAN 894 нерж. 200*80 с пластиковой ручкой"
     ],
@@ -1912,14 +2512,26 @@ const effects = [
     "tags": [],
     "sourceUrl": "https://sanmarco-vernici.ru/dekorativniy-effekt-095-cadoro-cadoro-velvet.html",
     "mainLocal": "assets/effects/sm-095-dekorativniy-effekt-095-cadoro-cadoro-velvet/main.webp",
-    "interiorLocal": []
+    "interiorLocal": [],
+    "specs": {
+      "base": "Грунт Интерофис + грунтовочная база Фондекор в цвет финиша",
+      "layers": "2 слоя: Интерофис → Фондекор → Cadoro (2 слоя) → Кадоро Вельвет",
+      "finish": "",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-095-dekorativniy-effekt-095-cadoro-cadoro-velvet/main.webp",
+      "assets/effects/sm-095-dekorativniy-effekt-095-cadoro-cadoro-velvet/extra-1.webp",
+      "assets/effects/sm-095-dekorativniy-effekt-095-cadoro-cadoro-velvet/extra-2.webp",
+      "assets/effects/sm-095-dekorativniy-effekt-095-cadoro-cadoro-velvet/extra-3.webp"
+    ]
   },
   {
     "id": "sm-288-288-muratore-119y---perlaceo",
     "number": "288",
     "title": "288 Muratore 119Y + Perlaceo",
     "family": "Металл и перламутр",
-    "intro": "288 Muratore 119Y + Perlaceo: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Muratore наносят кельмой в два слоя: первый однородно, второй участками — так формируется рисунок. Завершает мерцающий Perlaceo, который наносят губкой по высохшей поверхности; он даёт перламутровый отблеск и дополнительную защиту. Основание — Color Quarz Primer в один слой.",
     "tools": [
       "Кельма PAVAN 844 нерж. 200*80 с резиновой ручкой box \"Золото Венеции\""
     ],
@@ -1943,14 +2555,26 @@ const effects = [
     "tags": [],
     "sourceUrl": "https://sanmarco-vernici.ru/288-muratore-119y---perlaceo.html",
     "mainLocal": "assets/effects/sm-288-288-muratore-119y---perlaceo/main.webp",
-    "interiorLocal": []
+    "interiorLocal": [],
+    "specs": {
+      "base": "Грунт глубокого проникновения Color Quarz Primer, 1 слой",
+      "layers": "2 слоя: Color Quarz Primer → Muratore → Perlaceo",
+      "finish": "",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-288-288-muratore-119y---perlaceo/main.webp",
+      "assets/effects/sm-288-288-muratore-119y---perlaceo/extra-1.webp",
+      "assets/effects/sm-288-288-muratore-119y---perlaceo/extra-2.webp",
+      "assets/effects/sm-288-288-muratore-119y---perlaceo/extra-3.webp"
+    ]
   },
   {
     "id": "sm-287-287-muratore-131y---lunanuova-argento",
     "number": "287",
     "title": "287 Muratore 131Y + Lunanuova (argento)",
     "family": "Металл и перламутр",
-    "intro": "287 Muratore 131Y + Lunanuova (argento): декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Muratore даёт каменную основу из двух слоёв кельмой, второй из которых наносят участками. Сверху губкой или кистью идёт мерцающий Lunanuova в серебристом тоне — он проявляет фактуру и защищает материал. Основание — Color Quarz Primer глубокого проникновения в один слой.",
     "tools": [
       "Кельма PAVAN 824 нерж. 200*80 с резиновой ручкой box"
     ],
@@ -1974,14 +2598,25 @@ const effects = [
     "tags": [],
     "sourceUrl": "https://sanmarco-vernici.ru/287-muratore-131y---lunanuova-argento.html",
     "mainLocal": "assets/effects/sm-287-287-muratore-131y---lunanuova-argento/main.webp",
-    "interiorLocal": []
+    "interiorLocal": [],
+    "specs": {
+      "base": "Грунт глубокого проникновения Color Quarz Primer, 1 слой",
+      "layers": "2 слоя: Color Quarz Primer → Muratore → Lunanuova",
+      "finish": "",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-287-287-muratore-131y---lunanuova-argento/main.webp",
+      "assets/effects/sm-287-287-muratore-131y---lunanuova-argento/extra-1.webp",
+      "assets/effects/sm-287-287-muratore-131y---lunanuova-argento/extra-2.webp"
+    ]
   },
   {
     "id": "sm-315-315-travertino",
     "number": "315",
     "title": "315 Travertino",
     "family": "Травертин",
-    "intro": "315 Travertino: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Двухцветный вариант Travertino: кельмой первый слой заполняет плоскость, второй наносят другим оттенком участками, а затем поверхность проходят составом Pelle, который добавляет глубину. Рисунок получается мягким, без жёсткого рельефа. Основание — Colore Struttura, финиш защищает матовый лак Barriera.",
     "tools": [],
     "steps": [
       {
@@ -2003,14 +2638,26 @@ const effects = [
     "tags": [],
     "sourceUrl": "https://sanmarco-vernici.ru/315-travertino.html",
     "mainLocal": "assets/effects/sm-315-315-travertino/main.webp",
-    "interiorLocal": []
+    "interiorLocal": [],
+    "specs": {
+      "base": "Грунт-краска Colore Struttura, 1 слой",
+      "layers": "2 слоя: Colore Struttura → Travertino → Pelle → лак Barriera",
+      "finish": "матовая, под защитным матовым лаком Barriera",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-315-315-travertino/main.webp",
+      "assets/effects/sm-315-315-travertino/extra-1.webp",
+      "assets/effects/sm-315-315-travertino/extra-2.webp",
+      "assets/effects/sm-315-315-travertino/extra-3.webp"
+    ]
   },
   {
     "id": "sm-284-284-muratore---easy-art-argento",
     "number": "284",
     "title": "284 Muratore + Easy Art (argento)",
     "family": "Металл и перламутр",
-    "intro": "284 Muratore + Easy Art (argento): декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Muratore укладывают кельмой в два слоя, второй — участками, чтобы получился рисунок. Сверху губкой наносят лессирующий Easy Art в серебристом тоне: он подчёркивает фактуру и защищает материал. Основание — Color Quarz Primer, нанесённый валиком в один слой.",
     "tools": [
       "5674 100 Кельма нержавеющая с пластиковой ручкой 240*100"
     ],
@@ -2034,14 +2681,24 @@ const effects = [
     "tags": [],
     "sourceUrl": "https://sanmarco-vernici.ru/284-muratore---easy-art-argento.html",
     "mainLocal": "assets/effects/sm-284-284-muratore---easy-art-argento/main.webp",
-    "interiorLocal": []
+    "interiorLocal": [],
+    "specs": {
+      "base": "Грунт глубокого проникновения Color Quarz Primer, 1 слой",
+      "layers": "2 слоя: Color Quarz Primer → Muratore → Easy Art",
+      "finish": "",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-284-284-muratore---easy-art-argento/main.webp",
+      "assets/effects/sm-284-284-muratore---easy-art-argento/extra-1.webp"
+    ]
   },
   {
     "id": "sm-231-dekorativniy-effekt-231-forma-0260-stucco-veneziano-v159",
     "number": "231",
     "title": "231 Forma 0260 + Stucco Veneziano V159",
     "family": "Венецианские",
-    "intro": "231 Forma 0260 + Stucco Veneziano V159: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Здесь рисунок задаёт малярный скотч: основу из штукатурки Forma в один-два слоя оклеивают по разметке, поверх наносят Stucco Veneziano, заглаживают до глянцевого блеска и снимают скотч, пока материал не застыл. Вместо скотча можно использовать трафарет. Основание — ColorQuarzPrimer с кварцевым наполнителем.",
     "tools": [
       "Кельма PAVAN 894 нерж. 240*100 с пластиковой ручкой"
     ],
@@ -2065,14 +2722,26 @@ const effects = [
     "tags": [],
     "sourceUrl": "https://sanmarco-vernici.ru/dekorativniy-effekt-231-forma-0260-stucco-veneziano-v159.html",
     "mainLocal": "assets/effects/sm-231-dekorativniy-effekt-231-forma-0260-stucco-veneziano-v159/main.webp",
-    "interiorLocal": []
+    "interiorLocal": [],
+    "specs": {
+      "base": "Грунтовка глубокого проникновения ColorQuarzPrimer, 1 слой",
+      "layers": "Forma (1–2 слоя) → Stucco Veneziano по скотчу или трафарету",
+      "finish": "глянцевая, заглаживание до блеска",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-231-dekorativniy-effekt-231-forma-0260-stucco-veneziano-v159/main.webp",
+      "assets/effects/sm-231-dekorativniy-effekt-231-forma-0260-stucco-veneziano-v159/extra-1.webp",
+      "assets/effects/sm-231-dekorativniy-effekt-231-forma-0260-stucco-veneziano-v159/extra-2.webp",
+      "assets/effects/sm-231-dekorativniy-effekt-231-forma-0260-stucco-veneziano-v159/extra-3.webp"
+    ]
   },
   {
     "id": "sm-283-283-fenice-t605-fenice-baza---patino-oro",
     "number": "283",
     "title": "283 Fenice T605+Fenice база + Patina oro",
     "family": "Металл и перламутр",
-    "intro": "283 Fenice T605+Fenice база + Patina oro: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Fenice T605 наносят шпателем или кельмой в один слой, затем морской губкой добавляют цвета Т605 и Bianco, создавая эффект интрузии, и приглаживают кельмой. Завершает воск Patina в базе Oro — он патинирует поверхность и защищает её к влажной уборке. Основание — Color Quarz Primer.",
     "tools": [
       "Кельма PAVAN 803 нерж. 240*100 с деревянной ручкой"
     ],
@@ -2096,14 +2765,25 @@ const effects = [
     "tags": [],
     "sourceUrl": "https://sanmarco-vernici.ru/283-fenice-t605-fenice-baza---patino-oro.html",
     "mainLocal": "assets/effects/sm-283-283-fenice-t605-fenice-baza---patino-oro/main.webp",
-    "interiorLocal": []
+    "interiorLocal": [],
+    "specs": {
+      "base": "Грунт глубокого проникновения Color Quarz Primer, 1 слой",
+      "layers": "2 слоя: Color Quarz Primer → Fenice T605 (2 слоя) → воск Patina Oro",
+      "finish": "под защитным воском Patina в базе Oro",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-283-283-fenice-t605-fenice-baza---patino-oro/main.webp",
+      "assets/effects/sm-283-283-fenice-t605-fenice-baza---patino-oro/extra-1.webp",
+      "assets/effects/sm-283-283-fenice-t605-fenice-baza---patino-oro/extra-2.webp"
+    ]
   },
   {
     "id": "sm-277-277-forma---cadoro-c003",
     "number": "277",
     "title": "277 Forma + Cadoro C003",
     "family": "Металл и перламутр",
-    "intro": "277 Forma + Cadoro C003: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Forma наносят кельмой в один-два слоя, и уже на этом этапе задаётся рельеф; штукатурку можно колеровать в разные оттенки. Сверху губкой идёт Cadoro — лессировка хаотичными движениями, при необходимости в несколько слоёв. Основание — ColorQuarzPrimer, который при желании подцвечивают под фактурную основу.",
     "tools": [
       "Кельма PAVAN 844 нерж. 200*80 с резиновой ручкой box \"Золото Венеции\""
     ],
@@ -2127,14 +2807,26 @@ const effects = [
     "tags": [],
     "sourceUrl": "https://sanmarco-vernici.ru/277-forma---cadoro-c003.html",
     "mainLocal": "assets/effects/sm-277-277-forma---cadoro-c003/main.webp",
-    "interiorLocal": []
+    "interiorLocal": [],
+    "specs": {
+      "base": "Грунтовка глубокого проникновения ColorQuarzPrimer, 1 слой",
+      "layers": "1–2 слоя: ColorQuarzPrimer → Forma → Cadoro (лессировка)",
+      "finish": "",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-277-277-forma---cadoro-c003/main.webp",
+      "assets/effects/sm-277-277-forma---cadoro-c003/extra-1.webp",
+      "assets/effects/sm-277-277-forma---cadoro-c003/extra-2.webp",
+      "assets/effects/sm-277-277-forma---cadoro-c003/extra-3.webp"
+    ]
   },
   {
     "id": "sm-211-dekorativniy-effekt-211-marmorino-classico-t464-baza",
     "number": "211",
     "title": "211 Marmorino Classico T464 + база",
     "family": "Венецианские",
-    "intro": "211 Marmorino Classico T464 + база: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Marmorino Classico в этой системе наносят шпателем или кельмой хаотичными мазками: первый слой создаёт фон, на втором местами добавляют второй цвет. Рисунок получается живописным, с мягкими цветовыми переходами. При желании поверхность проходят Velatura; основание — Color Quarz Primer в один слой.",
     "tools": [
       "Кельма PAVAN 803 нерж. 240*100 с деревянной ручкой"
     ],
@@ -2158,14 +2850,26 @@ const effects = [
     "tags": [],
     "sourceUrl": "https://sanmarco-vernici.ru/dekorativniy-effekt-211-marmorino-classico-t464-baza.html",
     "mainLocal": "assets/effects/sm-211-dekorativniy-effekt-211-marmorino-classico-t464-baza/main.webp",
-    "interiorLocal": []
+    "interiorLocal": [],
+    "specs": {
+      "base": "Грунт глубокого проникновения Color Quarz Primer, 1 слой",
+      "layers": "2 слоя: Color Quarz Primer → Marmorino Classico → Velatura (при необходимости)",
+      "finish": "",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-211-dekorativniy-effekt-211-marmorino-classico-t464-baza/main.webp",
+      "assets/effects/sm-211-dekorativniy-effekt-211-marmorino-classico-t464-baza/extra-1.webp",
+      "assets/effects/sm-211-dekorativniy-effekt-211-marmorino-classico-t464-baza/extra-2.webp",
+      "assets/effects/sm-211-dekorativniy-effekt-211-marmorino-classico-t464-baza/extra-3.webp"
+    ]
   },
   {
     "id": "sm-260-dekorativniy-effekt-260-cadoro-m404",
     "number": "260",
     "title": "260 Cadoro M404",
     "family": "Металл и перламутр",
-    "intro": "260 Cadoro M404: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Cadoro M404 строит шелковистую поверхность из двух слоёв кельмой: первый кладут максимально тонко, второй — по высохшему, хаотичными мазками. Основание готовят грунтом Интерофис и грунтовочной базой Фондекор в цвет финиша, чтобы плоскость была однородной по тону. Работа ведётся кельмой PAVAN.",
     "tools": [
       "Кельма PAVAN 825 нерж. 200*80 с деревянной ручкой",
       "Кельма PAVAN 817 пластиковая прозрачная 200*80"
@@ -2190,14 +2894,26 @@ const effects = [
     "tags": [],
     "sourceUrl": "https://sanmarco-vernici.ru/dekorativniy-effekt-260-cadoro-m404.html",
     "mainLocal": "assets/effects/sm-260-dekorativniy-effekt-260-cadoro-m404/main.webp",
-    "interiorLocal": []
+    "interiorLocal": [],
+    "specs": {
+      "base": "Грунт Интерофис + грунтовочная база Фондекор в цвет финиша",
+      "layers": "2 слоя: Интерофис → Фондекор → Cadoro",
+      "finish": "",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-260-dekorativniy-effekt-260-cadoro-m404/main.webp",
+      "assets/effects/sm-260-dekorativniy-effekt-260-cadoro-m404/extra-1.webp",
+      "assets/effects/sm-260-dekorativniy-effekt-260-cadoro-m404/extra-2.webp",
+      "assets/effects/sm-260-dekorativniy-effekt-260-cadoro-m404/extra-3.webp"
+    ]
   },
   {
     "id": "sm-159-dekorativniy-effekt-159-intonachino-minerale-baza-velature-a651",
     "number": "159",
     "title": "160 Marmorino Classico Bianco + Velature A641",
     "family": "Венецианские",
-    "intro": "160 Marmorino Classico Bianco + Velature A641: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Белый Marmorino Classico наносят кельмой в два слоя: первый однородно, второй участками, формируя рисунок. По высохшей поверхности губкой проходит Velatura — лессировка добавляет глубину и защиту. Основание — Color Quarz Primer глубокого проникновения в один слой.",
     "tools": [
       "Кельма PAVAN 824 нерж. 200*80 с резиновой ручкой box"
     ],
@@ -2221,14 +2937,26 @@ const effects = [
     "tags": [],
     "sourceUrl": "https://sanmarco-vernici.ru/dekorativniy-effekt-159-intonachino-minerale-baza-velature-a651.html",
     "mainLocal": "assets/effects/sm-159-dekorativniy-effekt-159-intonachino-minerale-baza-velature-a651/main.webp",
-    "interiorLocal": []
+    "interiorLocal": [],
+    "specs": {
+      "base": "Грунт глубокого проникновения Color Quarz Primer, 1 слой",
+      "layers": "2 слоя: Color Quarz Primer → Marmorino Classico → Velatura",
+      "finish": "",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-159-dekorativniy-effekt-159-intonachino-minerale-baza-velature-a651/main.webp",
+      "assets/effects/sm-159-dekorativniy-effekt-159-intonachino-minerale-baza-velature-a651/extra-1.webp",
+      "assets/effects/sm-159-dekorativniy-effekt-159-intonachino-minerale-baza-velature-a651/extra-2.webp",
+      "assets/effects/sm-159-dekorativniy-effekt-159-intonachino-minerale-baza-velature-a651/extra-3.webp"
+    ]
   },
   {
     "id": "sm-186-dekorativniy-effekt-186-marmo-antico-virato-bianco",
     "number": "186",
     "title": "186 Marmo Antico Virato Bianco",
     "family": "Камень и минералы",
-    "intro": "186 Marmo Antico Virato Bianco: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Marmo Antico Virato Bianco — каменная фактура в белом тоне: два слоя кельмой, на втором по сырому материалу проводят ребром кельмы, а затем приглаживают. След инструмента и создаёт рисунок, без дополнительных лессировок. Основание — Color Quarz Primer в один слой.",
     "tools": [
       "Кельма PAVAN 803 нерж. 240*100 с деревянной ручкой"
     ],
@@ -2247,14 +2975,26 @@ const effects = [
     "tags": [],
     "sourceUrl": "https://sanmarco-vernici.ru/dekorativniy-effekt-186-marmo-antico-virato-bianco.html",
     "mainLocal": "assets/effects/sm-186-dekorativniy-effekt-186-marmo-antico-virato-bianco/main.webp",
-    "interiorLocal": []
+    "interiorLocal": [],
+    "specs": {
+      "base": "Грунт глубокого проникновения Color Quarz Primer, 1 слой",
+      "layers": "2 слоя: Color Quarz Primer → Marmo Antico",
+      "finish": "",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-186-dekorativniy-effekt-186-marmo-antico-virato-bianco/main.webp",
+      "assets/effects/sm-186-dekorativniy-effekt-186-marmo-antico-virato-bianco/extra-1.webp",
+      "assets/effects/sm-186-dekorativniy-effekt-186-marmo-antico-virato-bianco/extra-2.webp",
+      "assets/effects/sm-186-dekorativniy-effekt-186-marmo-antico-virato-bianco/extra-3.webp"
+    ]
   },
   {
     "id": "sm-185-dekorativniy-effekt-185-marmo-antico",
     "number": "185",
     "title": "185 Marmo Antico",
     "family": "Камень и минералы",
-    "intro": "185 Marmo Antico: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Marmo Antico здесь дополнен лессировкой: два слоя кельмой дают каменную основу с прочерченным ребром рисунком, а Velatura, нанесённая губкой по высохшей поверхности, добавляет глубину и защиту. Основание — Color Quarz Primer в один слой.",
     "tools": [],
     "steps": [
       {
@@ -2276,14 +3016,26 @@ const effects = [
     "tags": [],
     "sourceUrl": "https://sanmarco-vernici.ru/dekorativniy-effekt-185-marmo-antico.html",
     "mainLocal": "assets/effects/sm-185-dekorativniy-effekt-185-marmo-antico/main.webp",
-    "interiorLocal": []
+    "interiorLocal": [],
+    "specs": {
+      "base": "Грунт глубокого проникновения Color Quarz Primer, 1 слой",
+      "layers": "2 слоя: Color Quarz Primer → Marmo Antico → Velatura",
+      "finish": "",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-185-dekorativniy-effekt-185-marmo-antico/main.webp",
+      "assets/effects/sm-185-dekorativniy-effekt-185-marmo-antico/extra-1.webp",
+      "assets/effects/sm-185-dekorativniy-effekt-185-marmo-antico/extra-2.webp",
+      "assets/effects/sm-185-dekorativniy-effekt-185-marmo-antico/extra-3.webp"
+    ]
   },
   {
     "id": "sm-184-184-marmo-antico-baza",
     "number": "184",
     "title": "184 Marmo Antico база",
     "family": "Камень и минералы",
-    "intro": "184 Marmo Antico база: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Базовая версия Marmo Antico обходится без лессировки: два слоя кельмой, на втором по сырому проводят ребром кельмы и приглаживают поверхность. Остаётся чистая каменная фактура с рисунком от инструмента. Основание — Color Quarz Primer глубокого проникновения в один слой.",
     "tools": [],
     "steps": [
       {
@@ -2300,14 +3052,26 @@ const effects = [
     "tags": [],
     "sourceUrl": "https://sanmarco-vernici.ru/184-marmo-antico-baza.html",
     "mainLocal": "assets/effects/sm-184-184-marmo-antico-baza/main.webp",
-    "interiorLocal": []
+    "interiorLocal": [],
+    "specs": {
+      "base": "Грунт глубокого проникновения Color Quarz Primer, 1 слой",
+      "layers": "2 слоя: Color Quarz Primer → Marmo Antico",
+      "finish": "",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-184-184-marmo-antico-baza/main.webp",
+      "assets/effects/sm-184-184-marmo-antico-baza/extra-1.webp",
+      "assets/effects/sm-184-184-marmo-antico-baza/extra-2.webp",
+      "assets/effects/sm-184-184-marmo-antico-baza/extra-3.webp"
+    ]
   },
   {
     "id": "sm-183-183-marmo-antico-t455",
     "number": "183",
     "title": "183 Marmo Antico T455",
     "family": "Камень и минералы",
-    "intro": "183 Marmo Antico T455: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "Marmo Antico в тоне T455: кельмой наносят два слоя, на втором по сырому материалу проходят ребром кельмы, создавая тонкие борозды, и приглаживают. Поверхность читается как камень с естественной неоднородностью. Основание — Color Quarz Primer в один слой.",
     "tools": [],
     "steps": [
       {
@@ -2324,14 +3088,26 @@ const effects = [
     "tags": [],
     "sourceUrl": "https://sanmarco-vernici.ru/183-marmo-antico-t455.html",
     "mainLocal": "assets/effects/sm-183-183-marmo-antico-t455/main.webp",
-    "interiorLocal": []
+    "interiorLocal": [],
+    "specs": {
+      "base": "Грунт глубокого проникновения Color Quarz Primer, 1 слой",
+      "layers": "2 слоя: Color Quarz Primer → Marmo Antico",
+      "finish": "",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-183-183-marmo-antico-t455/main.webp",
+      "assets/effects/sm-183-183-marmo-antico-t455/extra-1.webp",
+      "assets/effects/sm-183-183-marmo-antico-t455/extra-2.webp",
+      "assets/effects/sm-183-183-marmo-antico-t455/extra-3.webp"
+    ]
   },
   {
     "id": "sm-256-dekorativniy-effekt-256-sadoro-m456",
     "number": "256",
     "title": "256 Сadoro M456",
     "family": "Металл и перламутр",
-    "intro": "256 Сadoro M456: декоративное покрытие с выразительной фактурой и глубиной. В Стокдекоре подберём оттенок, покажем образец в шоуруме в Artplay и выполним нанесение своими мастерами.",
+    "intro": "В Cadoro M456 рисунок делают пластиковой шайбой: первый слой кельмой максимально тонко закрывает поверхность, второй наносят и, пока краска не высохла, рисуют шайбой восьмёрки — так появляется мелкий шелковистый узор. Основание — Интерофис и грунтовочная база Фондекор.",
     "tools": [
       "Кельма PAVAN 894 нерж. 200*80 с пластиковой ручкой"
     ],
@@ -2355,6 +3131,468 @@ const effects = [
     "tags": [],
     "sourceUrl": "https://sanmarco-vernici.ru/dekorativniy-effekt-256-sadoro-m456.html",
     "mainLocal": "assets/effects/sm-256-dekorativniy-effekt-256-sadoro-m456/main.webp",
-    "interiorLocal": []
+    "interiorLocal": [],
+    "specs": {
+      "base": "Грунт Интерофис + грунтовочная база Фондекор",
+      "layers": "2 слоя: Интерофис → Фондекор → Cadoro (второй слой с рисунком шайбой)",
+      "finish": "",
+      "care": ""
+    },
+    "gallery": [
+      "assets/effects/sm-256-dekorativniy-effekt-256-sadoro-m456/main.webp",
+      "assets/effects/sm-256-dekorativniy-effekt-256-sadoro-m456/extra-1.webp",
+      "assets/effects/sm-256-dekorativniy-effekt-256-sadoro-m456/extra-2.webp",
+      "assets/effects/sm-256-dekorativniy-effekt-256-sadoro-m456/extra-3.webp"
+    ]
   }
 ];
+
+const briz = {
+  "brand": {
+    "name": "Краски Бриз",
+    "since": 2010,
+    "city": "Ростов-на-Дону",
+    "role": "Официальное представительство в Москве",
+    "motto": "Возможно всё… по доступным ценам!",
+    "facts": [
+      "Российский производитель декоративных материалов с собственным производством в Ростове-на-Дону.",
+      "Более 900 оттенков по веерам NCS и RAL — колеровка в шоуруме.",
+      "Интерьерные и фасадные системы: минеральные штукатурки, краски, эмали, лаки, воски, пигменты.",
+      "Представительство в Москве, шоурум и склад в Artplay."
+    ],
+    "priceNote": "Цены — за материал на 1 м² «от грунта до защитного слоя», без стоимости оттисков и трафаретов. Итог зависит от варианта и фасовки: расскажем после выбора эффекта.",
+    "extra": [
+      {
+        "title": "Мастер-классы",
+        "text": "Практические занятия по 3–4 часа, стоимость 4500 ₽, индивидуальное обучение и запись занятия."
+      },
+      {
+        "title": "Обучение мастеров",
+        "text": "Блочная программа подготовки декораторов по программе производителя, набор раз в полгода."
+      },
+      {
+        "title": "Сертификаты",
+        "text": "Паспорта безопасности, протоколы испытаний, свидетельства о госрегистрации, пожарные сертификаты, патенты, ISO."
+      }
+    ]
+  },
+  "groups": [
+    {
+      "slug": "art-beton",
+      "title": "Арт-Бетон",
+      "priceFrom": 550,
+      "priceTo": 550,
+      "variants": 8,
+      "effects": [
+        "бетон гладкий",
+        "бетон грубый",
+        "бетон с полуглянцем"
+      ],
+      "surfaces": "Интерьер и фасад",
+      "palette": "Любой цвет",
+      "description": "Ультрасовременные бетонные поверхности: от гладкого микроцемента до грубой опалубочной фактуры. Каждый вариант — своя степень зернистости и блеска.",
+      "bullets": [
+        "8 вариантов фактуры и степени глянца",
+        "Подходит для стен, потолков и фасадов",
+        "Колеровка в любой оттенок"
+      ],
+      "steps": [
+        {
+          "title": "Основание",
+          "text": "Очистка, выравнивание, грунт глубокого проникновения."
+        },
+        {
+          "title": "Декоративный слой",
+          "text": "Нанесение бетонной массы кельмой или шпателем в один-два слоя с проработкой фактуры."
+        },
+        {
+          "title": "Защита",
+          "text": "Финишный защитный состав под выбранную степень блеска."
+        }
+      ],
+      "gallery": [
+        "assets/briz/art-beton/photo-1.webp",
+        "assets/briz/art-beton/photo-2.webp",
+        "assets/briz/art-beton/photo-3.webp",
+        "assets/briz/art-beton/photo-4.webp",
+        "assets/briz/art-beton/photo-5.webp",
+        "assets/briz/art-beton/photo-6.webp",
+        "assets/briz/art-beton/photo-7.webp",
+        "assets/briz/art-beton/photo-8.webp"
+      ],
+      "unit": "м²",
+      "priceNote": "материал, от грунта до защиты"
+    },
+    {
+      "slug": "corrosione",
+      "title": "Ржавчина и окислы",
+      "priceFrom": 680,
+      "priceTo": 950,
+      "variants": 8,
+      "effects": [
+        "ржавчина",
+        "окислы меди",
+        "окислы латуни",
+        "окислы бронзы",
+        "высолы"
+      ],
+      "surfaces": "Интерьер и фасад",
+      "palette": "Любой цвет",
+      "description": "Натуральные поверхности корродированного металла: рыжая ржавчина, зелёная патина меди, голубые высолы. Система «Каталана» даёт живой неравномерный рисунок.",
+      "bullets": [
+        "8 вариантов от ржавчины до благородной патины",
+        "Активатор коррозии и декоративные слои",
+        "Сильный акцент для стен, ниш, фасадов"
+      ],
+      "steps": [
+        {
+          "title": "Основание",
+          "text": "Подготовка и грунтование плоскости, при необходимости — металлическая база."
+        },
+        {
+          "title": "Активация",
+          "text": "Нанесение декоративного слоя и активатора коррозии, формирование пятен и потёков."
+        },
+        {
+          "title": "Защита",
+          "text": "Фиксация результата защитным лаком."
+        }
+      ],
+      "gallery": [
+        "assets/briz/corrosione/photo-1.webp",
+        "assets/briz/corrosione/photo-2.webp",
+        "assets/briz/corrosione/photo-3.webp",
+        "assets/briz/corrosione/photo-4.webp",
+        "assets/briz/corrosione/photo-5.webp",
+        "assets/briz/corrosione/photo-6.webp",
+        "assets/briz/corrosione/photo-7.webp",
+        "assets/briz/corrosione/photo-8.webp"
+      ],
+      "unit": "м²",
+      "priceNote": "материал, от грунта до защиты"
+    },
+    {
+      "slug": "vintage",
+      "title": "Винтаж и прованс",
+      "priceFrom": 550,
+      "priceTo": 900,
+      "variants": 16,
+      "effects": [
+        "гладкий",
+        "фактурный",
+        "кракелюрный"
+      ],
+      "surfaces": "Интерьер и фасад",
+      "palette": "Любой цвет",
+      "description": "Состаренные поверхности в духе прованса и винтажа: мягкие потёртости, сетка кракелюра, гладкие и фактурные варианты. Самая большая группа — 16 вариантов.",
+      "bullets": [
+        "16 вариантов состаривания",
+        "Гладкие, фактурные и кракелюрные поверхности",
+        "Пастельная и насыщенная палитра"
+      ],
+      "steps": [
+        {
+          "title": "Основание",
+          "text": "Выравнивание, грунт, при необходимости — база под кракелюр."
+        },
+        {
+          "title": "Декоративный слой",
+          "text": "Нанесение основного цвета и проработка потёртостей, трещин или фактуры."
+        },
+        {
+          "title": "Защита",
+          "text": "Финишный воск или лак для закрепления эффекта."
+        }
+      ],
+      "gallery": [
+        "assets/briz/vintage/photo-1.webp",
+        "assets/briz/vintage/photo-2.webp",
+        "assets/briz/vintage/photo-3.webp",
+        "assets/briz/vintage/photo-4.webp",
+        "assets/briz/vintage/photo-5.webp",
+        "assets/briz/vintage/photo-6.webp",
+        "assets/briz/vintage/photo-7.webp",
+        "assets/briz/vintage/photo-8.webp"
+      ],
+      "unit": "м²",
+      "priceNote": "материал, от грунта до защиты"
+    },
+    {
+      "slug": "metalli",
+      "title": "Металлы",
+      "priceFrom": 680,
+      "priceTo": 8000,
+      "variants": 9,
+      "effects": [
+        "латунь",
+        "бронза",
+        "сталь",
+        "медь",
+        "серебро",
+        "золото"
+      ],
+      "surfaces": "Интерьер и фасад",
+      "palette": "Любая цветовая гамма",
+      "description": "Двухкомпонентные материалы и эмали металлик с эффектом натурального металла: латунь, бронза, сталь, медь, серебро, золото. Разброс цен — от эмали до 2К-систем с реальными частицами металла.",
+      "bullets": [
+        "9 вариантов металлов и патин",
+        "Двухкомпонентные составы и эмали металлик",
+        "Для акцентных стен, панелей, мебели"
+      ],
+      "steps": [
+        {
+          "title": "Основание",
+          "text": "Подготовка по классу Q3, грунт под металл."
+        },
+        {
+          "title": "Металлический слой",
+          "text": "Нанесение 2К-материала или эмали металлик, формирование бликов и патины."
+        },
+        {
+          "title": "Защита",
+          "text": "Прозрачный защитный слой под интерьер или фасад."
+        }
+      ],
+      "gallery": [
+        "assets/briz/metalli/photo-1.webp",
+        "assets/briz/metalli/photo-2.webp",
+        "assets/briz/metalli/photo-3.webp",
+        "assets/briz/metalli/photo-4.webp",
+        "assets/briz/metalli/photo-5.webp",
+        "assets/briz/metalli/photo-6.webp",
+        "assets/briz/metalli/photo-7.webp",
+        "assets/briz/metalli/photo-8.webp"
+      ],
+      "unit": "м²",
+      "priceNote": "материал, от грунта до защиты"
+    },
+    {
+      "slug": "tessuti",
+      "title": "Ткани и шёлк",
+      "priceFrom": 420,
+      "priceTo": 760,
+      "variants": 10,
+      "effects": [
+        "шёлк",
+        "вельвет",
+        "песок",
+        "антрацит",
+        "кокс",
+        "перламутр",
+        "атлас",
+        "рогожка"
+      ],
+      "surfaces": "Интерьер и фасад",
+      "palette": "Любая по NCS",
+      "description": "Тонкие поверхности с рисунком ткани: струящийся шёлк, мягкий вельвет, песчаная и льняная фактура, перламутровый атлас. Мягкий свет и деликатные переходы цвета.",
+      "bullets": [
+        "10 тканевых эффектов",
+        "Шёлк, вельвет, атлас, рогожка, перламутр",
+        "Колеровка по NCS"
+      ],
+      "steps": [
+        {
+          "title": "Основание",
+          "text": "Гладкая подготовленная плоскость и грунт в цвет покрытия."
+        },
+        {
+          "title": "Декоративный слой",
+          "text": "Нанесение краски и формирование тканевого рисунка кистью, валиком или шпателем."
+        },
+        {
+          "title": "Защита",
+          "text": "Лёгкий защитный слой, сохраняющий матовость."
+        }
+      ],
+      "gallery": [
+        "assets/briz/tessuti/photo-1.webp",
+        "assets/briz/tessuti/photo-2.webp",
+        "assets/briz/tessuti/photo-3.webp",
+        "assets/briz/tessuti/photo-4.webp",
+        "assets/briz/tessuti/photo-5.webp",
+        "assets/briz/tessuti/photo-6.webp",
+        "assets/briz/tessuti/photo-7.webp",
+        "assets/briz/tessuti/photo-8.webp"
+      ],
+      "unit": "м²",
+      "priceNote": "материал, от грунта до защиты"
+    },
+    {
+      "slug": "pietra",
+      "title": "Камень и мрамор",
+      "priceFrom": 390,
+      "priceTo": 780,
+      "variants": 17,
+      "effects": [
+        "камень",
+        "травертин",
+        "мрамор",
+        "состаренный камень"
+      ],
+      "surfaces": "Интерьер и фасад",
+      "palette": "Любая по NCS",
+      "description": "Имитация природного камня, травертина и мрамора, в том числе с естественным старением. 17 вариантов — от светлого известняка до глубокого чёрного мрамора с прожилками.",
+      "bullets": [
+        "17 каменных фактур",
+        "Мрамор, травертин, известняк, состаренный камень",
+        "Самый доступный вход в группу — от 390 ₽/м²"
+      ],
+      "steps": [
+        {
+          "title": "Основание",
+          "text": "Выравнивание, кварцевый грунт."
+        },
+        {
+          "title": "Каменный слой",
+          "text": "Нанесение фактурной массы и прорисовка прожилок и сколов."
+        },
+        {
+          "title": "Защита",
+          "text": "Воск или лак — матовый либо с лёгким блеском."
+        }
+      ],
+      "gallery": [
+        "assets/briz/pietra/photo-1.webp",
+        "assets/briz/pietra/photo-2.webp",
+        "assets/briz/pietra/photo-3.webp",
+        "assets/briz/pietra/photo-4.webp",
+        "assets/briz/pietra/photo-5.webp",
+        "assets/briz/pietra/photo-6.webp",
+        "assets/briz/pietra/photo-7.webp",
+        "assets/briz/pietra/photo-8.webp"
+      ],
+      "unit": "м²",
+      "priceNote": "материал, от грунта до защиты"
+    },
+    {
+      "slug": "alcantara",
+      "title": "Замша",
+      "priceFrom": 560,
+      "priceTo": 560,
+      "variants": 7,
+      "effects": [
+        "замша"
+      ],
+      "surfaces": "Интерьер",
+      "palette": "Любая цветовая гамма",
+      "description": "Бархатистая матовая поверхность, похожая на замшу или нубук. Семь вариантов одного эффекта с разной глубиной ворса и оттенка.",
+      "bullets": [
+        "7 вариантов замшевой фактуры",
+        "Глубокий матовый бархат",
+        " Для спален, гардеробных, лобби"
+      ],
+      "steps": [
+        {
+          "title": "Основание",
+          "text": "Ровная плоскость и грунт в тон."
+        },
+        {
+          "title": "Замшевый слой",
+          "text": "Нанесение декоративного состава и распределение ворса."
+        },
+        {
+          "title": "Защита",
+          "text": "Мягкая фиксация без потери бархатистости."
+        }
+      ],
+      "gallery": [
+        "assets/briz/alcantara/photo-1.webp",
+        "assets/briz/alcantara/photo-2.webp",
+        "assets/briz/alcantara/photo-3.webp",
+        "assets/briz/alcantara/photo-4.webp",
+        "assets/briz/alcantara/photo-5.webp",
+        "assets/briz/alcantara/photo-6.webp",
+        "assets/briz/alcantara/photo-7.webp"
+      ],
+      "unit": "м²",
+      "priceNote": "материал, от грунта до защиты"
+    },
+    {
+      "slug": "microcement",
+      "title": "Микробетон и микроцемент",
+      "priceFrom": 2200,
+      "priceTo": 2200,
+      "variants": 3,
+      "effects": [
+        "фракция 0,8 мм",
+        "фракция 200 мкм",
+        "мелкодисперсный"
+      ],
+      "surfaces": "Пол, стены, фасад, мебель, столешницы",
+      "palette": "Колеровка по NCS/RAL",
+      "description": "Полимер-цементные покрытия без швов: полы, стены, лестницы, столешницы. Три фракции — от крупной 0,8 мм до мелкодисперсной.",
+      "bullets": [
+        "Бесшовное покрытие для пола и мебели",
+        "Три фракции под задачу",
+        "Полная система из пяти шагов"
+      ],
+      "steps": [
+        {
+          "title": "Грунт",
+          "text": "Подготовка основания и грунтование."
+        },
+        {
+          "title": "Кварцевый грунт",
+          "text": "Создание шероховатой адгезионной базы."
+        },
+        {
+          "title": "Микробетон",
+          "text": "Нанесение базового слоя микробетона нужной фракции."
+        },
+        {
+          "title": "Пропитка",
+          "text": "Упрочняющая пропитка для плотности поверхности."
+        },
+        {
+          "title": "Финиш",
+          "text": "Защитный финишный слой под нагрузку."
+        }
+      ],
+      "gallery": [
+        "assets/briz/microcement/photo-1.webp",
+        "assets/briz/microcement/photo-2.webp",
+        "assets/briz/microcement/photo-3.webp"
+      ],
+      "unit": "комплект",
+      "priceNote": "комплект состава, уточняем при заказе"
+    },
+    {
+      "slug": "3d-beton",
+      "title": "3D бетонные элементы",
+      "priceFrom": 650,
+      "priceTo": 650,
+      "variants": 2,
+      "effects": [
+        "серия 1",
+        "серия 2"
+      ],
+      "surfaces": "Интерьер и фасад",
+      "palette": "Любой цвет по RAL",
+      "description": "Объёмные бетонные элементы двух серий с окраской по RAL. Рельефные панели и детали для акцентных зон.",
+      "bullets": [
+        "Две серии рельефа",
+        "Окраска по RAL",
+        "Цена от 650 ₽"
+      ],
+      "steps": [
+        {
+          "title": "Элемент",
+          "text": "Выбор серии и размера элемента."
+        },
+        {
+          "title": "Цвет",
+          "text": "Окраска по RAL."
+        },
+        {
+          "title": "Монтаж",
+          "text": "Крепление и финишная защита."
+        }
+      ],
+      "gallery": [
+        "assets/briz/3d-beton/photo-1.webp"
+      ],
+      "unit": "элемент",
+      "priceNote": "элемент с окраской по RAL"
+    }
+  ]
+};

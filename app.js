@@ -28,6 +28,32 @@
     .trim();
   const productImage = (p) => `assets/products/${p.slug}.webp`;
 
+  const galleryHTML = (images, alt, { eager = false } = {}) => {
+    const pics = (images || []).filter(Boolean);
+    if (!pics.length) return `<div class="detail-visual detail-visual--empty" role="img" aria-label="${esc(alt)}: фото готовится"></div>`;
+    if (pics.length === 1) {
+      return `<div class="detail-visual"><img src="${pics[0]}" alt="${esc(alt)}" decoding="async" loading="${eager ? 'eager' : 'lazy'}"></div>`;
+    }
+    return `
+      <div class="gallery" data-gallery tabindex="0" role="group" aria-roledescription="галерея" aria-label="${esc(alt)}: ${pics.length} фото">
+        <div class="gallery__viewport" data-gallery-viewport>
+          <div class="gallery__track" data-gallery-track>
+            ${pics.map((src, i) => `<figure class="gallery__slide" aria-hidden="${i === 0 ? 'false' : 'true'}"><img src="${src}" alt="${esc(alt)} — фото ${i + 1}" draggable="false" decoding="async" loading="${eager && i === 0 ? 'eager' : 'lazy'}"></figure>`).join('')}
+          </div>
+          <button class="gallery__arrow gallery__arrow--prev pressable" type="button" data-gallery-prev aria-label="Предыдущее фото">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button class="gallery__arrow gallery__arrow--next pressable" type="button" data-gallery-next aria-label="Следующее фото">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+          <span class="gallery__count" data-gallery-count aria-live="polite">1 / ${pics.length}</span>
+        </div>
+        <div class="gallery__thumbs" data-gallery-thumbs>
+          ${pics.map((src, i) => `<button class="gallery__thumb pressable${i === 0 ? ' is-active' : ''}" type="button" data-goto="${i}" aria-label="Фото ${i + 1}" aria-current="${i === 0 ? 'true' : 'false'}"><img src="${src}" alt="" loading="lazy" decoding="async" draggable="false"></button>`).join('')}
+        </div>
+      </div>`;
+  };
+
   const categories = ['all', ...new Set(products.map((p) => p.category))];
   const families = ['all', ...new Set(effects.map((e) => e.family))];
   const productBySlug = (slug) => products.find((p) => p.slug === slug);
@@ -38,6 +64,12 @@
   let sheetDrag = null;
   let lastFocused = null;
   let effectLimit = 18;
+  let galleryCleanups = [];
+
+  function runGalleryCleanups() {
+    galleryCleanups.forEach((fn) => { try { fn(); } catch (_) {} });
+    galleryCleanups = [];
+  }
 
   const button = (label, href, extra = '') => `<a class="button pressable ${extra}" href="${href}">${label}</a>`;
 
@@ -93,7 +125,7 @@
   const processSection = () => `
     <section class="section process" id="process" data-process>
       <div class="container">
-        ${sectionHead('04', 'Процесс', 'Как проходит работа', 'От первого звонка до готовой поверхности — понятная последовательность без сюрпризов.', '<span class="note">Тяните горизонтально →</span>')}
+        ${sectionHead('03', 'Процесс', 'Как проходит работа', 'От первого звонка до готовой поверхности — понятная последовательность без сюрпризов.', '<span class="note">Тяните горизонтально →</span>')}
       </div>
       <div class="process-viewport" data-process-viewport>
         <div class="process-track" data-process-track>
@@ -212,11 +244,27 @@
         </div>
       </section>
 
+      <section class="section briz-teaser">
+        <div class="container">
+          ${sectionHead('02', 'Краски Бриз', 'Второй бренд — российские системы', 'Бетон, ржавчина и патина, металлы, ткани, камень и замша: 75 вариантов с ценами за м². Показываем образцы и считаем материал.',
+            `<a class="text-link pressable" href="#/briz">Краски Бриз <span aria-hidden="true">→</span></a>`)}
+          <div class="briz-teaser__grid">
+            ${['art-beton', 'corrosione', 'metalli'].map((slug) => {
+              const g = briz.groups.find((x) => x.slug === slug);
+              return `<a class="briz-teaser__card pressable" href="#/briz#briz-${slug}">
+                <img src="${g.gallery[0]}" alt="${esc(g.title)}" loading="lazy" decoding="async">
+                <span class="briz-teaser__body"><strong>${esc(g.title)}</strong><span>от ${rub(g.priceFrom)} / м² · ${g.variants} вариантов</span></span>
+              </a>`;
+            }).join('')}
+          </div>
+        </div>
+      </section>
+
       ${processSection()}
 
       <section class="section section--tight">
         <div class="container">
-          ${sectionHead('05', 'Материалы', 'Товары в шоуруме', 'Краски, грунты, декоративные штукатурки и защитные составы — можно посмотреть, потрогать и заколеровать на месте.',
+          ${sectionHead('04', 'Материалы', 'Товары в шоуруме', 'Краски, грунты, декоративные штукатурки и защитные составы — можно посмотреть, потрогать и заколеровать на месте.',
             `<a class="text-link pressable" href="#/catalog">Весь каталог <span aria-hidden="true">→</span></a>`)}
           <div class="grid-4">${products.slice(0, 4).map((p) => productCard(p, 3)).join('')}</div>
         </div>
@@ -224,7 +272,7 @@
 
       <section class="section section--tight">
         <div class="container">
-          ${sectionHead('06', 'Подборка', 'Начать с этих эффектов', 'Шесть направлений с разной фактурой и характером поверхности.',
+          ${sectionHead('05', 'Подборка', 'Начать с этих эффектов', 'Шесть направлений с разной фактурой и характером поверхности.',
             `<a class="text-link pressable" href="#/effects">Смотреть каталог <span aria-hidden="true">→</span></a>`)}
           <div class="grid-3">${picks.map((e) => effectCard(e, 3)).join('')}</div>
         </div>
@@ -276,7 +324,7 @@
         <nav class="breadcrumbs" aria-label="Навигация"><a href="#/">Главная</a><span>/</span><a href="#/catalog">Материалы</a><span>/</span><span>${esc(p.name)}</span></nav>
       </div></section>
       <section class="container detail-layout">
-        <div class="detail-visual reveal"><img src="${productImage(p)}" alt="${esc(p.name)}" decoding="async"></div>
+        <div class="reveal">${galleryHTML(p.gallery, p.name, { eager: true })}</div>
         <div class="reveal">
           <p class="detail-kicker">${esc(p.category)} · San Marco</p>
           <h1 class="detail-title">${esc(p.name)}</h1>
@@ -306,13 +354,17 @@
       </div></section>
       <section class="container detail-layout">
         <div class="reveal">
-          <div class="detail-visual"><img src="${e.mainLocal}" alt="${esc(e.title)}" decoding="async"></div>
-          ${e.interiorLocal.length ? `<div class="interior-grid">${e.interiorLocal.map((src, i) => `<img src="${src}" alt="${esc(e.title)} в интерьере ${i + 1}" loading="lazy" decoding="async">`).join('')}</div>` : ''}
+          ${galleryHTML(e.gallery, e.title, { eager: true })}
         </div>
         <div class="reveal">
           <p class="detail-kicker">№${esc(e.number)} · ${esc(e.family)}</p>
           <h1 class="detail-title">${esc(e.title)}</h1>
           <p class="lead">${esc(e.intro)}</p>
+          ${e.specs && (e.specs.base || e.specs.layers || e.specs.finish) ? `<ul class="spec-list">
+            ${e.specs.base ? `<li><span>Основание</span><span>${esc(e.specs.base)}</span></li>` : ''}
+            ${e.specs.layers ? `<li><span>Слои</span><span>${esc(e.specs.layers)}</span></li>` : ''}
+            ${e.specs.finish ? `<li><span>Финиш</span><span>${esc(e.specs.finish)}</span></li>` : ''}
+          </ul>` : ''}
           <div class="tools-row">${e.tools.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
           <div class="detail-actions">${button('Позвонить', 'tel:+74951092977', 'button--accent')}${button('Приехать в шоурум', '#/showroom')}</div>
 
@@ -336,6 +388,65 @@
         ${sectionHead('', 'Похожие', 'Другие эффекты этой группы', 'Тот же характер поверхности — другие решения.', '')}
         <div class="grid-3">${related.map((r) => effectCard(r, 3)).join('')}</div>
       </div></section>` : ''}`;
+  }
+
+  function brizPage() {
+    const groups = briz.groups;
+    return `
+      <section class="page-head"><div class="container">
+        <p class="eyebrow">Краски Бриз · с ${briz.brand.since} года · ${esc(briz.brand.city)}</p>
+        <h1 class="display">Краски Бриз</h1>
+        <p class="lead">${esc(briz.brand.motto)} Российские декоративные системы: бетон, ржавчина, металлы, ткани, камень и замша. В Стокдекоре — образцы, колеровка и мастера.</p>
+        <div class="brand-facts">${briz.brand.facts.map((f) => `<span>${esc(f)}</span>`).join('')}</div>
+      </div></section>
+
+      <section class="container briz-intro reveal">
+        <div>
+          <p class="eyebrow">Как читать цены</p>
+          <p class="lead">${esc(briz.brand.priceNote)}</p>
+        </div>
+        <div class="briz-extra">
+          ${briz.brand.extra.map((x) => `<div><strong>${esc(x.title)}</strong><span>${esc(x.text)}</span></div>`).join('')}
+        </div>
+      </section>
+
+      <div class="container briz-groups">
+        ${groups.map((g, gi) => `
+          <section class="briz-group reveal" id="briz-${esc(g.slug)}">
+            <header class="briz-group__head">
+              <p class="eyebrow"><span class="index">${String(gi + 1).padStart(2, '0')}</span> &nbsp; ${esc(g.surfaces)}</p>
+              <h2 class="h2">${esc(g.title)}</h2>
+              <p class="lead">${esc(g.description)}</p>
+            </header>
+            <div class="briz-group__body">
+              <div class="briz-group__gallery">${galleryHTML(g.gallery, g.title)}</div>
+              <div class="briz-group__info">
+                <div class="price-block">
+                  <strong>${g.priceFrom === g.priceTo ? `${rub(g.priceFrom)}${g.unit === 'м²' ? ' / м²' : ''}` : `от ${rub(g.priceFrom)}${g.unit === 'м²' ? ' / м²' : ''}`}</strong>
+                  <span class="note">${g.priceTo > g.priceFrom ? `до ${rub(g.priceTo)} / м² в зависимости от варианта` : esc(g.priceNote || 'материал, от грунта до защиты')}</span>
+                </div>
+                <ul class="spec-list">
+                  <li><span>Вариантов</span><span>${g.variants}</span></li>
+                  <li><span>Поверхности</span><span>${esc(g.surfaces)}</span></li>
+                  <li><span>Цвет</span><span>${esc(g.palette)}</span></li>
+                </ul>
+                <div class="feature-tags">${g.effects.map((x) => `<span>${esc(x)}</span>`).join('')}</div>
+                <ul class="feature-list">${g.bullets.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+                <div class="briz-steps">
+                  ${g.steps.map((s, i) => `<div class="tech-step"><span class="tech-step__num">${String(i + 1).padStart(2, '0')}</span><div><strong>${esc(s.title)}</strong><p>${esc(s.text)}</p></div></div>`).join('')}
+                </div>
+                <div class="detail-actions">
+                  ${button('Записаться на мастер-класс', 'tel:+74951092977', 'button--accent')}
+                  ${button('Смотреть эффекты San Marco', '#/effects')}
+                </div>
+              </div>
+            </div>
+          </section>`).join('')}
+      </div>
+
+      <section class="section section--tight"><div class="container">
+        <p class="disclaimer">Цены и варианты приведены по открытому каталогу представительства Краски Бриз в Москве на декабрь 2026 года. Стоимость зависит от фасовки и выбранного эффекта, оттиски и трафареты в цену не входят — финальный расчёт делаем после выбора образца.</p>
+      </div></section>`;
   }
 
   function showroom() {
@@ -370,15 +481,27 @@
 
   function render() {
     const { name, param, anchor, search } = parseRoute();
-    let html, title = 'Стокдекор — декоративные покрытия';
+    let html, title = 'Стокдекор — декоративные покрытия San Marco и Краски Бриз';
     switch (name) {
       case 'catalog': html = catalog(); title = 'Материалы — Стокдекор'; break;
-      case 'product': html = productDetail(decodeURIComponent(param)); title = 'Материал — Стокдекор'; break;
+      case 'product': {
+        const p = productBySlug(decodeURIComponent(param));
+        html = productDetail(decodeURIComponent(param));
+        title = p ? `${p.name} — Стокдекор` : 'Материал — Стокдекор';
+        break;
+      }
       case 'effects': case 'solutions': html = effectsPage(search); title = 'Эффекты — Стокдекор'; break;
-      case 'effect': case 'solution': html = effectDetail(decodeURIComponent(param)); title = 'Эффект — Стокдекор'; break;
+      case 'effect': case 'solution': {
+        const e = effectById(decodeURIComponent(param));
+        html = effectDetail(decodeURIComponent(param));
+        title = e ? `${e.title} — Стокдекор` : 'Эффект — Стокдекор';
+        break;
+      }
+      case 'briz': html = brizPage(); title = 'Краски Бриз — Стокдекор'; break;
       case 'showroom': html = showroom(); title = 'Шоурум — Стокдекор'; break;
       default: html = home();
     }
+    runGalleryCleanups();
     app.innerHTML = html;
     document.title = title;
     app.classList.remove('route-ready');
@@ -411,7 +534,100 @@
     }
     if (name === 'catalog') bindCatalog();
     if (name === 'effects' || name === 'solutions') bindEffects();
+    app.querySelectorAll('[data-gallery]').forEach(bindGallery);
     app.querySelectorAll('[data-quick]').forEach((b) => b.addEventListener('click', () => openSheet(b.dataset.quick)));
+  }
+
+  function bindGallery(root) {
+    const viewport = root.querySelector('[data-gallery-viewport]');
+    const track = root.querySelector('[data-gallery-track]');
+    const slides = [...root.querySelectorAll('.gallery__slide')];
+    const thumbs = [...root.querySelectorAll('[data-gallery-thumb], [data-goto]')];
+    const count = root.querySelector('[data-gallery-count]');
+    const prev = root.querySelector('[data-gallery-prev]');
+    const next = root.querySelector('[data-gallery-next]');
+    if (!viewport || !track || slides.length < 2) return;
+    let index = 0;
+    let width = viewport.clientWidth || 1;
+    let drag = null;
+    let syncing = false;
+
+    const render = () => {
+      const strip = root.querySelector('[data-gallery-thumbs]');
+      thumbs.forEach((t, i) => {
+        const active = i === index;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-current', active ? 'true' : 'false');
+        if (active && strip) {
+          const left = t.offsetLeft - strip.clientWidth / 2 + t.clientWidth / 2;
+          strip.scrollTo({ left, behavior: Motion.prefersReduced() ? 'auto' : 'smooth' });
+        }
+      });
+      if (count) count.textContent = `${index + 1} / ${slides.length}`;
+      if (prev) prev.disabled = index === 0;
+      if (next) next.disabled = index === slides.length - 1;
+      slides.forEach((s, i) => {
+        s.setAttribute('aria-hidden', i === index ? 'false' : 'true');
+        const img = s.querySelector('img');
+        if (img && Math.abs(i - index) <= 1) img.loading = 'eager';
+      });
+    };
+
+    const goTo = (i, immediate = false) => {
+      index = Math.max(0, Math.min(slides.length - 1, i));
+      const target = -index * width;
+      if (!drag || immediate) { if (drag) drag.setValue(target); else track.style.transform = `translate3d(${target}px,0,0)`; }
+      else drag.animateTo(target, 0);
+      render();
+    };
+
+    const measure = () => {
+      width = viewport.clientWidth || 1;
+      const snaps = slides.map((_, i) => -i * width);
+      if (!drag) {
+        drag = Motion.createDrag(viewport, {
+          axis: 'x',
+          threshold: 6,
+          dimension: width,
+          value: 0,
+          min: -(slides.length - 1) * width,
+          max: 0,
+          snaps,
+          momentumDamping: 0.9,
+          response: 0.34,
+          onChange: (v) => { track.style.transform = `translate3d(${v}px,0,0)`; },
+          onDragStart: () => root.classList.add('is-dragging'),
+          onDragEnd: () => root.classList.remove('is-dragging'),
+          onEnd: (v) => {
+            const i = Math.round(-v / width);
+            if (i !== index) { index = Math.max(0, Math.min(slides.length - 1, i)); render(); }
+          }
+        });
+      } else {
+        drag.setBounds({ min: -(slides.length - 1) * width, max: 0, snaps });
+      }
+      drag.setValue(-index * width);
+    };
+
+    thumbs.forEach((t, i) => t.addEventListener('click', () => goTo(Number(t.dataset.goto ?? i))));
+    if (prev) prev.addEventListener('click', () => goTo(index - 1));
+    if (next) next.addEventListener('click', () => goTo(index + 1));
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(index - 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); goTo(index + 1); }
+      else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+      else if (e.key === 'End') { e.preventDefault(); goTo(slides.length - 1); }
+    });
+
+    measure();
+    goTo(0, true);
+    render();
+    const onResize = () => measure();
+    window.addEventListener('resize', onResize);
+    galleryCleanups.push(() => {
+      window.removeEventListener('resize', onResize);
+      drag.stop();
+    });
   }
 
   function bindReveal() {
