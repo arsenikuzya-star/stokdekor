@@ -412,13 +412,21 @@
 
       <div class="container briz-groups">
         ${groups.map((g, gi) => `
-          <section class="briz-group reveal" id="briz-${esc(g.slug)}">
-            <header class="briz-group__head">
-              <p class="eyebrow"><span class="index">${String(gi + 1).padStart(2, '0')}</span> &nbsp; ${esc(g.surfaces)}</p>
-              <h2 class="h2">${esc(g.title)}</h2>
-              <p class="lead">${esc(g.description)}</p>
-            </header>
-            <div class="briz-group__body">
+          <details class="briz-group reveal" id="briz-${esc(g.slug)}">
+            <summary class="briz-group__summary">
+              <div class="briz-group__cover"><img src="${g.gallery[0]}" alt="${esc(g.title)}" loading="lazy" decoding="async"></div>
+              <div class="briz-group__summary-copy">
+                <p class="eyebrow"><span class="index">${String(gi + 1).padStart(2, '0')}</span> &nbsp; ${esc(g.surfaces)}</p>
+                <h2 class="h2">${esc(g.title)}</h2>
+                <div class="briz-group__meta"><strong>${g.priceFrom === g.priceTo ? `${rub(g.priceFrom)}${g.unit === 'м²' ? ' / м²' : ''}` : `от ${rub(g.priceFrom)}${g.unit === 'м²' ? ' / м²' : ''}`}</strong><span>${g.variants} вариантов</span></div>
+              </div>
+              <span class="briz-group__open" aria-hidden="true">+</span>
+            </summary>
+            <div class="briz-group__content">
+              <header class="briz-group__head">
+                <p class="lead">${esc(g.description)}</p>
+              </header>
+              <div class="briz-group__body">
               <div class="briz-group__gallery">${galleryHTML(g.gallery, g.title)}</div>
               <div class="briz-group__info">
                 <div class="price-block">
@@ -441,7 +449,8 @@
                 </div>
               </div>
             </div>
-          </section>`).join('')}
+            </div>
+          </details>`).join('')}
       </div>
 
       <section class="section section--tight"><div class="container">
