@@ -83,14 +83,14 @@
       ${link || ''}
     </div>`;
 
-  const productCard = (p, level = 3) => `
+  const productCard = (p, level = 3, compact = false) => `
     <article class="card product-card reveal">
       <div class="card__media"><img src="${productImage(p)}" alt="${esc(p.name)}" loading="lazy" decoding="async"></div>
       <div class="card__body">
         <span class="card__kicker">${esc(p.category)} · San Marco</span>
         <h${level} class="card__title"><a href="#/product/${encodeURIComponent(p.slug)}">${esc(p.name)}</a></h${level}>
-        <p class="card__copy">${esc(cut(p.description, 130))}</p>
-        <div class="feature-tags">${p.features.slice(0, 3).map((f) => `<span>${esc(cut(f, 34))}</span>`).join('')}</div>
+        ${compact ? '' : `<p class="card__copy">${esc(cut(p.description, 130))}</p>
+        <div class="feature-tags">${p.features.slice(0, 3).map((f) => `<span>${esc(cut(f, 34))}</span>`).join('')}</div>`}
         <div class="card__foot">
           <span class="price">от ${rub(p.priceFrom)}</span>
           <button class="text-link pressable" type="button" data-quick="${esc(p.slug)}">Подробнее <span aria-hidden="true">→</span></button>
@@ -98,13 +98,13 @@
       </div>
     </article>`;
 
-  const effectCard = (e, level = 3, eager = false) => `
+  const effectCard = (e, level = 3, eager = false, compact = false) => `
     <a class="card reveal" href="#/effect/${encodeURIComponent(e.id)}">
       <div class="card__media"><img src="${e.mainLocal}" alt="${esc(e.title)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async"></div>
       <div class="card__body">
         <span class="card__kicker">№${esc(e.number)} · ${esc(e.family)}</span>
         <h${level} class="card__title">${esc(e.title)}</h${level}>
-        <p class="card__copy">${esc(cut(e.intro, 110))}</p>
+        ${compact ? '' : `<p class="card__copy">${esc(cut(e.intro, 110))}</p>`}
         <div class="card__foot">
           <span class="note">${e.steps.length} этапа · ${e.tools.length} инструментов</span>
           <span class="card__arrow" aria-hidden="true">→</span>
@@ -240,7 +240,7 @@
         <div class="container">
           ${sectionHead('01', 'Эффекты', 'Фактуры, которые работают на интерьер', 'Каждая карточка — готовая система: материалы, инструменты и последовательность нанесения.',
             `<a class="text-link pressable" href="#/effects">Все эффекты <span aria-hidden="true">→</span></a>`)}
-          ${works.length ? `<div class="grid-3">${works.map((e, i) => effectCard(e, 3, i === 0)).join('')}</div>` : ''}
+          ${works.length ? `<div class="grid-3 compact-card-grid">${works.map((e, i) => effectCard(e, 3, i === 0, true)).join('')}</div>` : ''}
         </div>
       </section>
 
@@ -266,7 +266,7 @@
         <div class="container">
           ${sectionHead('04', 'Материалы', 'Товары в шоуруме', 'Краски, грунты, декоративные штукатурки и защитные составы — можно посмотреть, потрогать и заколеровать на месте.',
             `<a class="text-link pressable" href="#/catalog">Весь каталог <span aria-hidden="true">→</span></a>`)}
-          <div class="grid-4">${products.slice(0, 4).map((p) => productCard(p, 3)).join('')}</div>
+          <div class="grid-4 compact-card-grid">${products.slice(0, 4).map((p) => productCard(p, 3, true)).join('')}</div>
         </div>
       </section>
 
@@ -274,7 +274,7 @@
         <div class="container">
           ${sectionHead('05', 'Подборка', 'Начать с этих эффектов', 'Шесть направлений с разной фактурой и характером поверхности.',
             `<a class="text-link pressable" href="#/effects">Смотреть каталог <span aria-hidden="true">→</span></a>`)}
-          <div class="grid-3">${picks.map((e) => effectCard(e, 3)).join('')}</div>
+          <div class="grid-3 compact-card-grid">${picks.map((e) => effectCard(e, 3, false, true)).join('')}</div>
         </div>
       </section>
 
@@ -294,7 +294,7 @@
           <div class="chips" data-product-filters>${categories.map((c) => `<button class="chip pressable ${c === 'all' ? 'is-active' : ''}" type="button" data-category="${esc(c)}">${c === 'all' ? 'Все' : esc(c)}</button>`).join('')}</div>
           <span class="result-count" data-product-count></span>
         </div>
-        <div class="grid-4" data-product-grid></div>
+        <div class="grid-4 compact-card-grid" data-product-grid></div>
       </section>`;
   }
 
@@ -311,7 +311,7 @@
           <div class="chips" data-effect-filters>${families.map((f) => `<button class="chip pressable ${f === 'all' ? 'is-active' : ''}" type="button" data-family="${esc(f)}">${f === 'all' ? 'Все' : esc(f)}</button>`).join('')}</div>
           <span class="result-count" data-effect-count></span>
         </div>
-        <div class="grid-3" data-effect-grid></div>
+        <div class="grid-3 compact-card-grid" data-effect-grid></div>
         <div class="toolbar" data-effect-more-wrap hidden><button class="button pressable" type="button" data-effect-more>Показать ещё</button></div>
       </section>`;
   }
@@ -386,7 +386,7 @@
       </section>
       ${related.length ? `<section class="section section--tight"><div class="container">
         ${sectionHead('', 'Похожие', 'Другие эффекты этой группы', 'Тот же характер поверхности — другие решения.', '')}
-        <div class="grid-3">${related.map((r) => effectCard(r, 3)).join('')}</div>
+         <div class="grid-3 compact-card-grid">${related.map((r) => effectCard(r, 3, false, true)).join('')}</div>
       </div></section>` : ''}`;
   }
 
@@ -842,7 +842,7 @@
       const term = search.value.trim().toLowerCase();
       const shown = products.filter((p) => (category === 'all' || p.category === category) &&
         `${p.name} ${p.category} ${p.features.join(' ')} ${p.description}`.toLowerCase().includes(term));
-      grid.innerHTML = shown.length ? shown.map((p) => productCard(p, 2)).join('') : '<p class="empty">Ничего не найдено.</p>';
+      grid.innerHTML = shown.length ? shown.map((p) => productCard(p, 2, true)).join('') : '<p class="empty">Ничего не найдено.</p>';
       count.textContent = `${shown.length} ${plural(shown.length, 'позиция', 'позиции', 'позиций')}`;
       grid.querySelectorAll('[data-quick]').forEach((b) => b.addEventListener('click', () => openSheet(b.dataset.quick)));
       if (revealObserver) grid.querySelectorAll('.reveal').forEach((n) => revealObserver.observe(n));
@@ -871,7 +871,7 @@
     };
     function update() {
       const shown = filtered();
-      grid.innerHTML = shown.slice(0, effectLimit).map((e) => effectCard(e, 2)).join('') || '<p class="empty">Ничего не найдено.</p>';
+      grid.innerHTML = shown.slice(0, effectLimit).map((e) => effectCard(e, 2, false, true)).join('') || '<p class="empty">Ничего не найдено.</p>';
       count.textContent = `${shown.length} ${plural(shown.length, 'эффект', 'эффекта', 'эффектов')}`;
       if (moreWrap) moreWrap.hidden = shown.length <= effectLimit;
       if (more) more.textContent = `Показать ещё · осталось ${shown.length - effectLimit}`;
