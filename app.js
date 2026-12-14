@@ -47,8 +47,8 @@
       addressExtra: '610007',
       hours: 'Пн–пт, 10:00–17:00',
       phones: ['+7 953 130-77-74', '+7 912 826-88-21', '+7 8332 66-23-51', '+7 922 918-24-02'],
-      mapLink: 'https://yandex.ru/maps/org/sanmarco/157446634605/?ll=49.685873%2C58.571864&z=17',
-      mapEmbed: 'https://yandex.ru/map-widget/v1/?ll=49.685656%2C58.571720&mode=search&oid=157446634605&ol=biz&z=17',
+      mapLink: 'https://yandex.ru/maps/?text=Киров%2C%20улица%20Ленина%2C%20190&z=17',
+      mapEmbed: 'https://yandex.ru/map-widget/v1/?ll=49.685656%2C58.571720&z=17&pt=49.685656%2C58.571720%2Cpm2rdm',
       mapTitle: 'Стокдекор на карте — Киров, ул. Ленина, 190'
     }
   ];
