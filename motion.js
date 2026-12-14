@@ -155,7 +155,6 @@ const Motion = (() => {
       startPointer = coord(e);
       startValue = value;
       history = [{ p: startPointer, t: performance.now() }];
-      try { el.setPointerCapture(pointerId); } catch (_) {}
       if (opts.onPress) opts.onPress();
     }
 
@@ -167,6 +166,7 @@ const Motion = (() => {
         if (Math.abs(delta) < threshold) return;
         dragging = true;
         el.classList.add('is-dragging');
+        try { el.setPointerCapture(pointerId); } catch (_) {}
         if (opts.onDragStart) opts.onDragStart();
       }
       history.push({ p, t: performance.now() });

@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#151917">
+  <meta name="theme-color" content="#171615">
   <meta name="description" content="Стокдекор — декоративные покрытия San Marco и Краски Бриз: 59 эффектов, материалы, технологические карты и нанесение в Москве. Шоурум в Artplay, колеровка, работа мастеров.">
   <title>Стокдекор — декоративные покрытия San Marco и Краски Бриз</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="mineral.css">
 </head>
 <body>
   <a class="skip-link" href="#app">К содержанию</a>
@@ -27,8 +28,8 @@
       </nav>
 
       <div class="header-actions">
-        <a class="header-phone pressable" href="tel:+74951092977">+7 495 109-29-77</a>
-        <a class="button button--accent button--sm pressable" href="tel:+74951092977">Позвонить</a>
+        <button class="header-phone pressable" type="button" data-call>+7 953 130-77-74</button>
+        <button class="button button--accent button--sm pressable" type="button" data-call>Позвонить</button>
         <button class="menu-toggle pressable" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню">
           <span></span><span></span>
         </button>
@@ -45,8 +46,8 @@
       <a class="pressable" href="#/showroom">Шоурум</a>
     </nav>
     <div class="menu-panel__foot">
-      <a class="button button--accent pressable" href="tel:+74951092977">Позвонить</a>
-      <span>Ежедневно, 10:00–18:30</span>
+      <button class="button button--accent pressable" type="button" data-call>Позвонить</button>
+      <span>Москва и Киров</span>
     </div>
   </div>
   <div class="menu-scrim" data-menu-scrim hidden></div>
@@ -69,15 +70,28 @@
         <a class="pressable" href="#/catalog">Материалы</a>
         <a class="pressable" href="#/showroom">Шоурум</a>
       </div>
-      <div class="footer-col">
+      <div class="footer-col footer-contacts">
         <h2>Контакты</h2>
-        <a class="pressable" href="tel:+74951092977">+7 495 109-29-77</a>
-        <a class="pressable" href="tel:+79252895583">+7 925 289-55-83</a>
-        <span>Москва, Artplay<br>ул. Нижняя Сыромятническая, 10, стр. 9<br>помещения 321 и 344</span>
+        <div class="footer-branch">
+          <strong>Москва</strong>
+          <a class="pressable" href="tel:+79531307774">+7 953 130-77-74</a>
+          <a class="pressable" href="tel:+74951092977">+7 495 109-29-77</a>
+          <a class="pressable" href="tel:+79252895583">+7 925 289-55-83</a>
+          <span>ул. Нижняя Сыромятническая, 10, стр. 9<br>Artplay, помещения 321 и 344</span>
+        </div>
+        <div class="footer-branch">
+          <strong>Киров</strong>
+          <a class="pressable" href="tel:+79531307774">+7 953 130-77-74</a>
+          <a class="pressable" href="tel:+79128268821">+7 912 826-88-21</a>
+          <a class="pressable" href="tel:+78332662351">+7 8332 66-23-51</a>
+          <a class="pressable" href="tel:+79229182402">+7 922 918-24-02</a>
+          <span>ул. Ленина, 190</span>
+        </div>
       </div>
       <div class="footer-col">
         <h2>Режим работы</h2>
-        <span>Каждый день<br>10:00–18:30<br>Без перерыва, без записи</span>
+        <span><strong>Москва</strong><br>Каждый день<br>10:00–18:30<br>Без перерыва, без записи</span>
+        <span><strong>Киров</strong><br>Пн–пт<br>10:00–17:00</span>
       </div>
     </div>
     <div class="container footer-bottom">
@@ -93,9 +107,9 @@
     <div class="quick-sheet__body" data-sheet-body></div>
   </aside>
 
-  <a class="mobile-call pressable" href="tel:+74951092977" aria-label="Позвонить в Стокдекор">
+  <button class="mobile-call pressable" type="button" data-call aria-label="Позвонить в Стокдекор">
     <span class="mobile-call__icon" aria-hidden="true">✦</span><span>Позвонить</span>
-  </a>
+  </button>
 
   <script src="data.js"></script>
   <script src="motion.js"></script>

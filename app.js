@@ -28,6 +28,34 @@
     .trim();
   const productImage = (p) => `assets/products/${p.slug}.webp`;
 
+  const branches = [
+    {
+      id: 'moscow',
+      city: 'Москва',
+      address: 'Москва, ул. Нижняя Сыромятническая, 10, стр. 9',
+      addressExtra: 'Центр дизайна Artplay, помещения 321 и 344',
+      hours: 'Каждый день, 10:00–18:30',
+      phones: ['+7 953 130-77-74', '+7 495 109-29-77', '+7 925 289-55-83'],
+      mapLink: 'https://yandex.ru/maps/org/stokdekor/123768342778/',
+      mapEmbed: 'https://yandex.ru/map-widget/v1/?ll=37.668277%2C55.752903&mode=search&oid=123768342778&ol=biz&z=17',
+      mapTitle: 'Стокдекор на карте — Москва, Artplay'
+    },
+    {
+      id: 'kirov',
+      city: 'Киров',
+      address: 'Киров, ул. Ленина, 190',
+      addressExtra: '610007',
+      hours: 'Пн–пт, 10:00–17:00',
+      phones: ['+7 953 130-77-74', '+7 912 826-88-21', '+7 8332 66-23-51', '+7 922 918-24-02'],
+      mapLink: 'https://yandex.ru/maps/org/sanmarco/157446634605/?ll=49.685873%2C58.571864&z=17',
+      mapEmbed: 'https://yandex.ru/map-widget/v1/?ll=49.685656%2C58.571720&mode=search&oid=157446634605&ol=biz&z=17',
+      mapTitle: 'Стокдекор на карте — Киров, ул. Ленина, 190'
+    }
+  ];
+  const telHref = (phone) => `tel:${String(phone).replace(/[^\d+]/g, '')}`;
+  const callButton = (label = 'Позвонить', extra = 'button--accent') =>
+    `<button class="button pressable ${extra}" type="button" data-call>${label}</button>`;
+
   const galleryHTML = (images, alt, { eager = false } = {}) => {
     const pics = (images || []).filter(Boolean);
     if (!pics.length) return `<div class="detail-visual detail-visual--empty" role="img" aria-label="${esc(alt)}: фото готовится"></div>`;
@@ -112,26 +140,32 @@
       </div>
     </a>`;
 
+  const branchSummary = (b) => `
+    <div class="branch-summary">
+      <p class="eyebrow">${b.city}</p>
+      <p class="branch-summary__address">${esc(b.address)}</p>
+      <p class="note">${esc(b.addressExtra)}</p>
+      <p class="branch-summary__hours">${esc(b.hours)}</p>
+      <div class="branch-summary__phones">${b.phones.map((phone) => `<a class="pressable" href="${telHref(phone)}">${phone}</a>`).join('')}</div>
+    </div>`;
+
   const showroomPanel = () => `
     <div class="showroom-panel reveal">
       <div>
-        <p class="eyebrow">Шоурум · можно приехать без записи</p>
+        <p class="eyebrow">Шоурум · два филиала</p>
         <h2 class="h2">Приезжайте, потрогайте фактуры</h2>
-        <p class="showroom-address">Москва, ул. Нижняя Сыромятническая, 10, стр. 9<br>Центр дизайна Artplay, помещения 321 и 344</p>
+        <p class="showroom-address">Мы работаем в двух филиалах — в Москве и Кирове.</p>
         <ul class="info-list">
           <li>Выкрасы и образцы поверхностей — можно посмотреть и потрогать</li>
           <li>Подбор покрытия и цвета, колеровка на месте</li>
           <li>Покупка материалов и самовывоз, помощь с доставкой на объект</li>
-          <li>Каждый день с 10:00 до 18:30, без обеденного перерыва</li>
         </ul>
         <div class="showroom-actions">
-          ${button('Позвонить', 'tel:+74951092977', 'button--accent')}
-          <a class="button pressable" href="https://yandex.ru/maps/org/stokdekor/123768342778/" target="_blank" rel="noopener noreferrer">Построить маршрут</a>
+          ${callButton('Позвонить', 'button--accent')}
+          ${button('Адреса и карты', '#/showroom')}
         </div>
       </div>
-      <div class="map-card" role="img" aria-label="Схематичная карта: центр дизайна Artplay, Москва">
-        <span class="map-card__text">Artplay · помещения 321 и 344<br>Точная карта откроется по кнопке маршрута</span>
-      </div>
+      <div class="home-branches">${branches.map(branchSummary).join('')}</div>
     </div>`;
 
   /* ---------------- Страницы ---------------- */
@@ -302,7 +336,7 @@
             <li><span>Категория</span><span>${esc(p.category)}</span></li>
             <li><span>Фасовка</span><span>${p.packaging ? p.packaging.join(', ') : p.prices.map((x) => x.pack).join(', ')}</span></li>
           </ul>
-          <div class="detail-actions">${button('Позвонить', 'tel:+74951092977', 'button--accent')}${button('Приехать в шоурум', '#/showroom')}</div>
+          <div class="detail-actions">${callButton('Позвонить', 'button--accent')}${button('Приехать в шоурум', '#/showroom')}</div>
           <p class="disclaimer">Цены, фасовки и характеристики перенесены из приложенного каталога Стокдекора. Перед публикацией подтвердите их по официальной документации.</p>
         </div>
       </section>`;
@@ -331,7 +365,7 @@
             ${e.specs.finish ? `<li><span>Финиш</span><span>${esc(e.specs.finish)}</span></li>` : ''}
           </ul>` : ''}
           <div class="tools-row">${e.tools.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
-          <div class="detail-actions">${button('Позвонить', 'tel:+74951092977', 'button--accent')}${button('Приехать в шоурум', '#/showroom')}</div>
+          <div class="detail-actions">${callButton('Позвонить', 'button--accent')}${button('Приехать в шоурум', '#/showroom')}</div>
 
           <div class="tech-map">
             <p class="eyebrow">Технологическая карта</p>
@@ -409,7 +443,7 @@
                   ${g.steps.map((s, i) => `<div class="tech-step"><span class="tech-step__num">${String(i + 1).padStart(2, '0')}</span><div><strong>${esc(s.title)}</strong><p>${esc(s.text)}</p></div></div>`).join('')}
                 </div>
                 <div class="detail-actions">
-                  ${button('Записаться на мастер-класс', 'tel:+74951092977', 'button--accent')}
+                  ${callButton('Записаться на мастер-класс', 'button--accent')}
                   ${button('Смотреть эффекты San Marco', '#/effects')}
                 </div>
               </div>
@@ -426,11 +460,47 @@
   function showroom() {
     return `
       <section class="page-head"><div class="container">
-        <p class="eyebrow">Контакты · Artplay</p>
+        <p class="eyebrow">Контакты · Москва и Киров</p>
         <h1 class="display">Шоурум</h1>
-        <p class="lead">Приезжайте без записи: посмотрите образцы, выберите цвет, закажите колеровку и обсудите ремонт с нашими мастерами.</p>
+        <p class="lead">Приезжайте без записи: посмотрите образцы, выберите цвет, закажите колеровку и обсудите ремонт с нашими мастерами. Мы работаем в двух филиалах — в Москве и Кирове.</p>
       </div></section>
-      <section class="section section--tight"><div class="container">${showroomPanel()}</div></section>`;
+      <section class="section section--tight"><div class="container branches-grid">
+        ${branches.map((b) => `
+          <article class="showroom-panel branch-panel reveal" id="branch-${b.id}">
+            <div>
+              <p class="eyebrow">Филиал · ${b.city}</p>
+              <h2 class="h2">${b.city}</h2>
+              <p class="showroom-address">${esc(b.address)}</p>
+              <p class="branch-note">${esc(b.addressExtra)}</p>
+              <p class="branch-hours">${esc(b.hours)}</p>
+              <div class="branch-phones">${b.phones.map((phone, i) => `<a class="pressable${i === 0 ? ' is-primary' : ''}" href="${telHref(phone)}">${phone}</a>`).join('')}</div>
+              <ul class="info-list">
+                <li>Выкрасы и образцы поверхностей — можно посмотреть и потрогать</li>
+                <li>Подбор покрытия и цвета, колеровка на месте</li>
+                <li>Покупка материалов и самовывоз, помощь с доставкой на объект</li>
+              </ul>
+              <div class="showroom-actions">
+                ${callButton('Позвонить', 'button--accent')}
+                <a class="button pressable" href="${b.mapLink}" target="_blank" rel="noopener noreferrer">Построить маршрут</a>
+              </div>
+            </div>
+          </article>`).join('')}
+      </div></section>
+      <section class="section section--tight"><div class="container">
+        ${sectionHead('', 'На карте', 'Два филиала — Москва и Киров', 'Откройте карту, чтобы построить маршрут до ближайшего шоурума.', '')}
+        <div class="branch-maps">
+          ${branches.map((b) => `
+            <div class="branch-map reveal">
+              <div class="branch-map__head">
+                <h3 class="h3">${b.city}</h3>
+                <a class="text-link pressable" href="${b.mapLink}" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="branch-map__frame">
+                <iframe src="${b.mapEmbed}" title="${esc(b.mapTitle)}" loading="lazy" allowfullscreen></iframe>
+              </div>
+            </div>`).join('')}
+        </div>
+      </div></section>`;
   }
 
   function notFound() {
@@ -803,8 +873,9 @@
       const shown = filtered();
       grid.innerHTML = shown.slice(0, effectLimit).map((e) => effectCard(e, 2, false, true)).join('') || '<p class="empty">Ничего не найдено.</p>';
       count.textContent = `${shown.length} ${plural(shown.length, 'эффект', 'эффекта', 'эффектов')}`;
-      if (moreWrap) moreWrap.hidden = shown.length <= effectLimit;
-      if (more) more.textContent = `Показать ещё · осталось ${shown.length - effectLimit}`;
+      const remaining = Math.max(0, shown.length - effectLimit);
+      if (moreWrap) moreWrap.hidden = remaining === 0;
+      if (more) more.textContent = `Показать ещё · осталось ${remaining}`;
       if (revealObserver) grid.querySelectorAll('.reveal').forEach((n) => revealObserver.observe(n));
     }
     search.addEventListener('input', () => { effectLimit = 18; update(); });
@@ -841,6 +912,13 @@
     sheet.style.transform = `translate3d(0, ${sheet.offsetHeight}px, 0)`;
     sheetClose.addEventListener('click', closeSheet);
     sheetScrim.addEventListener('click', closeSheet);
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('[data-call]');
+      if (!trigger) return;
+      e.preventDefault();
+      if (menuPanel.classList.contains('is-open')) closeMenu(true);
+      openCallSheet();
+    });
 
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
@@ -880,6 +958,36 @@
   }
   function finishMenuClose() { menuPanel.inert = true; menuPanel.setAttribute('aria-hidden', 'true'); menuScrim.hidden = true; }
 
+  function showSheet(label = 'Быстрый просмотр товара') {
+    sheet.setAttribute('aria-label', label);
+    sheetScrim.hidden = false;
+    requestAnimationFrame(() => sheetScrim.classList.add('is-visible'));
+    sheet.inert = false;
+    sheet.setAttribute('aria-hidden', 'false');
+    sheet.classList.add('is-open');
+    sheetDrag.setBounds({ min: 0, max: sheet.offsetHeight, snaps: [0, sheet.offsetHeight] });
+    sheetDrag.animateTo(0, 0);
+    sheetClose.focus({ preventScroll: true });
+  }
+
+  function openCallSheet() {
+    lastFocused = document.activeElement;
+    sheetBody.innerHTML = `
+      <p class="eyebrow">Два филиала</p>
+      <h2 class="h3">Куда позвонить?</h2>
+      <div class="call-branches">
+        ${branches.map((b) => `
+          <section class="call-branch">
+            <h3>${b.city}</h3>
+            <p class="note">${esc(b.address)}<br>${esc(b.hours)}</p>
+            <div class="call-branch__phones">
+              ${b.phones.map((phone, i) => `<a class="call-phone pressable${i === 0 ? ' call-phone--primary' : ''}" href="${telHref(phone)}">${phone}</a>`).join('')}
+            </div>
+          </section>`).join('')}
+      </div>`;
+    showSheet('Выбор филиала для звонка');
+  }
+
   function openSheet(slug) {
     const p = productBySlug(slug);
     if (!p) return;
@@ -891,16 +999,9 @@
       <p class="detail-copy">${esc(p.description)}</p>
       <div class="price-block"><strong>от ${rub(p.priceFrom)}</strong></div>
       <table class="price-table"><tbody>${p.prices.map((x) => `<tr><td>${esc(x.pack)}</td><td>${rub(x.price)}</td></tr>`).join('')}</tbody></table>
-      <div class="detail-actions">${button('Позвонить', 'tel:+74951092977', 'button--accent')}<a class="button pressable" href="#/product/${encodeURIComponent(p.slug)}">Открыть карточку</a></div>`;
-    sheetScrim.hidden = false;
-    requestAnimationFrame(() => sheetScrim.classList.add('is-visible'));
-    sheet.inert = false;
-    sheet.setAttribute('aria-hidden', 'false');
-    sheet.classList.add('is-open');
-    sheetDrag.setBounds({ min: 0, max: sheet.offsetHeight, snaps: [0, sheet.offsetHeight] });
-    sheetDrag.animateTo(0, 0);
-    sheetClose.focus({ preventScroll: true });
-    sheet.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => closeSheet(true)));
+      <div class="detail-actions">${callButton('Позвонить', 'button--accent')}<a class="button pressable" href="#/product/${encodeURIComponent(p.slug)}">Открыть карточку</a></div>`;
+    showSheet();
+    sheet.querySelectorAll('a:not([data-call])').forEach((a) => a.addEventListener('click', () => closeSheet(true)));
   }
 
   function closeSheet(immediate = false) {
