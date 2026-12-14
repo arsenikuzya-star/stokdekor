@@ -112,39 +112,6 @@
       </div>
     </a>`;
 
-  const processSteps = [
-    ['Звонок', 'Обсуждаем задачу, площадь и характер помещения. Договариваемся о выезде.'],
-    ['Выезд и замер', 'Смотрим основание, оцениваем освещение и делаем замеры.'],
-    ['Расчёт', 'Считаем материалы и работы, называем стоимость до начала.'],
-    ['Согласование', 'Утверждаем решение, цвет и технологию. Оформляем договор.'],
-    ['Подготовка', 'При необходимости выравниваем и грутуем основание.'],
-    ['Нанесение', 'Свои мастера наносят покрытие по технологической карте.'],
-    ['Финиш', 'Защита лаком или воском, приёмка и рекомендации по уходу.']
-  ];
-
-  const processSection = () => `
-    <section class="section process" id="process" data-process>
-      <div class="container">
-        ${sectionHead('03', 'Процесс', 'Как проходит работа', 'От первого звонка до готовой поверхности — понятная последовательность без сюрпризов.', '<span class="note">Тяните горизонтально →</span>')}
-      </div>
-      <div class="process-viewport" data-process-viewport>
-        <div class="process-track" data-process-track>
-          ${processSteps.map(([title, copy], i) => `
-            <article class="process-step">
-              <span class="process-step__num">${String(i + 1).padStart(2, '0')}</span>
-              <h3>${esc(title)}</h3>
-              <p>${esc(copy)}</p>
-            </article>`).join('')}
-        </div>
-      </div>
-      <div class="container">
-        <div class="process-bar">
-          <div class="process-bar__track"><div class="process-bar__fill" data-process-fill></div></div>
-          <span class="process-bar__count" data-process-count>01 / 07</span>
-        </div>
-      </div>
-    </section>`;
-
   const showroomPanel = () => `
     <div class="showroom-panel reveal">
       <div>
@@ -260,11 +227,9 @@
         </div>
       </section>
 
-      ${processSection()}
-
       <section class="section section--tight">
         <div class="container">
-          ${sectionHead('04', 'Материалы', 'Товары в шоуруме', 'Краски, грунты, декоративные штукатурки и защитные составы — можно посмотреть, потрогать и заколеровать на месте.',
+          ${sectionHead('03', 'Материалы', 'Товары в шоуруме', 'Краски, грунты, декоративные штукатурки и защитные составы — можно посмотреть, потрогать и заколеровать на месте.',
             `<a class="text-link pressable" href="#/catalog">Весь каталог <span aria-hidden="true">→</span></a>`)}
           <div class="grid-4 compact-card-grid">${products.slice(0, 4).map((p) => productCard(p, 3, true)).join('')}</div>
         </div>
@@ -272,7 +237,7 @@
 
       <section class="section section--tight">
         <div class="container">
-          ${sectionHead('05', 'Подборка', 'Начать с этих эффектов', 'Шесть направлений с разной фактурой и характером поверхности.',
+          ${sectionHead('04', 'Подборка', 'Начать с этих эффектов', 'Шесть направлений с разной фактурой и характером поверхности.',
             `<a class="text-link pressable" href="#/effects">Смотреть каталог <span aria-hidden="true">→</span></a>`)}
           <div class="grid-3 compact-card-grid">${picks.map((e) => effectCard(e, 3, false, true)).join('')}</div>
         </div>
@@ -465,8 +430,7 @@
         <h1 class="display">Шоурум</h1>
         <p class="lead">Приезжайте без записи: посмотрите образцы, выберите цвет, закажите колеровку и обсудите ремонт с нашими мастерами.</p>
       </div></section>
-      <section class="section section--tight"><div class="container">${showroomPanel()}</div></section>
-      ${processSection()}`;
+      <section class="section section--tight"><div class="container">${showroomPanel()}</div></section>`;
   }
 
   function notFound() {
@@ -538,8 +502,6 @@
     if (name === 'home' || name === 'showroom') {
       const hero = app.querySelector('[data-hero]');
       if (hero) { bindHero(hero); bindCollection(hero); }
-      const process = app.querySelector('[data-process]');
-      if (process) bindProcess(process);
     }
     if (name === 'catalog') bindCatalog();
     if (name === 'effects' || name === 'solutions') bindEffects();
@@ -798,38 +760,6 @@
       root.style.setProperty('--light-y', '34%');
     });
     update(0);
-  }
-
-  function bindProcess(section) {
-    const viewport = section.querySelector('[data-process-viewport]');
-    const track = section.querySelector('[data-process-track]');
-    const fill = section.querySelector('[data-process-fill]');
-    const counter = section.querySelector('[data-process-count]');
-    if (!viewport || !track) return;
-    let maxScroll = 0, snaps = [0];
-    const drag = Motion.createDrag(viewport, {
-      axis: 'x', dimension: viewport.clientWidth, min: 0, max: 0, snaps: [0],
-      onChange: (value) => {
-        track.style.transform = `translate3d(${value}px, 0, 0)`;
-        const progress = maxScroll ? Math.min(1, Math.abs(value) / maxScroll) : 0;
-        if (fill) fill.style.width = `${progress * 100}%`;
-        if (counter) {
-          let index = 0;
-          snaps.forEach((s, i) => { if (Math.abs(s - value) < Math.abs(snaps[index] - value)) index = i; });
-          counter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(snaps.length).padStart(2, '0')}`;
-        }
-      }
-    });
-    function measure() {
-      const style = getComputedStyle(viewport);
-      const available = viewport.clientWidth - (parseFloat(style.paddingLeft) || 0);
-      maxScroll = Math.max(0, track.scrollWidth - available);
-      snaps = [0, ...[...track.children].map((i) => -Math.min(i.offsetLeft, maxScroll))].filter((v, i, a) => a.indexOf(v) === i);
-      drag.setBounds({ min: -maxScroll, max: 0, snaps });
-      drag.animateTo(Math.max(-maxScroll, Math.min(0, drag.value)), 0);
-    }
-    measure();
-    window.addEventListener('resize', measure);
   }
 
   function bindCatalog() {
