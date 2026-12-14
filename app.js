@@ -34,21 +34,23 @@
       city: 'Москва',
       address: 'Москва, ул. Нижняя Сыромятническая, 10, стр. 9',
       addressExtra: 'Центр дизайна Artplay, помещения 321 и 344',
-      hours: 'Каждый день, 10:00–18:30',
+      hours: 'Пн–сб, 10:00–18:00',
       phones: ['+7 953 130-77-74', '+7 495 109-29-77', '+7 925 289-55-83'],
       mapLink: 'https://yandex.ru/maps/org/stokdekor/123768342778/',
-      mapEmbed: 'https://yandex.ru/map-widget/v1/?ll=37.668277%2C55.752903&mode=search&oid=123768342778&ol=biz&z=17',
+      mapEmbed: 'https://www.openstreetmap.org/export/embed.html?bbox=37.663277%2C55.750403%2C37.673277%2C55.755403&layer=mapnik&marker=55.752903%2C37.668277',
+      mapOpen: 'https://www.openstreetmap.org/?mlat=55.752903&mlon=37.668277#map=17/55.752903/37.668277',
       mapTitle: 'Стокдекор на карте — Москва, Artplay'
     },
     {
       id: 'kirov',
       city: 'Киров',
       address: 'Киров, ул. Ленина, 190',
-      addressExtra: '610007',
+      addressExtra: '',
       hours: 'Пн–пт, 10:00–17:00',
-      phones: ['+7 953 130-77-74', '+7 912 826-88-21', '+7 8332 66-23-51', '+7 922 918-24-02'],
+      phones: ['+7 953 130-77-74', '+7 912 826-88-21', '+7 922 918-24-02'],
       mapLink: 'https://yandex.ru/maps/?text=Киров%2C%20улица%20Ленина%2C%20190&z=17',
-      mapEmbed: 'https://yandex.ru/map-widget/v1/?ll=49.685656%2C58.571720&z=17&pt=49.685656%2C58.571720%2Cpm2rdm',
+      mapEmbed: 'https://www.openstreetmap.org/export/embed.html?bbox=49.680656%2C58.569220%2C49.690656%2C58.574220&layer=mapnik&marker=58.571720%2C49.685656',
+      mapOpen: 'https://www.openstreetmap.org/?mlat=58.571720&mlon=49.685656#map=17/58.571720/49.685656',
       mapTitle: 'Стокдекор на карте — Киров, ул. Ленина, 190'
     }
   ];
@@ -144,7 +146,7 @@
     <div class="branch-summary">
       <p class="eyebrow">${b.city}</p>
       <p class="branch-summary__address">${esc(b.address)}</p>
-      <p class="note">${esc(b.addressExtra)}</p>
+      ${b.addressExtra ? `<p class="note">${esc(b.addressExtra)}</p>` : ''}
       <p class="branch-summary__hours">${esc(b.hours)}</p>
       <div class="branch-summary__phones">${b.phones.map((phone) => `<a class="pressable" href="${telHref(phone)}">${phone}</a>`).join('')}</div>
     </div>`;
@@ -471,7 +473,7 @@
               <p class="eyebrow">Филиал · ${b.city}</p>
               <h2 class="h2">${b.city}</h2>
               <p class="showroom-address">${esc(b.address)}</p>
-              <p class="branch-note">${esc(b.addressExtra)}</p>
+              ${b.addressExtra ? `<p class="branch-note">${esc(b.addressExtra)}</p>` : ''}
               <p class="branch-hours">${esc(b.hours)}</p>
               <div class="branch-phones">${b.phones.map((phone, i) => `<a class="pressable${i === 0 ? ' is-primary' : ''}" href="${telHref(phone)}">${phone}</a>`).join('')}</div>
               <ul class="info-list">
@@ -493,7 +495,7 @@
             <div class="branch-map reveal">
               <div class="branch-map__head">
                 <h3 class="h3">${b.city}</h3>
-                <a class="text-link pressable" href="${b.mapLink}" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах <span aria-hidden="true">→</span></a>
+                <a class="text-link pressable" href="${b.mapOpen}" target="_blank" rel="noopener noreferrer">Открыть карту <span aria-hidden="true">→</span></a>
               </div>
               <div class="branch-map__frame">
                 <iframe src="${b.mapEmbed}" title="${esc(b.mapTitle)}" loading="lazy" allowfullscreen></iframe>
