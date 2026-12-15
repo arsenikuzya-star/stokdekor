@@ -92,14 +92,21 @@
     {
       id: 'moscow',
       city: 'Москва',
+      tagline: 'Мастерская — образцы, колеровка, склад',
       address: 'Москва, ул. Нижняя Сыромятническая, 10, стр. 9',
-      addressExtra: 'Центр дизайна Artplay, помещения 321 и 344',
+      addressExtra: 'Центр дизайна Artplay, помещение 321',
       hours: 'Пн–сб, 10:00–18:00',
       phones: ['+7 495 109-29-77', '+7 925 289-55-83'],
       mapLink: 'https://yandex.ru/maps/org/stokdekor/123768342778/',
-      mapEmbed: 'https://www.openstreetmap.org/export/embed.html?bbox=37.663277%2C55.750403%2C37.673277%2C55.755403&layer=mapnik&marker=55.752903%2C37.668277',
-      mapOpen: 'https://www.openstreetmap.org/?mlat=55.752903&mlon=37.668277#map=17/55.752903/37.668277',
-      mapTitle: 'Стокдекор на карте — Москва, Artplay'
+      mapEmbed: 'https://yandex.ru/map-widget/v1/?ll=37.668277%2C55.752903&z=17&pt=37.668277%2C55.752903',
+      mapOpen: 'https://yandex.ru/maps/org/stokdekor/123768342778/',
+      mapTitle: 'Стокдекор на карте — Москва, Artplay, помещение 321',
+      features: [
+        'Выкрасы и образцы поверхностей — можно посмотреть и потрогать',
+        'Сделаем выкрас при вас — по выбранной фактуре и цвету',
+        'Подбор покрытия и цвета, колеровка на месте',
+        'Собственная мастерская и склад — материалы можно забрать сразу'
+      ]
     },
     {
       id: 'kirov',
@@ -109,9 +116,15 @@
       hours: 'Пн–пт, 10:00–17:00',
       phones: ['+7 953 130-77-74', '+7 912 826-88-21'],
       mapLink: 'https://yandex.ru/maps/?text=Киров%2C%20улица%20Ленина%2C%20190&z=17',
-      mapEmbed: 'https://www.openstreetmap.org/export/embed.html?bbox=49.680656%2C58.569220%2C49.690656%2C58.574220&layer=mapnik&marker=58.571720%2C49.685656',
-      mapOpen: 'https://www.openstreetmap.org/?mlat=58.571720&mlon=49.685656#map=17/58.571720/49.685656',
-      mapTitle: 'Стокдекор на карте — Киров, ул. Ленина, 190'
+      mapEmbed: 'https://yandex.ru/map-widget/v1/?ll=49.685656%2C58.571720&z=17&pt=49.685656%2C58.571720',
+      mapOpen: 'https://yandex.ru/maps/?text=Киров%2C%20улица%20Ленина%2C%20190&z=17',
+      mapTitle: 'Стокдекор на карте — Киров, ул. Ленина, 190',
+      features: [
+        'Сделаем выкрас при вас — поможем выбрать фактуру и оттенок',
+        'Консультация и расчёт материалов на объект',
+        'Образцы San Marco и Краски Бриз в шоуруме',
+        'Покупка материалов и самовывоз, помощь с доставкой на объект'
+      ]
     }
   ];
   const telHref = (phone) => `tel:${String(phone).replace(/[^\d+]/g, '')}`;
@@ -210,19 +223,19 @@
     </div>`;
 
   const productCard = (p, level = 3, compact = false) => `
-    <article class="card product-card reveal">
+    <a class="card product-card reveal pressable" href="#/product/${encodeURIComponent(p.slug)}">
       <div class="card__media">${responsiveImg(productImage(p), p.name, { sizes: SIZES.card4 })}</div>
       <div class="card__body">
         <span class="card__kicker">${esc(p.category)} · San Marco</span>
-        <h${level} class="card__title"><a href="#/product/${encodeURIComponent(p.slug)}">${esc(p.name)}</a></h${level}>
+        <h${level} class="card__title">${esc(p.name)}</h${level}>
         ${compact ? '' : `<p class="card__copy">${esc(cut(p.description, 130))}</p>
         <div class="feature-tags">${p.features.slice(0, 3).map((f) => `<span>${esc(cut(f, 34))}</span>`).join('')}</div>`}
         <div class="card__foot">
           <span class="price">от ${rub(p.priceFrom)}</span>
-          <button class="text-link pressable" type="button" data-quick="${esc(p.slug)}" aria-label="Подробнее о товаре ${esc(p.name)}">Подробнее <span aria-hidden="true">→</span></button>
+          <span class="card__arrow" aria-hidden="true">→</span>
         </div>
       </div>
-    </article>`;
+    </a>`;
 
   const effectCard = (e, level = 3, eager = false, compact = false) => `
     <a class="card reveal" href="#/effect/${encodeURIComponent(e.id)}">
@@ -255,6 +268,7 @@
         <p class="showroom-address">Мы работаем в двух филиалах — в Москве и Кирове.</p>
         <ul class="info-list">
           <li>Выкрасы и образцы поверхностей — можно посмотреть и потрогать</li>
+          <li>Сделаем выкрас при вас — по выбранной фактуре и цвету</li>
           <li>Подбор покрытия и цвета, колеровка на месте</li>
           <li>Покупка материалов и самовывоз, помощь с доставкой на объект</li>
         </ul>
@@ -284,7 +298,7 @@
     const hero = collection[0] || effects[0];
     const picks = effects.slice(1, 7);
     const works = [effects[8], effects[9], effects[10]].filter(Boolean);
-    const brizTotal = briz.groups.reduce((sum, g) => sum + (Number(g.variants) || 0), 0);
+    const brizTotal = briz.groups.filter((g) => g.priceFrom != null).reduce((sum, g) => sum + (Number(g.variants) || 0), 0);
 
     return `
       <section class="container hero hero--collection" data-hero>
@@ -355,7 +369,7 @@
 
       <section class="section briz-teaser">
         <div class="container">
-          ${sectionHead('02', 'Краски Бриз', 'Второй бренд — российские системы', `Бетон, ржавчина и патина, металлы, ткани, камень и замша: ${brizTotal} ${plural(brizTotal, 'вариант', 'варианта', 'вариантов')} с ценами за м². Показываем образцы и считаем материал.`,
+          ${sectionHead('02', 'Краски Бриз', 'Второй бренд — российские системы', `Бетон, ржавчина и патина, металлы, ткани, камень и замша: ${brizTotal} ${plural(brizTotal, 'вариант', 'варианта', 'вариантов')} с ценами за м². Плюс покрытия на мебель — по согласованию. Показываем образцы и считаем материал.`,
             `<a class="text-link pressable" href="#/briz">Краски Бриз <span aria-hidden="true">→</span></a>`)}
           <div class="briz-teaser__grid">
             ${['art-beton', 'corrosione', 'metalli'].map((slug) => {
@@ -508,13 +522,21 @@
       </div></section>` : ''}`;
   }
 
+  const brizPriceLabel = (g) => g.priceLabel || (g.priceFrom === g.priceTo
+    ? `${rub(g.priceFrom)}${g.unit === 'м²' ? ' / м²' : ''}`
+    : `от ${rub(g.priceFrom)}${g.unit === 'м²' ? ' / м²' : ''}`);
+  const brizCountLabel = (g) => g.variantsLabel || `${g.variants} ${plural(g.variants, 'вариант', 'варианта', 'вариантов')}`;
+  const brizPriceNote = (g) => (g.priceFrom != null && g.priceTo > g.priceFrom)
+    ? `до ${rub(g.priceTo)} / м² в зависимости от варианта`
+    : esc(g.priceNote || 'материал, от грунта до защиты');
+
   function brizPage() {
     const groups = briz.groups;
     return `
       <section class="page-head"><div class="container">
         <p class="eyebrow">Краски Бриз · с ${briz.brand.since} года · ${esc(briz.brand.city)}</p>
         <h1 class="display">Краски Бриз</h1>
-        <p class="lead">${esc(briz.brand.motto)} Российские декоративные системы: бетон, ржавчина, металлы, ткани, камень и замша. В Стокдекоре — образцы, колеровка и мастера.</p>
+        <p class="lead">${esc(briz.brand.motto)} Российские декоративные системы: бетон, ржавчина, металлы, ткани, камень, замша и мебель. В Стокдекоре — образцы, колеровка и мастера.</p>
         <div class="brand-facts">${briz.brand.facts.map((f) => `<span>${esc(f)}</span>`).join('')}</div>
       </div></section>
 
@@ -536,7 +558,7 @@
               <div class="briz-group__summary-copy">
                 <p class="eyebrow"><span class="index">${String(gi + 1).padStart(2, '0')}</span> &nbsp; ${esc(g.surfaces)}</p>
                 <h2 class="h2">${esc(g.title)}</h2>
-                <div class="briz-group__meta"><strong>${g.priceFrom === g.priceTo ? `${rub(g.priceFrom)}${g.unit === 'м²' ? ' / м²' : ''}` : `от ${rub(g.priceFrom)}${g.unit === 'м²' ? ' / м²' : ''}`}</strong><span>${g.variants} ${plural(g.variants, 'вариант', 'варианта', 'вариантов')}</span></div>
+                <div class="briz-group__meta"><strong>${brizPriceLabel(g)}</strong><span>${brizCountLabel(g)}</span></div>
               </div>
               <span class="briz-group__open" aria-hidden="true">+</span>
             </summary>
@@ -548,11 +570,11 @@
               <div class="briz-group__gallery">${galleryHTML(g.gallery, g.title, { sizes: SIZES.brizDetail })}</div>
               <div class="briz-group__info">
                 <div class="price-block">
-                  <strong>${g.priceFrom === g.priceTo ? `${rub(g.priceFrom)}${g.unit === 'м²' ? ' / м²' : ''}` : `от ${rub(g.priceFrom)}${g.unit === 'м²' ? ' / м²' : ''}`}</strong>
-                  <span class="note">${g.priceTo > g.priceFrom ? `до ${rub(g.priceTo)} / м² в зависимости от варианта` : esc(g.priceNote || 'материал, от грунта до защиты')}</span>
+                  <strong>${brizPriceLabel(g)}</strong>
+                  <span class="note">${brizPriceNote(g)}</span>
                 </div>
                 <ul class="spec-list">
-                  <li><span>Вариантов</span><span>${g.variants}</span></li>
+                  <li><span>${g.variantsLabel ? 'Заказ' : 'Вариантов'}</span><span>${g.variantsLabel || g.variants}</span></li>
                   <li><span>Поверхности</span><span>${esc(g.surfaces)}</span></li>
                   <li><span>Цвет</span><span>${esc(g.palette)}</span></li>
                 </ul>
@@ -576,6 +598,75 @@
       </div></section>`;
   }
 
+  function sanMarcoPage() {
+    const fams = [...new Set(effects.map((e) => e.family))];
+    const swatchTotal = Object.values(swatchSets).reduce((n, s) => n + s.items.length, 0);
+    const facts = [
+      'Итальянский производитель декоративных покрытий, с 1962 года',
+      `${effects.length} эффектов: венецианские, камень и минералы, металл и перламутр, бархат и замша, авторские`,
+      `${products.length} материалов и ${swatchTotal} выкрасов в шоуруме Artplay`,
+      'Технологические карты, паспорта безопасности и колеровка по NCS'
+    ];
+    return `
+      <section class="page-head"><div class="container">
+        <p class="eyebrow">San Marco · Италия · с 1962 года</p>
+        <h1 class="display">San Marco</h1>
+        <p class="lead">Итальянские декоративные покрытия для стен и интерьеров: венецианские штукатурки, минеральные фактуры, металлы и перламутр. В Стокдекоре — образцы, выкрасы, колеровка и нанесение.</p>
+        <div class="brand-facts">${facts.map((f) => `<span>${esc(f)}</span>`).join('')}</div>
+      </div></section>
+
+      <section class="container briz-intro reveal">
+        <div>
+          <p class="eyebrow">Как устроен каталог</p>
+          <p class="lead">Каждый эффект — это система: материалы, инструменты и последовательность нанесения. В карточке материала — фасовки, цены, характеристики и документы San Marco. В шоуруме покажем выкрасы и сделаем образец при вас.</p>
+        </div>
+        <div class="briz-extra">
+          <div><strong>Эффекты</strong><span>${effects.length} ${plural(effects.length, 'готовый рецепт', 'готовых рецепта', 'готовых рецептов')} поверхности в ${fams.length} ${plural(fams.length, 'направлении', 'направлениях', 'направлениях')} — с технологической картой и списком материалов.</span></div>
+          <div><strong>Материалы</strong><span>${products.length} позиций: декоративные штукатурки, краски, грунты и финишные составы. Цены и фасовки — в карточках товаров.</span></div>
+          <div><strong>Выкрасы</strong><span>${swatchTotal} выкрасов Cadoro, Cadoro Velvet и Marco Polo Luxury — можно посмотреть и сравнить вживую в Artplay.</span></div>
+        </div>
+      </section>
+
+      <section class="section section--tight"><div class="container">
+        ${sectionHead('01', 'Эффекты San Marco', 'Фактуры по направлениям', 'Откройте направление, чтобы посмотреть готовые эффекты с технологическими картами.',
+          `<a class="text-link pressable" href="#/effects">Все эффекты <span aria-hidden="true">→</span></a>`)}
+        <div class="briz-groups briz-groups--sanmarco">
+          ${fams.map((family, fi) => {
+            const list = effects.filter((e) => e.family === family);
+            return `<details class="briz-group sanmarco-family reveal" id="sanmarco-family-${fi + 1}"${fi === 0 ? ' open' : ''}>
+              <summary class="briz-group__summary">
+                <div class="briz-group__cover">${responsiveImg(list[0].mainLocal, family, { sizes: SIZES.brizCover })}</div>
+                <div class="briz-group__summary-copy">
+                  <p class="eyebrow"><span class="index">${String(fi + 1).padStart(2, '0')}</span> &nbsp; Направление</p>
+                  <h2 class="h2">${esc(family)}</h2>
+                  <div class="briz-group__meta"><strong>${list.length} ${plural(list.length, 'эффект', 'эффекта', 'эффектов')}</strong><span>с технологической картой</span></div>
+                </div>
+                <span class="briz-group__open" aria-hidden="true">+</span>
+              </summary>
+              <div class="briz-group__content sanmarco-family__content">
+                <div class="grid-3 compact-card-grid">${list.map((e) => effectCard(e, 3, false, true)).join('')}</div>
+              </div>
+            </details>`;
+          }).join('')}
+        </div>
+      </div></section>
+
+      <section class="section section--tight"><div class="container">
+        ${sectionHead('02', 'Материалы San Marco', 'Товары в каталоге', 'Нажмите на карточку, чтобы открыть описание, фасовки, характеристики и документы.',
+          `<a class="text-link pressable" href="#/catalog">Весь каталог <span aria-hidden="true">→</span></a>`)}
+        <div class="grid-4 compact-card-grid">${products.map((p) => productCard(p, 3, true)).join('')}</div>
+      </div></section>
+
+      <section class="section section--tight"><div class="container">
+        ${sectionHead('03', 'Выкрасы San Marco', `${swatchTotal} ${plural(swatchTotal, 'оттенок', 'оттенка', 'оттенков')} в шоуруме`, 'Cadoro, Cadoro Velvet и Marco Polo Luxury — посмотрите выкрасы и подберите оттенок под интерьер.', '')}
+        <div class="sanmarco-swatches">${swatchViewerHTML(['cadoro', 'cadoro-velvet', 'marcopolo-luxury'], 'San Marco')}</div>
+      </div></section>
+
+      <section class="section section--tight"><div class="container">
+        <p class="disclaimer">Цены, фасовки и характеристики перенесены из каталога Стокдекора и открытого каталога San Marco. Актуальные цены и наличие уточняйте в шоуруме или по телефону +7 495 109-29-77.</p>
+      </div></section>`;
+  }
+
   function showroom() {
     return `
       <section class="page-head"><div class="container">
@@ -584,24 +675,28 @@
         <p class="lead">Приезжайте без записи: посмотрите образцы, выберите цвет, закажите колеровку и обсудите ремонт с нашими мастерами. Мы работаем в двух филиалах — в Москве и Кирове.</p>
       </div></section>
       <section class="section section--tight"><div class="container branches-grid">
-        ${branches.map((b) => `
-          <article class="showroom-panel branch-panel reveal" id="branch-${b.id}">
-            <div>
-              <p class="eyebrow">Филиал · ${b.city}</p>
+        ${branches.map((b, bi) => `
+          <article class="showroom-panel branch-panel branch-card reveal" id="branch-${b.id}">
+            <div class="branch-card__top">
+              <p class="eyebrow"><span class="branch-card__num">${String(bi + 1).padStart(2, '0')}</span>Филиал · ${b.city}</p>
               <h2 class="h2">${b.city}</h2>
-              <p class="showroom-address">${esc(b.address)}</p>
-              ${b.addressExtra ? `<p class="branch-note">${esc(b.addressExtra)}</p>` : ''}
-              <p class="branch-hours">${esc(b.hours)}</p>
-              <div class="branch-phones">${b.phones.map((phone, i) => `<a class="pressable${i === 0 ? ' is-primary' : ''}" href="${telHref(phone)}">${phone}</a>`).join('')}</div>
-              <ul class="info-list">
-                <li>Выкрасы и образцы поверхностей — можно посмотреть и потрогать</li>
-                <li>Подбор покрытия и цвета, колеровка на месте</li>
-                <li>Покупка материалов и самовывоз, помощь с доставкой на объект</li>
-              </ul>
-              <div class="showroom-actions">
-                ${callButton('Позвонить', 'button--accent')}
-                <a class="button pressable" href="${b.mapLink}" target="_blank" rel="noopener noreferrer">Построить маршрут</a>
+              ${b.tagline ? `<p class="branch-card__tagline">${esc(b.tagline)}</p>` : ''}
+              <div class="branch-card__details">
+                <p class="showroom-address">${esc(b.address)}</p>
+                ${b.addressExtra ? `<p class="branch-note">${esc(b.addressExtra)}</p>` : ''}
+                <p class="branch-hours">${esc(b.hours)}</p>
+                <div class="branch-phones">${b.phones.map((phone, i) => `<a class="pressable${i === 0 ? ' is-primary' : ''}" href="${telHref(phone)}">${phone}</a>`).join('')}</div>
               </div>
+            </div>
+            <div class="branch-card__service">
+              <p class="branch-card__service-title">Что можно сделать</p>
+              <ul class="branch-features">
+                ${b.features.map((f, i) => `<li><span class="branch-features__num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><span>${esc(f)}</span></li>`).join('')}
+              </ul>
+            </div>
+            <div class="showroom-actions">
+              ${callButton('Позвонить', 'button--accent')}
+              <a class="button pressable" href="${b.mapLink}" target="_blank" rel="noopener noreferrer">Построить маршрут</a>
             </div>
           </article>`).join('')}
       </div></section>
@@ -612,7 +707,7 @@
             <div class="branch-map reveal">
               <div class="branch-map__head">
                 <h3 class="h3">${b.city}</h3>
-                <a class="text-link pressable" href="${b.mapOpen}" target="_blank" rel="noopener noreferrer">Открыть карту <span aria-hidden="true">→</span></a>
+                <a class="text-link pressable" href="${b.mapOpen}" target="_blank" rel="noopener noreferrer">Открыть в Яндекс.Картах <span aria-hidden="true">→</span></a>
               </div>
               <div class="branch-map__frame">
                 <iframe src="${b.mapEmbed}" title="${esc(b.mapTitle)}" loading="lazy" allowfullscreen></iframe>
@@ -667,6 +762,7 @@
         else { html = notFound(); title = NOT_FOUND_TITLE; missing = true; }
         break;
       }
+      case 'sanmarco': html = sanMarcoPage(); title = 'San Marco — Стокдекор'; break;
       case 'briz': html = brizPage(); title = 'Краски Бриз — Стокдекор'; break;
       case 'showroom': html = showroom(); title = 'Шоурум — Стокдекор'; break;
       default: html = notFound(); title = NOT_FOUND_TITLE; missing = true;

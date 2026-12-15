@@ -147,7 +147,38 @@ body::before { content: none; }
 .gallery, .briz-group__gallery, .detail-layout > * { min-width: 0; }
 .showroom-panel { border: 0; background: var(--paper-2); }
 .branch-panel { display: block; }
-.branches-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 36px); }
+.branches-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); align-items: stretch; }
+.branch-card.showroom-panel {
+  position: relative; display: flex; flex-direction: column; min-width: 0; padding: clamp(22px, 2.6vw, 34px);
+  border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden;
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgba(235,197,148,.08), transparent 55%),
+    linear-gradient(180deg, #262320, #1c1a18);
+  box-shadow: 0 24px 60px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.05);
+}
+.branch-card.showroom-panel::before { content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 2px; background: linear-gradient(90deg, var(--accent), rgba(235,197,148,.12) 65%, transparent); }
+.branch-card .eyebrow { display: inline-flex; align-items: center; gap: 9px; margin: 0; color: var(--ink-dim); font-size: .76rem; letter-spacing: .04em; }
+.branch-card__num { display: inline-grid; place-items: center; min-width: 28px; height: 22px; padding: 0 7px; border: 1px solid rgba(235,197,148,.4); border-radius: 999px; color: var(--accent); font-size: .68rem; font-weight: 700; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+.branch-card .h2 { margin: 14px 0 0; font-size: clamp(2.3rem, 3.8vw, 3.3rem); line-height: 1.05; }
+.branch-card__tagline { display: flex; align-items: center; gap: 12px; margin: 10px 0 0; color: var(--accent); font-size: .92rem; font-weight: 600; letter-spacing: .01em; }
+.branch-card__tagline::before { content: ''; flex: none; width: 26px; height: 1px; background: currentColor; opacity: .8; }
+.branch-card__details { margin-top: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.branch-card .showroom-address { margin: 0; font-family: var(--font-display); font-size: 1.22rem; line-height: 1.3; letter-spacing: -.02em; }
+.branch-card .branch-note { margin: 6px 0 0; color: var(--ink-soft); font-size: .9rem; }
+.branch-card .branch-hours { margin: 14px 0 12px; font-size: .88rem; }
+.branch-card .branch-phones { margin-bottom: 0; }
+.branch-card__service { margin-top: 20px; flex: 1 1 auto; }
+.branch-card__service-title { margin: 0 0 6px; color: var(--ink-dim); font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.branch-features { list-style: none; margin: 0; padding: 0; display: grid; }
+.branch-features li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 8px; align-items: start; padding: 11px 0; border-bottom: 1px dashed rgba(255,255,255,.1); color: var(--ink-soft); font-size: .92rem; line-height: 1.45; }
+.branch-features li:last-child { border-bottom: 0; padding-bottom: 2px; }
+.branch-features__num { padding-top: 3px; color: var(--accent); font-size: .68rem; font-weight: 700; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+.branch-card .showroom-actions { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+@media (min-width: 761px) {
+  .branches-grid { grid-template-rows: auto auto auto; }
+  .branch-card.showroom-panel { display: grid; grid-row: span 3; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; row-gap: 0; }
+}
+.branch-card .showroom-actions .button { flex: 1 1 180px; justify-content: center; }
 .branch-note { margin: 8px 0 0; color: var(--ink-dim); font-size: .9rem; }
 .branch-hours { margin: 18px 0 14px; font-weight: 700; color: var(--accent); }
 .branch-phones { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
@@ -165,8 +196,8 @@ body::before { content: none; }
 .branch-summary__phones a:hover { color: var(--accent); }
 .branch-maps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 36px); }
 .branch-map__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
-.branch-map__head .text-link { font-size: .82rem; }
-.branch-map__frame { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--paper-2); aspect-ratio: 4 / 3; min-height: 360px; }
+.branch-map__head .text-link { font-size: .82rem; white-space: normal; text-align: right; }
+.branch-map__frame { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--paper-2); aspect-ratio: 16 / 10; min-height: 340px; }
 .branch-map__frame iframe { display: block; width: 100%; height: 100%; border: 0; }
 .footer-contacts .footer-branch { display: grid; gap: 5px; }
 .footer-contacts .footer-branch + .footer-branch { margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
@@ -217,6 +248,12 @@ body::before { content: none; }
   }
   .branches-grid, .branch-maps { grid-template-columns: 1fr; }
   .branch-map__frame { min-height: 280px; }
+  .branch-card.showroom-panel { padding: 20px; }
+  .branch-card .h2 { font-size: 2.3rem; }
+  .branch-card__tagline { font-size: .86rem; }
+  .branch-card .showroom-actions .button { flex: 1 1 100%; }
+  .branch-map__head { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .branch-map__head .text-link { text-align: left; }
   .branch-phones a { flex: 1 1 auto; justify-content: center; }
   .footer-contacts .footer-branch { gap: 4px; }
   :root { --header-h: 64px; --gutter: clamp(14px, 4.4vw, 28px); }
@@ -328,4 +365,16 @@ body::before { content: none; }
 @media (max-width: 760px) {
   .branch-switch { width: 100%; }
   .branch-switch__btn { flex: 1; justify-content: center; padding-inline: 10px; }
+}
+
+/* ---------- San Marco: страница бренда ---------- */
+.briz-groups--sanmarco { padding-block: 0; }
+.sanmarco-family__content { padding: 18px 18px 22px; border-top: 1px solid var(--line); }
+.sanmarco-swatches { max-width: 560px; }
+.product-card .card__title { transition: color 220ms ease-out; }
+.product-card:hover .card__title { color: var(--accent); }
+.product-card .card__media { overflow: hidden; }
+.product-card:hover .card__media img { transform: scale(1.05); }
+@media (max-width: 760px) {
+  .sanmarco-family__content { padding: 12px 12px 16px; }
 }
