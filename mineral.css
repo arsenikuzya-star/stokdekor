@@ -254,3 +254,52 @@ body::before { content: none; }
   .site-header, .menu-panel, .quick-sheet, .collection-modes { background: var(--paper-2); }
   .hero::before, .page-head::before { background: var(--paper); }
 }
+
+/* ---------- Выкрасы San Marco ---------- */
+.product-block { margin-top: 24px; }
+.product-block .eyebrow { margin-bottom: 10px; }
+.product-block .tools-row { margin-top: 8px; }
+.sanmarco-desc { margin-top: 20px; }
+.docs-list { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.docs-list .eyebrow { width: 100%; }
+.docs-list .material-link { margin: 0; }
+.swatch-box { margin-top: 14px; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--paper-2); }
+.swatch-box__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.swatch-box__head .eyebrow { color: var(--accent); font-size: .72rem; letter-spacing: .04em; }
+.swatch-box__count { font-size: .78rem; color: var(--ink-dim); font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+.swatch-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.swatch-tab { min-height: 32px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 999px; background: transparent; color: var(--ink-soft); font-size: .76rem; transition: background-color 180ms ease-out, color 180ms ease-out, border-color 180ms ease-out; }
+.swatch-tab:hover { color: var(--ink); border-color: var(--accent); }
+.swatch-tab.is-active { background: var(--accent); border-color: var(--accent); color: var(--paper); font-weight: 700; }
+.swatch-box__stage { position: relative; width: 100%; max-width: 420px; margin-inline: auto; }
+.swatch-box__preview { position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: 320px; overflow: hidden; border-radius: var(--radius); background: var(--paper-3); touch-action: pan-y; cursor: grab; outline: none; }
+.swatch-box__preview:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.swatch-box__preview.is-dragging { cursor: grabbing; }
+.swatch-box__preview img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; pointer-events: none; transition: transform 120ms linear; }
+.swatch-box__preview img.swatch-in { animation: swatchIn 420ms var(--ease-out); }
+@keyframes swatchIn { from { opacity: .25; transform: scale(1.035); } to { opacity: 1; transform: none; } }
+.swatch-box__label { position: absolute; left: 10px; bottom: 10px; z-index: 2; padding: 4px 10px; border: 1px solid rgba(240,238,231,.24); border-radius: 999px; background: rgba(21,25,23,.72); color: var(--ink); font-size: .72rem; font-weight: 600; letter-spacing: .04em; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.swatch-box__stage .gallery__arrow { width: 36px; height: 36px; }
+.swatch-box__stage .gallery__arrow--prev { left: 8px; }
+.swatch-box__stage .gallery__arrow--next { right: 8px; }
+.swatch-box__thumbs { display: flex; gap: 6px; margin-top: 10px; padding: 2px 2px 6px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%); }
+.swatch-box__thumbs::-webkit-scrollbar { display: none; }
+.swatch-thumb { flex: 0 0 auto; width: 64px; height: 52px; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 4px; background: var(--paper-3); opacity: .62; cursor: pointer; scroll-snap-align: center; transition: opacity 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 90ms ease-out; }
+.swatch-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.swatch-thumb:hover { opacity: .9; }
+.swatch-thumb.is-active { opacity: 1; border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: -2px; }
+.swatch-thumb:active { transform: scale(.96); }
+.swatch-box__hint { margin: 2px 0 0; text-align: center; font-size: .72rem; color: var(--ink-dim); }
+@media (max-width: 760px) {
+  .swatch-box { padding: 10px; }
+  .swatch-box__stage { max-width: 100%; }
+  .swatch-box__preview { aspect-ratio: 4 / 3; max-height: 260px; }
+  .swatch-box__label { left: 8px; bottom: 8px; font-size: .68rem; }
+  .swatch-thumb { width: 56px; height: 46px; }
+  .swatch-tab { min-height: 30px; padding: 0 10px; font-size: .72rem; }
+  .swatch-box__hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .swatch-box__preview img.swatch-in { animation: none; }
+  .swatch-box__thumbs { scroll-behavior: auto; }
+}

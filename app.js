@@ -84,6 +84,42 @@
       </div>`;
   };
 
+  const getSwatchSets = (keys) => (keys || []).map((key) => {
+    const set = (typeof swatchSets !== 'undefined' ? swatchSets[key] : null);
+    return set && set.items && set.items.length ? { key, ...set } : null;
+  }).filter(Boolean);
+
+  const swatchViewerHTML = (keys, label = 'Выкрасы') => {
+    const sets = getSwatchSets(keys);
+    if (!sets.length) return '';
+    const first = sets[0];
+    const item = first.items[0];
+    return `
+      <div class="swatch-box reveal" data-swatch-viewer data-sets="${sets.map((s) => esc(s.key)).join(',')}">
+        <div class="swatch-box__head">
+          <p class="eyebrow">Выкрасы · ${esc(label)}</p>
+          <span class="swatch-box__count" data-swatch-count aria-live="polite">1 / ${first.items.length}</span>
+        </div>
+        ${sets.length > 1 ? `<div class="swatch-tabs" role="tablist" aria-label="Материалы">${sets.map((s, i) => `<button class="swatch-tab pressable${i === 0 ? ' is-active' : ''}" type="button" role="tab" aria-selected="${i === 0 ? 'true' : 'false'}" data-swatch-set="${i}">${esc(s.title || s.key)}</button>`).join('')}</div>` : ''}
+        <div class="swatch-box__stage">
+          <div class="swatch-box__preview" data-swatch-preview tabindex="0" role="group" aria-label="Выкрасы: ${first.items.length} вариантов. Листайте стрелками или свайпом">
+            <img data-swatch-img src="${esc(item.src)}" alt="${esc(first.title || label)} — ${esc(item.label || item.code)}" draggable="false" decoding="async">
+            <span class="swatch-box__label" data-swatch-label aria-live="polite">${esc(item.label || item.code)}</span>
+          </div>
+          <button class="gallery__arrow gallery__arrow--prev pressable" type="button" data-swatch-prev aria-label="Предыдущий выкрас">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button class="gallery__arrow gallery__arrow--next pressable" type="button" data-swatch-next aria-label="Следующий выкрас">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div class="swatch-box__thumbs" data-swatch-thumbs>
+          ${first.items.map((it, i) => `<button class="swatch-thumb pressable${i === 0 ? ' is-active' : ''}" type="button" data-swatch-index="${i}" aria-label="${esc(it.label || it.code)}" aria-current="${i === 0 ? 'true' : 'false'}"><img src="${esc(it.src)}" alt="" loading="lazy" decoding="async" draggable="false"></button>`).join('')}
+        </div>
+        <p class="swatch-box__hint">Кликните по выкрасу или листайте стрелками</p>
+      </div>`;
+  };
+
   const categories = ['all', ...new Set(products.map((p) => p.category))];
   const families = ['all', ...new Set(effects.map((e) => e.family))];
   const productBySlug = (slug) => products.find((p) => p.slug === slug);
@@ -174,15 +210,15 @@
 
   function home() {
     const collectionIds = [
-      'sm-389-389-art-beton',
-      'sm-385-385-travertino',
       'sm-379-379-stucco-veneziano',
-      'sm-392-392-rustik',
-      'sm-378-378-sabbia-di-luna',
-      'sm-347-347-seta-argento',
+      'sm-304-304-marmorino-classico-t505---marmorino-classico-t505-90---velature-baza',
+      'sm-299-299-marmo-antico-119y---velature-a641-50',
       'sm-301-dekorativniy-effekt-301-intonachino-minerale-t511-velature-a642-70',
-      'sm-365-365-alcantara',
-      'sm-390-390'
+      'sm-302-302-rilievo---cadoro-0617',
+      'sm-298-298-marcopolo-luxury-oro-zecchino--concret-art-c124---s120',
+      'sm-293-293-marmo-antico---cadoro-velvet-baza',
+      'sm-231-dekorativniy-effekt-231-forma-0260-stucco-veneziano-v159',
+      'sm-277-277-forma---cadoro-c003'
     ];
     const collection = collectionIds.map(effectById).filter(Boolean);
     const hero = collection[0] || effects[0];
@@ -325,7 +361,10 @@
         <nav class="breadcrumbs" aria-label="Навигация"><a href="#/">Главная</a><span>/</span><a href="#/catalog">Материалы</a><span>/</span><span>${esc(p.name)}</span></nav>
       </div></section>
       <section class="container detail-layout">
-        <div class="reveal">${galleryHTML(p.gallery, p.name, { eager: true })}</div>
+        <div class="reveal detail-media">
+          ${galleryHTML(p.gallery, p.name, { eager: true })}
+          ${swatchViewerHTML(p.swatches, p.name)}
+        </div>
         <div class="reveal">
           <p class="detail-kicker">${esc(p.category)} · San Marco</p>
           <h1 class="detail-title">${esc(p.name)}</h1>
@@ -338,8 +377,15 @@
             <li><span>Категория</span><span>${esc(p.category)}</span></li>
             <li><span>Фасовка</span><span>${p.packaging ? p.packaging.join(', ') : p.prices.map((x) => x.pack).join(', ')}</span></li>
           </ul>
+          ${p.sanmarco ? `
+            ${p.sanmarco.description ? `<p class="detail-copy sanmarco-desc">${esc(p.sanmarco.description)}</p>` : ''}
+            ${p.sanmarco.specs && p.sanmarco.specs.length ? `<div class="product-block"><p class="eyebrow">Характеристики San Marco</p><ul class="spec-list">${p.sanmarco.specs.map((s) => `<li><span>${esc(s.label)}</span><span>${esc(s.value)}</span></li>`).join('')}</ul></div>` : ''}
+            ${p.sanmarco.tools && p.sanmarco.tools.length ? `<div class="product-block"><p class="eyebrow">Инструменты</p><div class="tools-row">${p.sanmarco.tools.map((t) => `<span>${esc(t)}</span>`).join('')}</div></div>` : ''}
+            ${p.sanmarco.steps && p.sanmarco.steps.length ? `<div class="tech-map"><p class="eyebrow">Как наносить</p>${p.sanmarco.steps.map((s, i) => `<div class="tech-step"><span class="tech-step__num">${String(i + 1).padStart(2, '0')}</span><div><strong>${esc(s.title || '')}</strong><p>${esc(tidy(s.text || ''))}</p></div></div>`).join('')}</div>` : ''}
+            ${p.sanmarco.docs && p.sanmarco.docs.length ? `<div class="product-block docs-list"><p class="eyebrow">Документация</p>${p.sanmarco.docs.map((d) => `<a class="material-link pressable" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.title)}</a>`).join('')}</div>` : ''}
+          ` : ''}
           <div class="detail-actions">${callButton('Позвонить', 'button--accent')}${button('Приехать в шоурум', '#/showroom')}</div>
-          <p class="disclaimer">Цены, фасовки и характеристики перенесены из приложенного каталога Стокдекора. Перед публикацией подтвердите их по официальной документации.</p>
+          <p class="disclaimer">Цены, фасовки и характеристики перенесены из приложенного каталога Стокдекора и каталога ru.san-marco.com. Перед публикацией подтвердите их по официальной документации.</p>
         </div>
       </section>`;
   }
@@ -354,8 +400,9 @@
         <nav class="breadcrumbs" aria-label="Навигация"><a href="#/">Главная</a><span>/</span><a href="#/effects">Эффекты</a><span>/</span><span>${esc(e.title)}</span></nav>
       </div></section>
       <section class="container detail-layout">
-        <div class="reveal">
+        <div class="reveal detail-media">
           ${galleryHTML(e.gallery, e.title, { eager: true })}
+          ${swatchViewerHTML(e.swatches, e.title)}
         </div>
         <div class="reveal">
           <p class="detail-kicker">№${esc(e.number)} · ${esc(e.family)}</p>
@@ -578,7 +625,104 @@
     if (name === 'catalog') bindCatalog();
     if (name === 'effects' || name === 'solutions') bindEffects();
     app.querySelectorAll('[data-gallery]').forEach(bindGallery);
+    app.querySelectorAll('[data-swatch-viewer]').forEach(bindSwatches);
     app.querySelectorAll('[data-quick]').forEach((b) => b.addEventListener('click', () => openSheet(b.dataset.quick)));
+  }
+
+  function bindSwatches(root) {
+    const keys = (root.dataset.sets || '').split(',').filter(Boolean);
+    const sets = keys.map((key) => swatchSets[key]).filter((s) => s && s.items && s.items.length);
+    if (!sets.length) return;
+    const preview = root.querySelector('[data-swatch-preview]');
+    const img = root.querySelector('[data-swatch-img]');
+    const label = root.querySelector('[data-swatch-label]');
+    const count = root.querySelector('[data-swatch-count]');
+    const thumbs = root.querySelector('[data-swatch-thumbs]');
+    const prev = root.querySelector('[data-swatch-prev]');
+    const next = root.querySelector('[data-swatch-next]');
+    const tabs = [...root.querySelectorAll('[data-swatch-set]')];
+    let si = 0, index = 0;
+    const items = () => sets[si].items;
+    function update(animate = true) {
+      const arr = items();
+      const it = arr[index];
+      if (!it) return;
+      img.src = it.src;
+      img.alt = `${sets[si].title || label.textContent} — ${it.label || it.code}`;
+      if (animate && !Motion.prefersReduced()) {
+        img.classList.remove('swatch-in');
+        void img.offsetWidth;
+        img.classList.add('swatch-in');
+      }
+      label.textContent = it.label || it.code;
+      count.textContent = `${index + 1} / ${arr.length}`;
+      prev.disabled = index === 0;
+      next.disabled = index === arr.length - 1;
+      thumbs.querySelectorAll('.swatch-thumb').forEach((b, i) => {
+        const active = i === index;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-current', active ? 'true' : 'false');
+      });
+      const active = thumbs.querySelector('.swatch-thumb.is-active');
+      if (active) {
+        const left = active.offsetLeft - thumbs.clientWidth / 2 + active.clientWidth / 2;
+        thumbs.scrollTo({ left: Math.max(0, left), behavior: Motion.prefersReduced() ? 'auto' : 'smooth' });
+      }
+    }
+    function renderThumbs() {
+      thumbs.innerHTML = items().map((it, i) => `<button class="swatch-thumb pressable${i === index ? ' is-active' : ''}" type="button" data-swatch-index="${i}" aria-label="${esc(it.label || it.code)}" aria-current="${i === index ? 'true' : 'false'}"><img src="${esc(it.src)}" alt="" loading="lazy" decoding="async" draggable="false"></button>`).join('');
+      thumbs.querySelectorAll('[data-swatch-index]').forEach((b) => b.addEventListener('click', () => {
+        index = Number(b.dataset.swatchIndex);
+        update();
+      }));
+    }
+    const go = (i) => {
+      const arr = items();
+      index = Math.max(0, Math.min(arr.length - 1, i));
+      update();
+    };
+    tabs.forEach((tab) => tab.addEventListener('click', () => {
+      si = Number(tab.dataset.swatchSet);
+      index = 0;
+      tabs.forEach((t, k) => {
+        t.classList.toggle('is-active', k === si);
+        t.setAttribute('aria-selected', k === si ? 'true' : 'false');
+      });
+      renderThumbs();
+      update(false);
+    }));
+    prev?.addEventListener('click', () => go(index - 1));
+    next?.addEventListener('click', () => go(index + 1));
+    preview?.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1); }
+      else if (e.key === 'Home') { e.preventDefault(); go(0); }
+      else if (e.key === 'End') { e.preventDefault(); go(items().length - 1); }
+    });
+    let dragX = null;
+    preview?.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      dragX = e.clientX;
+      preview.classList.add('is-dragging');
+      try { preview.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+    preview?.addEventListener('pointermove', (e) => {
+      if (dragX === null) return;
+      const dx = e.clientX - dragX;
+      img.style.transform = `translateX(${dx * 0.12}px) scale(1.01)`;
+    });
+    const endDrag = (e) => {
+      if (dragX === null) return;
+      const dx = e.clientX - dragX;
+      dragX = null;
+      preview.classList.remove('is-dragging');
+      img.style.transform = '';
+      if (Math.abs(dx) > 45) go(index + (dx < 0 ? 1 : -1));
+    };
+    preview?.addEventListener('pointerup', endDrag);
+    preview?.addEventListener('pointercancel', endDrag);
+    renderThumbs();
+    update(false);
   }
 
   function bindGallery(root) {

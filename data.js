@@ -1,5 +1,5 @@
-// Данные каталога Стокдекор. Источники: sanmarco-vernici.ru и kraskibrizmoscow.ru.
-// Изображения — локальные ассеты в assets/. Файл генерируется, но правится вручную.
+// Данные каталога Стокдекор. Источники: sanmarco-vernici.ru, ru.san-marco.com и kraskibrizmoscow.ru.
+// Изображения — локальные ассеты в assets/.
 
 const products = [
   {
@@ -220,14 +220,90 @@ const products = [
     ],
     "description": "Cadoro Bianco — декоративная краска с эффектом классического муарового шёлка. Создаёт на стенах благородное мерцание и глубину, играет со светом и подчёркивает фактуру поверхности. Колеруется в 140 оттенков по вееру NCS. Идеальна для гостиных, спален, ресторанов и бутиков. В шоуруме Artplay можно увидеть выкрасы и заказать нанесение нашими мастерами с гарантией 1 год.",
     "category": "Материалы",
-    "sourceUrl": "https://sanmarco-vernici.ru/cadoro.html",
+    "sourceUrl": "https://ru.san-marco.com/product/20226776/cadoro",
     "gallery": [
       "assets/products/cadoro-bianco/gal-1.webp",
       "assets/products/cadoro-bianco/gal-2.webp",
       "assets/products/cadoro-bianco/gal-3.webp",
-      "assets/products/cadoro-bianco/gal-4.webp",
       "assets/products/cadoro-bianco/gal-5.webp",
-      "assets/products/cadoro-bianco/gal-6.webp"
+      "assets/products/cadoro-bianco/gal-6.webp",
+      "assets/products/cadoro-bianco/sanmarco-1.webp",
+      "assets/products/cadoro-bianco/sanmarco-3.webp",
+      "assets/products/cadoro-bianco/sanmarco-4.webp"
+    ],
+    "sanmarco": {
+      "url": "https://ru.san-marco.com/product/20226776/cadoro",
+      "description": "CADORO - декоративное покрытие для внутренних работ с утонченным рисунком, подобным мягкому и переливчатому муаровому шелку. Материал воссоздает классические и современные эффекты в отделке помещений. CADORO, при простоте в использовании, дает возможность реализовать декоративные эффекты, различающиеся как техникой нанесения, так и поверхностью стен, отражающей свет под разными углами.",
+      "specs": [
+        {
+          "label": "Инструменты",
+          "value": "кисть, кельма из нержавеющей стали/ пластиковая"
+        },
+        {
+          "label": "Расход",
+          "value": "4-6 м²/л в два слоя"
+        },
+        {
+          "label": "Слои",
+          "value": "2"
+        },
+        {
+          "label": "Разбавление (кисть)",
+          "value": "полностью готов"
+        },
+        {
+          "label": "Готовность",
+          "value": "готов к использованию"
+        },
+        {
+          "label": "Колеровка",
+          "value": "По Колеровочной системе Marcromie"
+        },
+        {
+          "label": "Экологичность",
+          "value": "Life Cycle Assessment"
+        },
+        {
+          "label": "Качество воздуха",
+          "value": "A+"
+        }
+      ],
+      "tools": [
+        "кисть",
+        "кельма из нержавеющей стали/ пластиковая"
+      ],
+      "steps": [
+        {
+          "title": "Основание",
+          "text": "Наносится на подготовленное прочное основание."
+        },
+        {
+          "title": "Нанесение",
+          "text": "Слоёв: 2. Инструмент: кисть, кельма из нержавеющей стали/ пластиковая. Расход: 4-6 м²/л в два слоя. Разбавление (кисть): полностью готов."
+        },
+        {
+          "title": "Колеровка",
+          "text": "По Колеровочной системе Marcromie."
+        }
+      ],
+      "docs": [
+        {
+          "title": "Паспорт безопасности (PDF)",
+          "url": "https://newpim.san-marco.com/SMG/Allegati/San%20Marco/CADORO/Scheda%20sicurezza/RU_379_CADORO_20250922_103135.pdf"
+        },
+        {
+          "title": "Технический паспорт (PDF)",
+          "url": "https://newpim.san-marco.com/SMG/Allegati/San%20Marco/CADORO/Scheda%20tecnica%20allegata/RU_379_cadoro_v001.pdf"
+        }
+      ],
+      "photos": [
+        "assets/products/cadoro-bianco/sanmarco-1.webp",
+        "assets/products/cadoro-bianco/sanmarco-3.webp",
+        "assets/products/cadoro-bianco/sanmarco-4.webp"
+      ]
+    },
+    "swatches": [
+      "cadoro"
     ]
   },
   {
@@ -253,14 +329,78 @@ const products = [
     ],
     "description": "Cavenier Argento — декоративная краска с фактурным перламутровым эффектом шёлка. Создаёт глубокую текстуру с серебристым свечением, которая меняется в зависимости от освещения. Подходит для акцентных стен в гостиных, спальнях и коммерческих интерьерах. В шоуруме Artplay можно увидеть выкрасы и заказать нанесение нашими мастерами с гарантией 1 год.",
     "category": "Материалы",
-    "sourceUrl": "https://sanmarco-vernici.ru/cavenier.html",
+    "sourceUrl": "https://ru.san-marco.com/product/20226891/cavenier",
     "gallery": [
       "assets/products/cavenier-argento/gal-1.webp",
       "assets/products/cavenier-argento/gal-2.webp",
       "assets/products/cavenier-argento/gal-3.webp",
-      "assets/products/cavenier-argento/gal-4.webp",
-      "assets/products/cavenier-argento/gal-5.webp"
-    ]
+      "assets/products/cavenier-argento/gal-5.webp",
+      "assets/products/cavenier-argento/sanmarco-1.webp"
+    ],
+    "sanmarco": {
+      "url": "https://ru.san-marco.com/product/20226891/cavenier",
+      "description": "CAVENIER - декоративное покрытие для внутренних работ, единственное в своем роде, очень легкое в использовании. Благодаря особой пастообразной консистенции материал прекрасно наносится, быстро и просто создается декоративный эффект, в том числе на неровных поверхностях. Его текстура характеризуется кристаллическим и перламутровым аспектом создаваемым совокупностью минеральных частиц. База серебро (argento) позволяет реализовать различные хроматические вариации от теплых тонов наиболее классических отделок до более темных тонов для современной интерпретации. Многочисленные декоративные эффекты, варьируемые в зависимости от техники нанесения, позволяют индивидуализировать любое помещение. CAVENIER не содержит формальдегидов и пластификаторов.",
+      "specs": [
+        {
+          "label": "Инструменты",
+          "value": "кельма из нержавеющей стали"
+        },
+        {
+          "label": "Расход",
+          "value": "6-10 м²/л на один слой"
+        },
+        {
+          "label": "Слои",
+          "value": "1-2"
+        },
+        {
+          "label": "Разбавление (кельма)",
+          "value": "готов к использованию"
+        },
+        {
+          "label": "Колеровка",
+          "value": "По Колеровочной системе Marcromie"
+        },
+        {
+          "label": "Экологичность",
+          "value": "Life Cycle Assessment"
+        },
+        {
+          "label": "Качество воздуха",
+          "value": "A+"
+        }
+      ],
+      "tools": [
+        "кельма из нержавеющей стали"
+      ],
+      "steps": [
+        {
+          "title": "Основание",
+          "text": "Наносится на подготовленное прочное основание."
+        },
+        {
+          "title": "Нанесение",
+          "text": "Слоёв: 1-2. Инструмент: кельма из нержавеющей стали. Расход: 6-10 м²/л на один слой. Разбавление (кельма): готов к использованию."
+        },
+        {
+          "title": "Колеровка",
+          "text": "По Колеровочной системе Marcromie."
+        }
+      ],
+      "docs": [
+        {
+          "title": "Паспорт безопасности (PDF)",
+          "url": "https://newpim.san-marco.com/SMG/Allegati/San%20Marco/CAVENIER/Scheda%20sicurezza/RU_023_CAVENIER_20250922_103135.pdf"
+        },
+        {
+          "title": "Технический паспорт (PDF)",
+          "url": "https://newpim.san-marco.com/SMG/Allegati/San%20Marco/CAVENIER/Scheda%20tecnica%20allegata/RU_023_cavenier_v001.pdf"
+        }
+      ],
+      "photos": [
+        "assets/products/cavenier-argento/sanmarco-1.webp"
+      ]
+    }
   },
   {
     "slug": "cadoro-velvet-argento",
@@ -285,11 +425,88 @@ const products = [
     ],
     "description": "Cadoro Velvet Argento — декоративная краска с эффектом текстуры вельвета. Создаёт на стенах мягкую бархатистую поверхность с деликатным серебристым свечением. Идеальна для спален, гостиных и зон отдыха. В шоуруме Artplay можно увидеть выкрасы и заказать нанесение нашими мастерами с гарантией 1 год.",
     "category": "Материалы",
-    "sourceUrl": "https://sanmarco-vernici.ru/cadoro-velvet.html",
+    "sourceUrl": "https://ru.san-marco.com/product/20226810/cadoro-velvet",
     "gallery": [
       "assets/products/cadoro-velvet-argento/gal-1.webp",
       "assets/products/cadoro-velvet-argento/gal-2.webp",
-      "assets/products/cadoro-velvet-argento/gal-3.webp"
+      "assets/products/cadoro-velvet-argento/gal-3.webp",
+      "assets/products/cadoro-velvet-argento/sanmarco-1.webp",
+      "assets/products/cadoro-velvet-argento/sanmarco-3.webp",
+      "assets/products/cadoro-velvet-argento/sanmarco-4.webp"
+    ],
+    "sanmarco": {
+      "url": "https://ru.san-marco.com/product/20226810/cadoro-velvet",
+      "description": "Элегантное и изысканное декоративное покрытие, создает эффект отделки стен мягким вельветом, с богатством полутеней и мягкое на ощупь, преображает пространство в помещениях, выполненных, как в классическом, так и в современном стилях. Позволяет воплощать самые изысканные требования к декорации помещений, согласно фантазии и техники нанесения. Легко наносится на основы, предварительно подготовленные ДЕКОРФОНД код 3880019.",
+      "specs": [
+        {
+          "label": "Инструменты",
+          "value": "кисть, кельма из нержавеющей стали/ пластиковая"
+        },
+        {
+          "label": "Расход",
+          "value": "3-5 м²/л в два слоя"
+        },
+        {
+          "label": "Слои",
+          "value": "2"
+        },
+        {
+          "label": "Разбавление (кисть)",
+          "value": "полностью готов"
+        },
+        {
+          "label": "Готовность",
+          "value": "готов к использованию"
+        },
+        {
+          "label": "Колеровка",
+          "value": "По Колеровочной системе Marcromie"
+        },
+        {
+          "label": "Экологичность",
+          "value": "Life Cycle Assessment"
+        },
+        {
+          "label": "Качество воздуха",
+          "value": "A+"
+        }
+      ],
+      "tools": [
+        "кисть",
+        "кельма из нержавеющей стали/ пластиковая"
+      ],
+      "steps": [
+        {
+          "title": "Основание",
+          "text": "Легко наносится на основы, предварительно подготовленные Декорфонд 3880019."
+        },
+        {
+          "title": "Нанесение",
+          "text": "Слоёв: 2. Инструмент: кисть, кельма из нержавеющей стали/ пластиковая. Расход: 3-5 м²/л в два слоя. Разбавление (кисть): полностью готов."
+        },
+        {
+          "title": "Колеровка",
+          "text": "По Колеровочной системе Marcromie."
+        }
+      ],
+      "docs": [
+        {
+          "title": "Паспорт безопасности (PDF)",
+          "url": "https://newpim.san-marco.com/SMG/Allegati/San%20Marco/CADORO%20VELVET/Scheda%20sicurezza/RU_377_CADORO_VELVET_20250922_103135.pdf"
+        },
+        {
+          "title": "Технический паспорт (PDF)",
+          "url": "https://newpim.san-marco.com/SMG/Allegati/San%20Marco/CADORO%20VELVET/Scheda%20tecnica%20allegata/RU_377_cadoro-velvet_v001.pdf"
+        }
+      ],
+      "photos": [
+        "assets/products/cadoro-velvet-argento/sanmarco-1.webp",
+        "assets/products/cadoro-velvet-argento/sanmarco-3.webp",
+        "assets/products/cadoro-velvet-argento/sanmarco-4.webp"
+      ]
+    },
+    "swatches": [
+      "cadoro-velvet"
     ]
   },
   {
@@ -315,14 +532,86 @@ const products = [
     ],
     "description": "Marco Polo Luxury Argento — декоративная краска с эффектом классического перламутрового песка. Создаёт на стенах лёгкое мерцание, напоминающее блеск натурального песка под солнцем. Идеальна для гостиных, спален и коммерческих интерьеров. В шоуруме Artplay можно увидеть выкрасы и заказать нанесение нашими мастерами с гарантией 1 год.",
     "category": "Материалы",
-    "sourceUrl": "https://sanmarco-vernici.ru/marcopolo-luxury.html",
+    "sourceUrl": "https://ru.san-marco.com/product/20226871/marcopolo-luxury",
     "gallery": [
       "assets/products/marco-polo-luxury-argento/gal-1.webp",
       "assets/products/marco-polo-luxury-argento/gal-2.webp",
       "assets/products/marco-polo-luxury-argento/gal-3.webp",
-      "assets/products/marco-polo-luxury-argento/gal-4.webp",
       "assets/products/marco-polo-luxury-argento/gal-5.webp",
-      "assets/products/marco-polo-luxury-argento/gal-6.webp"
+      "assets/products/marco-polo-luxury-argento/gal-6.webp",
+      "assets/products/marco-polo-luxury-argento/sanmarco-1.webp",
+      "assets/products/marco-polo-luxury-argento/sanmarco-3.webp",
+      "assets/products/marco-polo-luxury-argento/sanmarco-4.webp"
+    ],
+    "sanmarco": {
+      "url": "https://ru.san-marco.com/product/20226871/marcopolo-luxury",
+      "description": "MARCOPOLO LUXURY - декоративное покрытие для внутренних работ, позволяет создавать приятную и привлекательную среду для классического и современного дизайна, реализуя на поверхности престижную отделку с изысканной тонкой текстурой цветных металлов. Состав, обогащенный специальными пигментами, создает переливающиеся, в зависимости от угла падения солнечного света, поверхности, контрастирующие по степени блеска.Материал очень легко наносится, воплощая многообразные эстетические эффекты, с игрой света и его отражения, что в состоянии удовлетворить самые широкие творческие запросы. MARCOPOLO LUXURY сочетает в себе высокие эстетические и качественные показатели, учитывая динамические нагрузки, которым подвержены стены с течением времени.",
+      "specs": [
+        {
+          "label": "Инструменты",
+          "value": "кисть и губка"
+        },
+        {
+          "label": "Расход",
+          "value": "4-6 м²/л"
+        },
+        {
+          "label": "Слои",
+          "value": "1"
+        },
+        {
+          "label": "Растворитель",
+          "value": "вода"
+        },
+        {
+          "label": "Колеровка",
+          "value": "По Колеровочной системе Marcromie"
+        },
+        {
+          "label": "Экологичность",
+          "value": "Life Cycle Assessment"
+        },
+        {
+          "label": "Качество воздуха",
+          "value": "A"
+        }
+      ],
+      "tools": [
+        "кисть",
+        "губка"
+      ],
+      "steps": [
+        {
+          "title": "Основание",
+          "text": "Наносится на подготовленное прочное основание."
+        },
+        {
+          "title": "Нанесение",
+          "text": "Слоёв: 1. Инструмент: кисть и губка. Расход: 4-6 м²/л."
+        },
+        {
+          "title": "Колеровка",
+          "text": "По Колеровочной системе Marcromie."
+        }
+      ],
+      "docs": [
+        {
+          "title": "Технический паспорт (PDF)",
+          "url": "https://newpim.san-marco.com/SMG/Allegati/San%20Marco/MARCOPOLO%20LUXURY/Scheda%20tecnica%20allegata/RU_020_marcopolo-luxury_20240923.pdf"
+        },
+        {
+          "title": "Паспорт безопасности (PDF)",
+          "url": "https://newpim.san-marco.com/SMG/Allegati/San%20Marco/MARCOPOLO%20LUXURY/Scheda%20sicurezza/RU_020_MARCOPOLO_LUXURY_20250923_093027.pdf"
+        }
+      ],
+      "photos": [
+        "assets/products/marco-polo-luxury-argento/sanmarco-1.webp",
+        "assets/products/marco-polo-luxury-argento/sanmarco-3.webp",
+        "assets/products/marco-polo-luxury-argento/sanmarco-4.webp"
+      ]
+    },
+    "swatches": [
+      "marcopolo-luxury"
     ]
   },
   {
@@ -376,12 +665,92 @@ const products = [
     ],
     "description": "Velature Neutro — лессирующее защитное покрытие с эффектом «старения». Создаёт на поверхности благородный винтажный налёт, подчёркивает фактуру и защищает декоративное покрытие. Наносится губкой, кистью или перчаткой. Идеально для интерьеров в стиле прованс, шебби-шик и лофт. В шоуруме Artplay можно увидеть выкрасы и заказать нанесение нашими мастерами с гарантией 1 год.",
     "category": "Материалы",
-    "sourceUrl": "https://sanmarco-vernici.ru/velatura.html",
+    "sourceUrl": "https://ru.san-marco.com/product/20226772/velature",
     "gallery": [
       "assets/products/velature-neutro/gal-1.webp",
       "assets/products/velature-neutro/gal-2.webp",
-      "assets/products/velature-neutro/gal-3.webp"
-    ]
+      "assets/products/velature-neutro/gal-3.webp",
+      "assets/products/velature-neutro/sanmarco-1.webp"
+    ],
+    "sanmarco": {
+      "url": "https://ru.san-marco.com/product/20226772/velature",
+      "description": "VELATURE - защитное декоративное покрытие стен для внутренних и внешних работ, на основе силоксановых модифицированных полимеров и специальных добавок, делающих материал высоко воздухопроницаемым и водоотталкивающим, отлично защищающим фасады и устойчивым к вредным факторам окружающей среды. Использование VELATURE, нанесенного поверх SCUDOSIL RIEMPITIVO s. 052, или SCUDOSIL KP s. 050/051, или, в особенности, на DECORFOND 3880019 во внутренних помещениях позволяет получить цветовые эффекты, похожие на старинную штукатурку. VELATURE вместе с системой SCUDOSIL представляет собой инновационное решение проблем высокой влажности, альтернатива минеральным материалам, они позволяют получить приятные эстетические эффекты, при высочайшей устойчивости, без проблематики, свойственной материалам на базе извести или силикатов. VELATURE было создано в соответствии с Теорией Kuenzle, основывающейся на том, что штукатурки для фасадов должны соответствовать одновременно следующим параметрам: - Способность впитывать воду W 0,5 кг/м² за ^0.5 часа. - Сопротивление к распространению пара Sd 2 м. - Материал должен быть W x Sd 0,1 VELATURE предназначено для защиты и декорирования поверхностей стен зданий, представляющих архитектурный интерес, при реставрации в исторических центрах, в системе по оздоровлению и осушению стен, в которых желательно получение декоративного состаренного эффекта.",
+      "specs": [
+        {
+          "label": "Инструменты",
+          "value": "кисть, губка, тампон, лоскут/тряпка"
+        },
+        {
+          "label": "Расход",
+          "value": "15-20 м²л"
+        },
+        {
+          "label": "Слои",
+          "value": "1"
+        },
+        {
+          "label": "Растворитель",
+          "value": "вода"
+        },
+        {
+          "label": "Разбавление (кисть)",
+          "value": "70-100%"
+        },
+        {
+          "label": "Разбавление (губка)",
+          "value": "70-100%"
+        },
+        {
+          "label": "Разбавление (тампон)",
+          "value": "70-100%"
+        },
+        {
+          "label": "Разбавление (ткань)",
+          "value": "70-100%"
+        },
+        {
+          "label": "Колеровка",
+          "value": "По Колеровочной системе Marcromie"
+        },
+        {
+          "label": "Экологичность",
+          "value": "Life Cycle Assessment"
+        }
+      ],
+      "tools": [
+        "кисть",
+        "губка",
+        "тампон",
+        "лоскут/тряпка"
+      ],
+      "steps": [
+        {
+          "title": "Основание",
+          "text": "Наносится поверх Scudosil Riempitivo s. 052, Scudosil KP s. 050/051 или DecorFond 3880019."
+        },
+        {
+          "title": "Нанесение",
+          "text": "Слоёв: 1. Инструмент: кисть, губка, тампон, лоскут/тряпка. Расход: 15-20 м²л. Разбавление (кисть): 70-100%; Разбавление (губка): 70-100%; Разбавление (тампон): 70-100%; Разбавление (ткань): 70-100%."
+        },
+        {
+          "title": "Колеровка",
+          "text": "По Колеровочной системе Marcromie."
+        }
+      ],
+      "docs": [
+        {
+          "title": "Технический паспорт (PDF)",
+          "url": "https://newpim.san-marco.com/SMG/Allegati/San%20Marco/VELATURE/Scheda%20tecnica%20allegata/RU_383_velature_20240923.pdf"
+        },
+        {
+          "title": "Паспорт безопасности (PDF)",
+          "url": "https://newpim.san-marco.com/SMG/Allegati/San%20Marco/VELATURE/Scheda%20sicurezza/RU_383_VELATURE_20251029_141041.pdf"
+        }
+      ],
+      "photos": [
+        "assets/products/velature-neutro/sanmarco-1.webp"
+      ]
+    }
   },
   {
     "slug": "muratore-bianco",
@@ -432,15 +801,126 @@ const products = [
     ],
     "description": "Intonachino Minerale — среднезернистая декоративная известковая штукатурка. Создаёт на стенах натуральную минеральную фактуру с мягким матовым финишем. Обладает высокой паропроницаемостью, регулирует влажность в помещении, предотвращает появление плесени. Идеальна для экологичных интерьеров. В шоуруме Artplay заколеруем в любой цвет по вееру NCS и выполним отделку нашими мастерами с гарантией 1 год.",
     "category": "Материалы",
-    "sourceUrl": "https://sanmarco-vernici.ru/intonachino-minerale.html",
+    "sourceUrl": "https://ru.san-marco.com/product/20226765/intonachino-minerale-grana-media",
     "gallery": [
       "assets/products/intonachino-minerale/gal-1.webp",
       "assets/products/intonachino-minerale/gal-2.webp",
       "assets/products/intonachino-minerale/gal-3.webp",
       "assets/products/intonachino-minerale/gal-4.webp",
       "assets/products/intonachino-minerale/gal-5.webp",
-      "assets/products/intonachino-minerale/gal-6.webp"
-    ]
+      "assets/products/intonachino-minerale/gal-6.webp",
+      "assets/products/intonachino-minerale/sanmarco-1.webp",
+      "assets/products/intonachino-minerale/sanmarco-2.webp",
+      "assets/products/intonachino-minerale/sanmarco-6.webp"
+    ],
+    "sanmarco": {
+      "url": "https://ru.san-marco.com/product/20226765/intonachino-minerale-grana-media",
+      "description": "INTONACHINO MINERALE GM - ИНТОНАКИНО МИНЕРАЛЕ ГМ - настенное покрытие для внешних и внутренних работ, на основе минеральных связующих веществ, которое позволяет добиться отделки очень подобной цветной штукатурке, которая представлена на фасадах зданий Венеции. Произведено в округе Veneto, где его применение основано на многолетнем опыте использования натуральных штукатурок в Венеции. INTONACHINO MINERALE - наносится слоем достаточно плотным, оказывая высокое сопротивление к атмосферным осадкам и обладает повышенной воздухопроницаемостью. Доступны две фракции: Grana Media 1,4 мм и Fine Grain 0,7 мм.",
+      "specs": [
+        {
+          "label": "Grana media · Инструменты",
+          "value": "пластиковая кельма,кельма из нержавеющей стали, губка"
+        },
+        {
+          "label": "Grana media · Гранулометрия",
+          "value": "1,4 мм"
+        },
+        {
+          "label": "Grana media · Расход",
+          "value": "1,7-1,9 кг/м²"
+        },
+        {
+          "label": "Grana media · Слои",
+          "value": "1"
+        },
+        {
+          "label": "Grana media · Готовность",
+          "value": "готов к использованию"
+        },
+        {
+          "label": "Grana media · Колеровка",
+          "value": "По Колеровочной системе Marcromie"
+        },
+        {
+          "label": "Grana media · Качество воздуха",
+          "value": "A+"
+        },
+        {
+          "label": "Fine grain · Инструменты",
+          "value": "пластиковая кельма,кельма из нержавеющей стали, губка"
+        },
+        {
+          "label": "Fine grain · Гранулометрия",
+          "value": "0,7 мм"
+        },
+        {
+          "label": "Fine grain · Расход",
+          "value": "1,3-1,5 кг/м² на один слой"
+        },
+        {
+          "label": "Fine grain · Слои",
+          "value": "2"
+        },
+        {
+          "label": "Fine grain · Готовность",
+          "value": "готов к использованию"
+        },
+        {
+          "label": "Fine grain · Колеровка",
+          "value": "По Колеровочной системе Marcromie"
+        },
+        {
+          "label": "Fine grain · Экологичность",
+          "value": "Life Cycle Assessment"
+        },
+        {
+          "label": "Fine grain · Качество воздуха",
+          "value": "A+"
+        }
+      ],
+      "tools": [
+        "пластиковая кельма",
+        "кельма из нержавеющей стали",
+        "губка"
+      ],
+      "steps": [
+        {
+          "title": "Основание",
+          "text": "Наносится на подготовленное прочное основание."
+        },
+        {
+          "title": "Нанесение",
+          "text": "Слоёв: 1. Инструмент: пластиковая кельма,кельма из нержавеющей стали, губка. Расход: 1,7-1,9 кг/м²."
+        },
+        {
+          "title": "Колеровка",
+          "text": "По Колеровочной системе Marcromie."
+        }
+      ],
+      "docs": [
+        {
+          "title": "Grana media — Технический паспорт (PDF)",
+          "url": "https://newpim.san-marco.com/SMG/Allegati/San%20Marco/INTONACHINO%20MINERALE%20grana%20media/Scheda%20tecnica%20allegata/RU_938_intonachino-minerale-grana-media_20240924.pdf"
+        },
+        {
+          "title": "Grana media — Паспорт безопасности (PDF)",
+          "url": "https://newpim.san-marco.com/SMG/Allegati/San%20Marco/INTONACHINO%20MINERALE%20grana%20media/Scheda%20sicurezza/RU_938_INTONACHINO_MINERALE_GM_20251015_115044.pdf"
+        },
+        {
+          "title": "Fine grain — Технический паспорт (PDF)",
+          "url": "https://newpim.san-marco.com/SMG/Allegati/San%20Marco/INTONACHINO%20MINERALE%20grana%20fine/Scheda%20tecnica%20allegata/RU_939_intonachino-minerale-grana-fine_20240924.pdf"
+        },
+        {
+          "title": "Fine grain — Паспорт безопасности (PDF)",
+          "url": "https://newpim.san-marco.com/SMG/Allegati/San%20Marco/INTONACHINO%20MINERALE%20grana%20fine/Scheda%20sicurezza/RU_939_INTONACHINO_MINERALE_GF_20251015_115044.pdf"
+        }
+      ],
+      "photos": [
+        "assets/products/intonachino-minerale/sanmarco-1.webp",
+        "assets/products/intonachino-minerale/sanmarco-2.webp",
+        "assets/products/intonachino-minerale/sanmarco-6.webp"
+      ]
+    }
   },
   {
     "slug": "marmorino",
@@ -461,15 +941,127 @@ const products = [
     ],
     "description": "Marmorino — мелкозернистая известковая штукатурка с эффектом полированного мрамора. Создаёт на стенах глубокую текстуру с мягкими переливами, напоминающую срез натурального камня. Обладает высокой паропроницаемостью и экологичностью. Идеальна для гостиных, холлов и коммерческих интерьеров. В шоуруме Artplay заколеруем в любой цвет по вееру NCS и выполним отделку нашими мастерами с гарантией 1 год.",
     "category": "Материалы",
-    "sourceUrl": "https://sanmarco-vernici.ru/marmorino-classico---marmorino-klassiko---25kg.html",
+    "sourceUrl": "https://ru.san-marco.com/product/20226767/marmorino-classico",
     "gallery": [
       "assets/products/marmorino/gal-1.webp",
       "assets/products/marmorino/gal-2.webp",
       "assets/products/marmorino/gal-3.webp",
       "assets/products/marmorino/gal-4.webp",
       "assets/products/marmorino/gal-5.webp",
-      "assets/products/marmorino/gal-6.webp"
-    ]
+      "assets/products/marmorino/gal-6.webp",
+      "assets/products/marmorino/sanmarco-3.webp",
+      "assets/products/marmorino/sanmarco-4.webp",
+      "assets/products/marmorino/sanmarco-5.webp",
+      "assets/products/marmorino/sanmarco-7.webp",
+      "assets/products/marmorino/sanmarco-8.webp",
+      "assets/products/marmorino/sanmarco-9.webp"
+    ],
+    "sanmarco": {
+      "url": "https://ru.san-marco.com/product/20226767/marmorino-classico",
+      "description": "MARMORINO CLASSICO настенное минеральное покрытие под мрамор для внутренних и внешних работ, на основе минеральных связующих веществ, позволяет получить декоративную отделку, схожую с античными штукатурками, применяемыми в Венецианских Палаццо. Материал предоставляет широчайшие возможности по декорированию, различаюшиеся характерными глянцевыми переливами и хроматическими эффектами, зависящими от техники нанесения и степени его полировки. MARMORINO CLASSICO создает на поверхности толстый слой, устойчивый к агрессивным атмосферным воздействиям и обладающий высокой паропроницаемостью. Материал особенно подходит для реставрационных работ в зданиях, представляющих историко-архитектурный интерес. Доступны варианты Marmorino Classico (0,7 мм) и Marmorino Fine (0,5 мм).",
+      "specs": [
+        {
+          "label": "Classico · Инструменты",
+          "value": "кельма из нержавеющей стали/пластиковая, губка"
+        },
+        {
+          "label": "Classico · Гранулометрия",
+          "value": "0,7 мм макс."
+        },
+        {
+          "label": "Classico · Расход",
+          "value": "2,5-3 кг/м² в 2 слоя"
+        },
+        {
+          "label": "Classico · Слои",
+          "value": "не менее 2 для основы"
+        },
+        {
+          "label": "Classico · Готовность",
+          "value": "готов к использованию"
+        },
+        {
+          "label": "Classico · Колеровка",
+          "value": "По Колеровочной системе Marcromie"
+        },
+        {
+          "label": "Classico · Экологичность",
+          "value": "Life Cycle Assessment"
+        },
+        {
+          "label": "Classico · Качество воздуха",
+          "value": "A+"
+        },
+        {
+          "label": "Fine · Инструменты",
+          "value": "кельма пластиковая или из нержавеющей стали"
+        },
+        {
+          "label": "Fine · Гранулометрия",
+          "value": "0,5 мм макс."
+        },
+        {
+          "label": "Fine · Расход",
+          "value": "0,8-1 кг/м² в два слоя"
+        },
+        {
+          "label": "Fine · Слои",
+          "value": "не менее 2 для основы"
+        },
+        {
+          "label": "Fine · Готовность",
+          "value": "готов к использованию"
+        },
+        {
+          "label": "Fine · Качество воздуха",
+          "value": "A+"
+        }
+      ],
+      "tools": [
+        "кельма из нержавеющей стали/пластиковая",
+        "губка"
+      ],
+      "steps": [
+        {
+          "title": "Основание",
+          "text": "Наносится на подготовленное минеральное основание."
+        },
+        {
+          "title": "Нанесение",
+          "text": "Слоёв: не менее 2 для основы. Инструмент: кельма из нержавеющей стали/пластиковая, губка. Расход: 2,5-3 кг/м² в 2 слоя."
+        },
+        {
+          "title": "Колеровка",
+          "text": "По Колеровочной системе Marcromie."
+        }
+      ],
+      "docs": [
+        {
+          "title": "Classico — Паспорт безопасности (PDF)",
+          "url": "https://newpim.san-marco.com/SMG/Allegati/San%20Marco/MARMORINO%20CLASSICO/Scheda%20sicurezza/RU_947_20220809_124500.PDF"
+        },
+        {
+          "title": "Classico — Технический паспорт (PDF)",
+          "url": "https://newpim.san-marco.com/SMG/Allegati/San%20Marco/MARMORINO%20CLASSICO/Scheda%20tecnica%20allegata/RU_947_marmorino-classico_20240924.pdf"
+        },
+        {
+          "title": "Fine — Паспорт безопасности (PDF)",
+          "url": "https://newpim.san-marco.com/SMG/Allegati/San%20Marco/MARMORINO%20FINE/Scheda%20sicurezza/RU_963_20221122_154501.PDF"
+        },
+        {
+          "title": "Fine — Технический паспорт (PDF)",
+          "url": "https://newpim.san-marco.com/SMG/Allegati/San%20Marco/MARMORINO%20FINE/Scheda%20tecnica%20allegata/RU_963_marmorino-fine_20240924.pdf"
+        }
+      ],
+      "photos": [
+        "assets/products/marmorino/sanmarco-3.webp",
+        "assets/products/marmorino/sanmarco-4.webp",
+        "assets/products/marmorino/sanmarco-5.webp",
+        "assets/products/marmorino/sanmarco-7.webp",
+        "assets/products/marmorino/sanmarco-8.webp",
+        "assets/products/marmorino/sanmarco-9.webp"
+      ]
+    }
   },
   {
     "slug": "stucco-veneto",
@@ -494,206 +1086,79 @@ const products = [
     ],
     "description": "Stucco Veneto — венецианская штукатурка премиум-класса. Создаёт на стенах текстуру полированного итальянского мрамора с глубиной и объёмом. Наносится в 2–3 слоя шпателем или кельмой. Идеальна для гостиных, холлов, ресторанов и бутиков. В шоуруме Artplay заколеруем в любой цвет по вееру NCS и выполним отделку нашими мастерами с гарантией 1 год.",
     "category": "Материалы",
-    "sourceUrl": "https://sanmarco-vernici.ru/stucco-veneto-stucco-veneto.html",
+    "sourceUrl": "https://ru.san-marco.com/product/20226771/stucco-veneziano",
     "gallery": [
       "assets/products/stucco-veneto/gal-1.webp",
       "assets/products/stucco-veneto/gal-2.webp",
       "assets/products/stucco-veneto/gal-3.webp",
       "assets/products/stucco-veneto/gal-4.webp",
       "assets/products/stucco-veneto/gal-5.webp",
-      "assets/products/stucco-veneto/gal-6.webp"
-    ]
+      "assets/products/stucco-veneto/gal-6.webp",
+      "assets/products/stucco-veneto/sanmarco-1.webp",
+      "assets/products/stucco-veneto/sanmarco-3.webp"
+    ],
+    "sanmarco": {
+      "url": "https://ru.san-marco.com/product/20226771/stucco-veneziano",
+      "description": "STUCCO VENEZIANO - это утонченное настенное покрытие для интерьера, которое позволяет добиться декоративной отделки, воссоздающей классическую технику глянцевания, внешний вид которой напоминает штукатурку античных зданий Венеции. По ниже следующим общим методам нанесения результаты всегда различны и характеризуются оттенками и эффектами, зависящими от способностей декоратора. STUCCO VENEZIANO хорошо наносится, как на ровные поверхности, так и на особенные архитектурные элементы такие как карнизы и колонны.",
+      "specs": [
+        {
+          "label": "Инструменты",
+          "value": "кельма из нержавеющей стали для разравнивания грунтовки и шпатель из нержавеющей стали для отделки"
+        },
+        {
+          "label": "Слои",
+          "value": "2 основы+1 финишное покрытие"
+        },
+        {
+          "label": "Готовность",
+          "value": "готов к использованию"
+        },
+        {
+          "label": "Разбавление (шпатель)",
+          "value": "полностью готов"
+        },
+        {
+          "label": "Колеровка",
+          "value": "По Колеровочной системе Marcromie"
+        },
+        {
+          "label": "Экологичность",
+          "value": "Life Cycle Assessment"
+        }
+      ],
+      "tools": [
+        "кельма из нержавеющей стали для разравнивания грунтовки",
+        "шпатель из нержавеющей стали для отделки"
+      ],
+      "steps": [
+        {
+          "title": "Основание",
+          "text": "Наносится на ровные поверхности и архитектурные элементы: карнизы, колонны."
+        },
+        {
+          "title": "Нанесение",
+          "text": "Слоёв: 2 основы+1 финишное покрытие. Инструмент: кельма из нержавеющей стали для разравнивания грунтовки и шпатель из нержавеющей стали для отделки. Разбавление (шпатель): полностью готов."
+        },
+        {
+          "title": "Колеровка",
+          "text": "По Колеровочной системе Marcromie."
+        }
+      ],
+      "docs": [
+        {
+          "title": "Паспорт безопасности (PDF)",
+          "url": "https://newpim.san-marco.com/SMG/Allegati/San%20Marco/STUCCO%20VENEZIANO/Scheda%20sicurezza/RU_943_STUCCO_VENEZIANO_20250923_092043.pdf"
+        }
+      ],
+      "photos": [
+        "assets/products/stucco-veneto/sanmarco-1.webp",
+        "assets/products/stucco-veneto/sanmarco-3.webp"
+      ]
+    }
   }
 ];
 
 const effects = [
-  {
-    "id": "sm-392-392-rustik",
-    "number": "392",
-    "title": "392 Рустик",
-    "family": "Фактурные",
-    "intro": "Рустик — фактурная штукатурка, которую наносят в два слоя: первый кладут гладко, а второй, после полного высыхания, сразу прорабатывают кельмой, шпателем, жёсткой кистью или фактурным валиком. Выступающие места приглаживают, когда материал начинает подсыхать. Основание готовят грунтом глубокого проникновения Фикс Супер и грунтовкой Фон.",
-    "tools": [
-      "Кельма Pavan 816/PIT 200*80 трапеция из нержавеющей стали"
-    ],
-    "steps": [
-      {
-        "text": "Универсальный грунт глубокого проникновения Фикс Супер,материал разбавляется водой в соотношении 1 литр грунтовки к 1-1,5 литрам воды. Далее Грунтовка Фон Нанесение можно выполнять кистью, валиком или краскопультом. Допускается разбавление грунтовки Фон водой до 10% по массе.",
-        "materialName": "",
-        "materialSlug": null
-      },
-      {
-        "text": "Штукатурку Рустик тщательно перемешать. Нанесение материала следует начинать с верхнего левого угла стены, двигаясь к правому нижнему. Нанесение первого слоя выполняется кельмой или шпателем гладко, полностью перекрывая основу. Второй слой материала наносится после полного высыхания первого слоя. Не дожидаясь высыхания материала, используем подходящий инструмент для создания фактурного рисунка: шпатель, кельму, кисть с жестким ворсом, фактурный валик и т.д. Как только поверхность материала начнет подсыхать, при необходимости, пригладить шпателем слишком выступающие места.",
-        "materialName": "",
-        "materialSlug": null
-      }
-    ],
-    "tags": [
-      "фактурное",
-      "повышенная"
-    ],
-    "sourceUrl": "https://sanmarco-vernici.ru/392-rustik.html",
-    "mainLocal": "assets/effects/sm-392-392-rustik/main.webp",
-    "interiorLocal": [
-      "assets/effects/sm-392-392-rustik/interior-1.webp",
-      "assets/effects/sm-392-392-rustik/interior-2.webp"
-    ],
-    "specs": {
-      "base": "Грунт глубокого проникновения Фикс Супер + грунтовка Фон",
-      "layers": "2 слоя штукатурки Рустик по грунтам Фикс Супер и Фон",
-      "finish": "",
-      "care": ""
-    },
-    "gallery": [
-      "assets/effects/sm-392-392-rustik/main.webp",
-      "assets/effects/sm-392-392-rustik/interior-1.webp",
-      "assets/effects/sm-392-392-rustik/interior-2.webp",
-      "assets/effects/sm-392-392-rustik/step-1.webp",
-      "assets/effects/sm-392-392-rustik/step-2.webp"
-    ]
-  },
-  {
-    "id": "sm-389-389-art-beton",
-    "number": "389",
-    "title": "389 Art Beton",
-    "family": "Бетон и лофт",
-    "intro": "Art Beton даёт поверхность, похожую на хорошо заглаженный бетон: тонкий слой Art beton наносят кельмой, сразу проходят велюровым валиком, создавая шагрень, а после лёгкого подсыхания приглаживают кельмой. Второй слой добавляют при желании, чтобы усилить глубину рисунка. Перед этим стены покрывают грунт-краской Colore Struttura; для защиты рекомендуются лаки VELETTA или BARRIERA.",
-    "tools": [],
-    "steps": [
-      {
-        "text": "Грунт-краска с кварцевым наполнителем Colore Struttura. Наносится валиком в один слой на изначально прогрунтованные стены. Можно разбавить водой на 5-15% водой в зависимости от впитывающей способности поверхности.",
-        "materialName": "Colore Struttura",
-        "materialSlug": null
-      },
-      {
-        "text": "Наносим фактурную декоративную краску Art beton. Первый слой с помощью кельмы равномерным тонким слоем.Не дожидаясь высыхания, с помощью велюрового валика создать шагрень на всей поверхности.Дать материалу немного подсохнуть и с помощью кельмы пригладить всю поверхность.После полного высыхания первого слоя, при желании, можно нанести второй аналогичным способом.Для дополнительной защиты рекомендуем использовать лаки VELETTA или BARRIERA.",
-        "materialName": "Art beton",
-        "materialSlug": null
-      }
-    ],
-    "tags": [
-      "карта мира",
-      "двухцветный",
-      "фактурное",
-      "повышенная",
-      "шпатель/кельма"
-    ],
-    "sourceUrl": "https://sanmarco-vernici.ru/389-art-beton.html",
-    "mainLocal": "assets/effects/sm-389-389-art-beton/main.webp",
-    "interiorLocal": [
-      "assets/effects/sm-389-389-art-beton/interior-1.webp",
-      "assets/effects/sm-389-389-art-beton/interior-2.webp"
-    ],
-    "specs": {
-      "base": "Грунт-краска Colore Struttura с кварцевым наполнителем, 1 слой, валик",
-      "layers": "2 слоя: Colore Struttura → Art beton (второй слой при желании)",
-      "finish": "под защитным лаком VELETTA или BARRIERA",
-      "care": ""
-    },
-    "gallery": [
-      "assets/effects/sm-389-389-art-beton/main.webp",
-      "assets/effects/sm-389-389-art-beton/interior-1.webp",
-      "assets/effects/sm-389-389-art-beton/interior-2.webp",
-      "assets/effects/sm-389-389-art-beton/step-1.webp",
-      "assets/effects/sm-389-389-art-beton/step-2.webp"
-    ]
-  },
-  {
-    "id": "sm-387-387-plastica-decoro",
-    "number": "387",
-    "title": "387 Plastica-Decoro",
-    "family": "Венецианские",
-    "intro": "Plastica Decoro строит мягкую венецианскую поверхность из двух слоёв: первый кельмой заполняет плоскость однородно, второй наносят участками и, пока материал сырой, вводят второй оттенок и приглаживают. Такая последовательность даёт плавные переходы цвета и лёгкую глубину, без резких границ. Под штукатурку идёт грунт-краска Colore в один слой, нанесённая валиком.",
-    "tools": [],
-    "steps": [
-      {
-        "text": "На изначально прогрунтованные стены наносится грунт-краска Colore. Наносится валиком в один слой. Можно разбавить водой на 5-15% водой в зависимости от впитывающей способности поверхности.",
-        "materialName": "Colore",
-        "materialSlug": null
-      },
-      {
-        "text": "Наносим фактурную штукатурку Plastica Decoro. Первый слой наносится кельмой, второй наносится по высохшему первому вначале кельмой и по сырому добавляется второй оттенок, после приглаживается. Первый слой наносят однородно, заполняя поверхность. Второй слой наносят участками, позволяя материалу лишь немного подсохнуть и после приглаживают.",
-        "materialName": "Plastica Decoro",
-        "materialSlug": null
-      }
-    ],
-    "tags": [
-      "двухцветный",
-      "венецианская",
-      "гладкое",
-      "повышенная"
-    ],
-    "sourceUrl": "https://sanmarco-vernici.ru/387-plastica-decoro.html",
-    "mainLocal": "assets/effects/sm-387-387-plastica-decoro/main.webp",
-    "interiorLocal": [
-      "assets/effects/sm-387-387-plastica-decoro/interior-1.webp",
-      "assets/effects/sm-387-387-plastica-decoro/interior-2.webp"
-    ],
-    "specs": {
-      "base": "Грунт-краска Colore, 1 слой, валик",
-      "layers": "2 слоя: Colore → Plastica Decoro (второй слой со вторым оттенком)",
-      "finish": "",
-      "care": ""
-    },
-    "gallery": [
-      "assets/effects/sm-387-387-plastica-decoro/main.webp",
-      "assets/effects/sm-387-387-plastica-decoro/interior-1.webp",
-      "assets/effects/sm-387-387-plastica-decoro/interior-2.webp",
-      "assets/effects/sm-387-387-plastica-decoro/step-1.webp",
-      "assets/effects/sm-387-387-plastica-decoro/step-2.webp"
-    ]
-  },
-  {
-    "id": "sm-385-385-travertino",
-    "number": "385",
-    "title": "385 Travertino",
-    "family": "Травертин",
-    "intro": "Известковая Travertino уложена в два слоя: второй идёт участками вторым цветом, и его приглаживают, пока материал не высох. Допускается наносить второй слой кельмой «на отлип» или валиком с последующим приглаживанием. Основание — Colore Struttura с кварцевым наполнителем; для защиты от влажной уборки поверх рекомендуют матовый лак Barriera.",
-    "tools": [
-      "Кельма PAVAN 894 нерж. 200*80 с пластиковой ручкой"
-    ],
-    "steps": [
-      {
-        "text": "Грунт-краска с кварцевым наполнителем Colore Struttura. Наносится валиком в один слой на изначально прогрунтованные стены. Можно разбавить водой на 5-15% водой в зависимости от впитывающей способности поверхности.",
-        "materialName": "Colore Struttura",
-        "materialSlug": null
-      },
-      {
-        "text": "Наносим фактурную штукатурку Travertino. Первый слой наносится кельмой, однородно, заполняя поверхность. Второй слой наносят вторым цветом участками, позволяя материалу лишь немного подсохнуть, и приглаживают. Допускается нанесение второго слоя кельмой \"на отлип\" или валиком с последующим приглаживанием.",
-        "materialName": "Travertino",
-        "materialSlug": null
-      },
-      {
-        "text": "Рекомендуется использование защитного матового лака Barriera для усиленной защите мокрой уборке. Наносится валиком в 1 слой.",
-        "materialName": "Barriera",
-        "materialSlug": null
-      }
-    ],
-    "tags": [
-      "авторское",
-      "фактурное",
-      "повышенная"
-    ],
-    "sourceUrl": "https://sanmarco-vernici.ru/385-travertino.html",
-    "mainLocal": "assets/effects/sm-385-385-travertino/main.webp",
-    "interiorLocal": [
-      "assets/effects/sm-385-385-travertino/interior-1.webp",
-      "assets/effects/sm-385-385-travertino/interior-2.webp"
-    ],
-    "specs": {
-      "base": "Грунт-краска Colore Struttura, 1 слой, валик",
-      "layers": "2 слоя: Colore Struttura → Travertino (второй слой вторым цветом)",
-      "finish": "матовая, под защитным матовым лаком Barriera",
-      "care": ""
-    },
-    "gallery": [
-      "assets/effects/sm-385-385-travertino/main.webp",
-      "assets/effects/sm-385-385-travertino/interior-1.webp",
-      "assets/effects/sm-385-385-travertino/interior-2.webp",
-      "assets/effects/sm-385-385-travertino/step-1.webp",
-      "assets/effects/sm-385-385-travertino/step-2.webp"
-    ]
-  },
   {
     "id": "sm-379-379-stucco-veneziano",
     "number": "379",
@@ -740,61 +1205,7 @@ const effects = [
     "gallery": [
       "assets/effects/sm-379-379-stucco-veneziano/main.webp",
       "assets/effects/sm-379-379-stucco-veneziano/interior-1.webp",
-      "assets/effects/sm-379-379-stucco-veneziano/interior-2.webp",
-      "assets/effects/sm-379-379-stucco-veneziano/step-1.webp",
-      "assets/effects/sm-379-379-stucco-veneziano/step-2.webp"
-    ]
-  },
-  {
-    "id": "sm-378-378-sabbia-di-luna",
-    "number": "378",
-    "title": "378 Sabbia di Luna",
-    "family": "Шёлк и песок",
-    "intro": "Sabbia di Luna — декоративная краска с песчаной составляющей, которую наносят кистью всего в один слой. Пока материал не высох, песчинки распределяют кистью, собирая нужный узор; именно это движение и задаёт рисунок поверхности. Цвет финиша поддерживает грунт-краска Colore, а матовый лак Barriera добавляет стойкость к влажной уборке.",
-    "tools": [
-      "Кисть плоская для декора фуксия 102 мм"
-    ],
-    "steps": [
-      {
-        "text": "Колерованная под цвет финишного покрытия грунт-краска Colore наносится валиком в один слой на изначально прогрунтованные стены. Можно разбавить водой на 5-15% водой в зависимости от впитывающей способности поверхности.",
-        "materialName": "Colore",
-        "materialSlug": null
-      },
-      {
-        "text": "Наносим декоративную краску Sabbia di luna. Данный материал наносится кистью всего в один слой. При нанесении материала, необходимо пока он еще не высох, кистью распределить песчинки таким образом, чтобы они создали необходимый узор на стене.",
-        "materialName": "Sabbia di luna",
-        "materialSlug": null
-      },
-      {
-        "text": "Рекомендуется использование защитного матового лака Barriera для усиленной защите мокрой уборке. Наносится валиком в 1 слой.",
-        "materialName": "Barriera",
-        "materialSlug": null
-      }
-    ],
-    "tags": [
-      "песок",
-      "двухцветный",
-      "фактурное",
-      "повышенная"
-    ],
-    "sourceUrl": "https://sanmarco-vernici.ru/378-sabbia-di-luna.html",
-    "mainLocal": "assets/effects/sm-378-378-sabbia-di-luna/main.webp",
-    "interiorLocal": [
-      "assets/effects/sm-378-378-sabbia-di-luna/interior-1.webp",
-      "assets/effects/sm-378-378-sabbia-di-luna/interior-2.webp"
-    ],
-    "specs": {
-      "base": "Грунт-краска Colore в цвет финиша, 1 слой",
-      "layers": "1 слой: Colore → Sabbia di luna → лак Barriera",
-      "finish": "матовая, под защитным матовым лаком Barriera",
-      "care": ""
-    },
-    "gallery": [
-      "assets/effects/sm-378-378-sabbia-di-luna/main.webp",
-      "assets/effects/sm-378-378-sabbia-di-luna/interior-1.webp",
-      "assets/effects/sm-378-378-sabbia-di-luna/interior-2.webp",
-      "assets/effects/sm-378-378-sabbia-di-luna/step-1.webp",
-      "assets/effects/sm-378-378-sabbia-di-luna/step-2.webp"
+      "assets/effects/sm-379-379-stucco-veneziano/interior-2.webp"
     ]
   },
   {
@@ -839,53 +1250,7 @@ const effects = [
     "gallery": [
       "assets/effects/sm-301-dekorativniy-effekt-301-intonachino-minerale-t511-velature-a642-70/main.webp",
       "assets/effects/sm-301-dekorativniy-effekt-301-intonachino-minerale-t511-velature-a642-70/interior-1.webp",
-      "assets/effects/sm-301-dekorativniy-effekt-301-intonachino-minerale-t511-velature-a642-70/interior-2.webp",
-      "assets/effects/sm-301-dekorativniy-effekt-301-intonachino-minerale-t511-velature-a642-70/step-1.webp",
-      "assets/effects/sm-301-dekorativniy-effekt-301-intonachino-minerale-t511-velature-a642-70/step-2.webp"
-    ]
-  },
-  {
-    "id": "sm-391-391-rustik",
-    "number": "391",
-    "title": "391 Рустик",
-    "family": "Фактурные",
-    "intro": "Второй слой Рустика не ждут до полного высыхания — по нему сразу работают шпателем, кельмой, жёсткой кистью или фактурным валиком, а слишком высокие выступы приглаживают шпателем. Первый слой кладут гладко, полностью перекрывая основу. Подготовка включает грунт Фикс Супер и грунтовку Фон, которую наносят кистью, валиком или краскопультом.",
-    "tools": [],
-    "steps": [
-      {
-        "text": "Универсальный грунт глубокого проникновения Фикс Супер,материал разбавляется водой в соотношении 1 литр грунтовки к 1-1,5 литрам воды. Далее Грунтовка Фон Нанесение можно выполнять кистью, валиком или краскопультом. Допускается разбавление грунтовки Фон водой до 10% по массе.",
-        "materialName": "",
-        "materialSlug": null
-      },
-      {
-        "text": "Штукатурку Рустик тщательно перемешать. Нанесение материала следует начинать с верхнего левого угла стены, двигаясь к правому нижнему. Нанесение первого слоя выполняется кельмой или шпателем гладко, полностью перекрывая основу. Второй слой материала наносится после полного высыхания первого слоя. Не дожидаясь высыхания материала, используем подходящий инструмент для создания фактурного рисунка: шпатель, кельму, кисть с жестким ворсом, фактурный валик и т.д. Как только поверхность материала начнет подсыхать, при необходимости, пригладить шпателем слишком выступающие места.",
-        "materialName": "",
-        "materialSlug": null
-      }
-    ],
-    "tags": [
-      "авторское",
-      "фактурное",
-      "повышенная"
-    ],
-    "sourceUrl": "https://sanmarco-vernici.ru/391-rustik.html",
-    "mainLocal": "assets/effects/sm-391-391-rustik/main.webp",
-    "interiorLocal": [
-      "assets/effects/sm-391-391-rustik/interior-1.webp",
-      "assets/effects/sm-391-391-rustik/interior-2.webp"
-    ],
-    "specs": {
-      "base": "Грунт Фикс Супер + грунтовка Фон, кисть, валик или краскопульт",
-      "layers": "2 слоя штукатурки Рустик по грунтам Фикс Супер и Фон",
-      "finish": "",
-      "care": ""
-    },
-    "gallery": [
-      "assets/effects/sm-391-391-rustik/main.webp",
-      "assets/effects/sm-391-391-rustik/interior-1.webp",
-      "assets/effects/sm-391-391-rustik/interior-2.webp",
-      "assets/effects/sm-391-391-rustik/step-1.webp",
-      "assets/effects/sm-391-391-rustik/step-2.webp"
+      "assets/effects/sm-301-dekorativniy-effekt-301-intonachino-minerale-t511-velature-a642-70/interior-2.webp"
     ]
   },
   {
@@ -934,52 +1299,6 @@ const effects = [
     ]
   },
   {
-    "id": "sm-365-365-alcantara",
-    "number": "365",
-    "title": "365 Alcantara",
-    "family": "Авторские",
-    "intro": "Alcantara — декоративная краска, которую ведут кельмой: первый слой заполняет поверхность, второй идёт в хаотичных направлениях и создаёт тонкий рисунок следа. Грунт-краска Base колеруется в цвет финиша. Защитное матовое лессирующее покрытие Finitura наносят валиком в один слой — оно добавляет стойкость к мокрой уборке.",
-    "tools": [
-      "Кельма PAVAN 844 нерж. 200*80 с резиновой ручкой box \"Золото Венеции\"",
-      "Шпатель PAVAN венецианский 60 мм"
-    ],
-    "steps": [
-      {
-        "text": "Колерованная под цвет финишного покрытия грунт-краска Base наносится валиком в один слой на изначально прогрунтованные стены. Можно разбавить водой на 5-15% водой в зависимости от впитывающей способности поверхности.",
-        "materialName": "Base",
-        "materialSlug": null
-      },
-      {
-        "text": "Наносим декоративную краску Alcantara. Первый слой наносится кельмой, однородно, заполняя поверхность. Второй слой после высыхания первого наносят кельмой в хаотичных направлениях. Важно не допускать однонаправленных движений, так как след от кельмы будет формировать рисунок фактуры.",
-        "materialName": "Alcantara",
-        "materialSlug": null
-      },
-      {
-        "text": "Рекомендуется использование защитного матового лессирующего покрытия Finitura для усиленной защиты к мокрой уборке. Наносится валиком в 1 слой.",
-        "materialName": "Finitura",
-        "materialSlug": null
-      }
-    ],
-    "tags": [],
-    "sourceUrl": "https://sanmarco-vernici.ru/365-alcantara.html",
-    "mainLocal": "assets/effects/sm-365-365-alcantara/main.webp",
-    "interiorLocal": [
-      "assets/effects/sm-365-365-alcantara/interior-1.webp",
-      "assets/effects/sm-365-365-alcantara/interior-2.webp"
-    ],
-    "specs": {
-      "base": "Грунт-краска Base в цвет финиша, 1 слой",
-      "layers": "2 слоя: Base → Alcantara → Finitura",
-      "finish": "матовая, под защитным матовым лессирующим покрытием Finitura",
-      "care": ""
-    },
-    "gallery": [
-      "assets/effects/sm-365-365-alcantara/main.webp",
-      "assets/effects/sm-365-365-alcantara/interior-1.webp",
-      "assets/effects/sm-365-365-alcantara/interior-2.webp"
-    ]
-  },
-  {
     "id": "sm-299-299-marmo-antico-119y---velature-a641-50",
     "number": "299",
     "title": "299 Marmo Antico 119Y + Velature A641-50%",
@@ -1021,508 +1340,7 @@ const effects = [
     "gallery": [
       "assets/effects/sm-299-299-marmo-antico-119y---velature-a641-50/main.webp",
       "assets/effects/sm-299-299-marmo-antico-119y---velature-a641-50/interior-1.webp",
-      "assets/effects/sm-299-299-marmo-antico-119y---velature-a641-50/interior-2.webp",
-      "assets/effects/sm-299-299-marmo-antico-119y---velature-a641-50/step-1.webp",
-      "assets/effects/sm-299-299-marmo-antico-119y---velature-a641-50/step-2.webp"
-    ]
-  },
-  {
-    "id": "sm-390-390",
-    "number": "390",
-    "title": "390 Рустик",
-    "family": "Фактурные",
-    "intro": "Здесь Рустик показан как авторская фактура: штукатурку кладут в два слоя, и по второму, ещё влажному, прорабатывают рисунок подручным инструментом — шпателем, кельмой, жёсткой кистью или фактурным валиком. Выступающие места приглаживают, когда поверхность начинает подсыхать. Грунты Фикс Супер и Фон готовят основание и выравнивают впитывание.",
-    "tools": [],
-    "steps": [
-      {
-        "text": "Универсальный грунт глубокого проникновения Фикс Супер,материал разбавляется водой в соотношении 1 литр грунтовки к 1-1,5 литрам воды. Далее Грунтовка Фон Нанесение можно выполнять кистью, валиком или краскопультом. Допускается разбавление грунтовки Фон водой до 10% по массе.",
-        "materialName": "",
-        "materialSlug": null
-      },
-      {
-        "text": "Штукатурку Рустик тщательно перемешать. Нанесение материала следует начинать с верхнего левого угла стены, двигаясь к правому нижнему. Нанесение первого слоя выполняется кельмой или шпателем гладко, полностью перекрывая основу. Второй слой материала наносится после полного высыхания первого слоя. Не дожидаясь высыхания материала, используем подходящий инструмент для создания фактурного рисунка: шпатель, кельму, кисть с жестким ворсом, фактурный валик и т.д. Как только поверхность материала начнет подсыхать, при необходимости, пригладить шпателем слишком выступающие места.",
-        "materialName": "",
-        "materialSlug": null
-      }
-    ],
-    "tags": [
-      "фактурное",
-      "повышенная"
-    ],
-    "sourceUrl": "https://sanmarco-vernici.ru/390.html",
-    "mainLocal": "assets/effects/sm-390-390/main.webp",
-    "interiorLocal": [
-      "assets/effects/sm-390-390/interior-1.webp",
-      "assets/effects/sm-390-390/interior-2.webp"
-    ],
-    "specs": {
-      "base": "Грунт Фикс Супер + грунтовка Фон",
-      "layers": "2 слоя штукатурки Рустик по грунтам Фикс Супер и Фон",
-      "finish": "",
-      "care": ""
-    },
-    "gallery": [
-      "assets/effects/sm-390-390/main.webp",
-      "assets/effects/sm-390-390/interior-1.webp",
-      "assets/effects/sm-390-390/interior-2.webp",
-      "assets/effects/sm-390-390/step-1.webp",
-      "assets/effects/sm-390-390/step-2.webp"
-    ]
-  },
-  {
-    "id": "sm-347-347-seta-argento",
-    "number": "347",
-    "title": "347 Seta Argento",
-    "family": "Металл и перламутр",
-    "intro": "Seta Argento — декоративная краска с перламутровым отливом. После первого слоя кельмой второй наносят в два этапа: материал распределяют кельмой или валиком и, пока он сырой, прорабатывают кельмой или специальной шайбой, получая мерцающий рисунок. Завершает матовое лессирующее покрытие Finitura в один слой; грунт — Base в цвет финиша.",
-    "tools": [
-      "Кельма круглая пластик шайба 100/3 мм Kuhlen",
-      "Шпатель PAVAN венецианский 100 мм"
-    ],
-    "steps": [
-      {
-        "text": "Колерованная под цвет финишного покрытия грунт-краска Base наносится валиком в один слой на изначально прогрунтованные стены. Можно разбавить водой на 5-15% водой в зависимости от впитывающей способности поверхности.",
-        "materialName": "Base",
-        "materialSlug": null
-      },
-      {
-        "text": "Наносим декоративную краску Seta. Первый слой наносится кельмой, однородно, заполняя поверхность. Второй слой после высыхания первого наносят в 2 этапа: сначала кельмой или валиком наносят материал на поверхность, и пока она еще сырая, кельмой или специальной шайбой начинают создавать данный эффект. Важно не допускать однонаправленных движений, так как след от кельмы будет формировать рисунок фактуры.",
-        "materialName": "Seta",
-        "materialSlug": null
-      },
-      {
-        "text": "Рекомендуется использование защитного матового лессирующего покрытия Finitura для усиленной защиты к мокрой уборке. Наносится валиком в 1 слой.",
-        "materialName": "Finitura",
-        "materialSlug": null
-      }
-    ],
-    "tags": [],
-    "sourceUrl": "https://sanmarco-vernici.ru/347-seta-argento.html",
-    "mainLocal": "assets/effects/sm-347-347-seta-argento/main.webp",
-    "interiorLocal": [
-      "assets/effects/sm-347-347-seta-argento/interior-1.webp",
-      "assets/effects/sm-347-347-seta-argento/interior-2.webp"
-    ],
-    "specs": {
-      "base": "Грунт-краска Base в цвет финиша, 1 слой",
-      "layers": "2 слоя: Base → Seta → Finitura",
-      "finish": "матовая, под защитным матовым лессирующим покрытием Finitura",
-      "care": ""
-    },
-    "gallery": [
-      "assets/effects/sm-347-347-seta-argento/main.webp",
-      "assets/effects/sm-347-347-seta-argento/interior-1.webp",
-      "assets/effects/sm-347-347-seta-argento/interior-2.webp",
-      "assets/effects/sm-347-347-seta-argento/step-1.webp",
-      "assets/effects/sm-347-347-seta-argento/step-2.webp"
-    ]
-  },
-  {
-    "id": "sm-364-364-traverta",
-    "number": "364",
-    "title": "364 Traverta",
-    "family": "Авторские",
-    "intro": "Traverta строит поверхность с кавернами и тонкими линиями: второй слой кладут почти полностью, а во время высыхания можно прочертить острым металлическим предметом борозды. Затем поверхность приглаживают. Для подчёркивания фактуры и защиты идёт матовый состав Cera Decor, который наносят губкой; основание — Primer Di Quarzo.",
-    "tools": [
-      "Кельма PAVAN 894 нерж. 240*100 с пластиковой ручкой",
-      "Шпатель PAVAN венецианский 80 мм"
-    ],
-    "steps": [
-      {
-        "text": "Грунт-краска с кварцевым наполнителем Primer Di Quarzo. Наносится валиком в один слой на изначально прогрунтованные стены. Можно разбавить водой на 5-15% водой в зависимости от впитывающей способности поверхности.",
-        "materialName": "Primer Di Quarzo",
-        "materialSlug": null
-      },
-      {
-        "text": "Наносим фактурную штукатурку Traverta. Первый слой наносится кельмой, однородно, заполняя поверхность. Второй слой наносят почти полностью, оставляя небольшие каверны, и, позволяя материалу подсохнуть, приглаживают. Допускается прочерчивание металлическим острым предметом линий для создания эффекта геометрии (делается во время высыхания второго слоя).",
-        "materialName": "Traverta",
-        "materialSlug": null
-      },
-      {
-        "text": "Для выделения ранее созданной фактуры на штукатурке и придания защиты к влажной уборке наносим защитный матовый лессирующий состав Cera Decor. Наносится губкой в 1 слой.",
-        "materialName": "Cera Decor",
-        "materialSlug": null
-      }
-    ],
-    "tags": [],
-    "sourceUrl": "https://sanmarco-vernici.ru/364-traverta.html",
-    "mainLocal": "assets/effects/sm-364-364-traverta/main.webp",
-    "interiorLocal": [
-      "assets/effects/sm-364-364-traverta/interior-1.webp",
-      "assets/effects/sm-364-364-traverta/interior-2.webp"
-    ],
-    "specs": {
-      "base": "Грунт-краска Primer Di Quarzo, 1 слой",
-      "layers": "2 слоя: Primer Di Quarzo → Traverta → Cera Decor",
-      "finish": "матовая, под защитным матовым составом Cera Decor",
-      "care": ""
-    },
-    "gallery": [
-      "assets/effects/sm-364-364-traverta/main.webp",
-      "assets/effects/sm-364-364-traverta/interior-1.webp",
-      "assets/effects/sm-364-364-traverta/interior-2.webp"
-    ]
-  },
-  {
-    "id": "sm-336-336-perline",
-    "number": "336",
-    "title": "336 Perline",
-    "family": "Металл и перламутр",
-    "intro": "Perline — декоративная краска, которую ведут кистью: оба слоя наносят однородно, но избегают однонаправленных движений, потому что след ворса и создаёт рисунок. Поверхность получается тонкой, с мягким переливом. Грунт-краска Colore колеруется в цвет финиша, а матовый лак Barriera в один слой защищает от влажной уборки.",
-    "tools": [
-      "Кисть плоская 120 мм"
-    ],
-    "steps": [
-      {
-        "text": "Колерованная под цвет финишного покрытия грунт-краска Colore наносится валиком в один слой на изначально прогрунтованные стены. Можно разбавить водой на 5-15% водой в зависимости от впитывающей способности поверхности.",
-        "materialName": "Colore",
-        "materialSlug": null
-      },
-      {
-        "text": "Наносим декоративную краску Perline. Первый слой наносится кистью, однородно, заполняя поверхность. Второй слой также наносят однородно кистью. Важно не допускать однонаправленных движений кистью, так как след от ворса будет формировать рисунок фактуры.",
-        "materialName": "Perline",
-        "materialSlug": null
-      },
-      {
-        "text": "Рекомендуется использование защитного матового лака Barriera для усиленной защите мокрой уборке. Наносится валиком в 1 слой.",
-        "materialName": "Barriera",
-        "materialSlug": null
-      }
-    ],
-    "tags": [],
-    "sourceUrl": "https://sanmarco-vernici.ru/336-perline.html",
-    "mainLocal": "assets/effects/sm-336-336-perline/main.webp",
-    "interiorLocal": [
-      "assets/effects/sm-336-336-perline/interior-1.webp",
-      "assets/effects/sm-336-336-perline/interior-2.webp"
-    ],
-    "specs": {
-      "base": "Грунт-краска Colore в цвет финиша, 1 слой",
-      "layers": "2 слоя: Colore → Perline → лак Barriera",
-      "finish": "матовая, под защитным матовым лаком Barriera",
-      "care": ""
-    },
-    "gallery": [
-      "assets/effects/sm-336-336-perline/main.webp",
-      "assets/effects/sm-336-336-perline/interior-1.webp",
-      "assets/effects/sm-336-336-perline/interior-2.webp",
-      "assets/effects/sm-336-336-perline/step-1.webp",
-      "assets/effects/sm-336-336-perline/step-2.webp"
-    ]
-  },
-  {
-    "id": "sm-340-340-travertino",
-    "number": "340",
-    "title": "340 Travertino",
-    "family": "Травертин",
-    "intro": "Известковая Travertino Naturale укладывается в два слоя: первый заполняет поверхность и задаёт рисунок, второй идёт участками и приглаживается по сырому. Фактура читается спокойно, без резкого рельефа. Под штукатурку — Primer Di Quarzo с кварцевым наполнителем, сверху — матовый защитный состав Pastello Vernici.",
-    "tools": [
-      "Кельма Pavan 816/PIT 200*80 трапеция из нержавеющей стали"
-    ],
-    "steps": [
-      {
-        "text": "Грунт-краска с кварцевым наполнителем Primer Di Quarzo. Наносится валиком в один слой на изначально прогрунтованные стены. Можно разбавить водой на 5-15% водой в зависимости от впитывающей способности поверхности.",
-        "materialName": "Primer Di Quarzo",
-        "materialSlug": null
-      },
-      {
-        "text": "Наносим фактурную известковую штукатурку Travertino Naturale. Первый слой наносится кельмой, однородно, заполняя поверхность и создавая необходимый рисунок. Второй слой наносят участками, создавая фактуру и приглаживают по сырому.",
-        "materialName": "Travertino Naturale",
-        "materialSlug": null
-      },
-      {
-        "text": "Рекомендуется использование защитного матового состава Pastello Vernici для усиленной защите мокрой уборке. Наносится валиком в 1 слой.",
-        "materialName": "Pastello Vernici",
-        "materialSlug": null
-      }
-    ],
-    "tags": [],
-    "sourceUrl": "https://sanmarco-vernici.ru/340-travertino.html",
-    "mainLocal": "assets/effects/sm-340-340-travertino/main.webp",
-    "interiorLocal": [
-      "assets/effects/sm-340-340-travertino/interior-1.webp",
-      "assets/effects/sm-340-340-travertino/interior-2.webp"
-    ],
-    "specs": {
-      "base": "Грунт-краска Primer Di Quarzo, 1 слой",
-      "layers": "2 слоя: Primer Di Quarzo → Travertino Naturale → Pastello Vernici",
-      "finish": "матовая, под защитным матовым составом Pastello Vernici",
-      "care": ""
-    },
-    "gallery": [
-      "assets/effects/sm-340-340-travertino/main.webp",
-      "assets/effects/sm-340-340-travertino/interior-1.webp",
-      "assets/effects/sm-340-340-travertino/interior-2.webp"
-    ]
-  },
-  {
-    "id": "sm-363-363-barilievo",
-    "number": "363",
-    "title": "363 Barilievo",
-    "family": "Авторские",
-    "intro": "Barilievo — пластичная шпаклёвка, из которой строится тонко рельефная текстура: второй слой наносят шпателями участками и приглаживают по сырому, а после высыхания при необходимости проходят шкуркой. Первый слой кельмой закрывает плоскость. Фактуру подчёркивает перламутровый лак Perla Vernici, который наносят металлическим или резиновым шпателем.",
-    "tools": [
-      "Губка морская натуральная PAVAN",
-      "Кельма PAVAN 825 нерж. 200*80 с деревянной ручкой"
-    ],
-    "steps": [
-      {
-        "text": "Грунт-краска Base. Наносится валиком в один слой на изначально прогрунтованные стены. Можно разбавить водой на 5-15% водой в зависимости от впитывающей способности поверхности.",
-        "materialName": "Base",
-        "materialSlug": null
-      },
-      {
-        "text": "Наносим пластичную шпаклевку Barilievo. Первый слой наносится кельмой, однородно, заполняя поверхность. Второй слой наносят шпателями участками, и по сырому начинают приглаживать, чтобы создать тонко рельефную текстуру. По высохшему второму слою допускается использование шкурки для удаления неровностей.",
-        "materialName": "Barilievo",
-        "materialSlug": null
-      },
-      {
-        "text": "Для выделения ранее созданной фактуры на предыдущем слое и придания защиты к влажной уборке наносим защитный перламутровый лак Perla Vernici. Наносится металлическим или резиновым шпателем в 1 слой. Материал может колероваться в различные тона по каталогу.",
-        "materialName": "Perla Vernici",
-        "materialSlug": null
-      }
-    ],
-    "tags": [],
-    "sourceUrl": "https://sanmarco-vernici.ru/363-barilievo.html",
-    "mainLocal": "assets/effects/sm-363-363-barilievo/main.webp",
-    "interiorLocal": [
-      "assets/effects/sm-363-363-barilievo/interior-1.webp",
-      "assets/effects/sm-363-363-barilievo/interior-2.webp"
-    ],
-    "specs": {
-      "base": "Грунт-краска Base, 1 слой",
-      "layers": "2 слоя: Base → Barilievo → Perla Vernici",
-      "finish": "под защитным перламутровым лаком Perla Vernici",
-      "care": ""
-    },
-    "gallery": [
-      "assets/effects/sm-363-363-barilievo/main.webp",
-      "assets/effects/sm-363-363-barilievo/interior-1.webp",
-      "assets/effects/sm-363-363-barilievo/interior-2.webp"
-    ]
-  },
-  {
-    "id": "sm-343-343-art-beton",
-    "number": "343",
-    "title": "343 Art Beton",
-    "family": "Бетон и лофт",
-    "intro": "В этом Art Beton под фактурной штукатуркой лежит перламутровая металлизированная краска Effetto Metallico — она даёт мягкое свечение из-под слоя. Перед нанесением Art Beton поверхность оклеивают малярным скотчем, задавая геометрию, штукатурку кладут кельмой в один слой, а после поверхностного высыхания скотч снимают. Основание — Primer Di Quarzo.",
-    "tools": [
-      "Кельма PAVAN 894 нерж. 240*100 с пластиковой ручкой"
-    ],
-    "steps": [
-      {
-        "text": "Грунт-краска с кварцевым наполнителем Primer Di Quarzo. Наносится валиком в один слой на изначально прогрунтованные стены. Можно разбавить водой на 5-15% водой в зависимости от впитывающей способности поверхности.",
-        "materialName": "Primer Di Quarzo",
-        "materialSlug": null
-      },
-      {
-        "text": "Наносим перламутровую металлизированную краску Effetto Metallico. Наносится кельмой, однородно, заполняя поверхность.",
-        "materialName": "Effetto Metallico",
-        "materialSlug": null
-      },
-      {
-        "text": "Перед нанесением штукатурки проклеиваем скотч , создавая желаемую геометрию поверхности. Далее наносим фактурную штукатурку Art Beton кельмой однородно в один слой. После поверхностного высыхания отрываем скотч.",
-        "materialName": "Art Beton",
-        "materialSlug": null
-      }
-    ],
-    "tags": [],
-    "sourceUrl": "https://sanmarco-vernici.ru/343-art-beton.html",
-    "mainLocal": "assets/effects/sm-343-343-art-beton/main.webp",
-    "interiorLocal": [],
-    "specs": {
-      "base": "Грунт-краска Primer Di Quarzo, 1 слой",
-      "layers": "2 слоя: Primer Di Quarzo → Effetto Metallico → Art Beton (1 слой по скотчу)",
-      "finish": "",
-      "care": ""
-    },
-    "gallery": [
-      "assets/effects/sm-343-343-art-beton/main.webp",
-      "assets/effects/sm-343-343-art-beton/extra-1.webp",
-      "assets/effects/sm-343-343-art-beton/extra-2.webp",
-      "assets/effects/sm-343-343-art-beton/extra-3.webp"
-    ]
-  },
-  {
-    "id": "sm-335-335-plastica---decoro",
-    "number": "335",
-    "title": "335 Plastica - Decoro",
-    "family": "Металл и перламутр",
-    "intro": "Plastica Decoro здесь работает как двухцветная фактура: первый слой кельмой ложится однородно, второй наносят участками и по сырому вводят второй оттенок, после чего приглаживают. Переходы получаются мягкими, с глубиной. Грунт-краска Colore в один слой готовит основание и задаёт общий тон.",
-    "tools": [],
-    "steps": [
-      {
-        "text": "На изначально прогрунтованные стены наносится грунт-краска Colore. Наносится валиком в один слой. Можно разбавить водой на 5-15% водой в зависимости от впитывающей способности поверхности.",
-        "materialName": "Colore",
-        "materialSlug": null
-      },
-      {
-        "text": "Наносим фактурную штукатурку Plastica Decoro. Первый слой наносится кельмой, второй наносится по высохшему первому вначале кельмой и по сырому добавляется второй оттенок, после приглаживается. Первый слой наносят однородно, заполняя поверхность. Второй слой наносят участками, позволяя материалу лишь немного подсохнуть и после приглаживают.",
-        "materialName": "Plastica Decoro",
-        "materialSlug": null
-      }
-    ],
-    "tags": [],
-    "sourceUrl": "https://sanmarco-vernici.ru/335-plastica---decoro.html",
-    "mainLocal": "assets/effects/sm-335-335-plastica---decoro/main.webp",
-    "interiorLocal": [
-      "assets/effects/sm-335-335-plastica---decoro/interior-1.webp",
-      "assets/effects/sm-335-335-plastica---decoro/interior-2.webp"
-    ],
-    "specs": {
-      "base": "Грунт-краска Colore, 1 слой",
-      "layers": "2 слоя: Colore → Plastica Decoro (второй слой со вторым оттенком)",
-      "finish": "",
-      "care": ""
-    },
-    "gallery": [
-      "assets/effects/sm-335-335-plastica---decoro/main.webp",
-      "assets/effects/sm-335-335-plastica---decoro/interior-1.webp",
-      "assets/effects/sm-335-335-plastica---decoro/interior-2.webp",
-      "assets/effects/sm-335-335-plastica---decoro/step-1.webp",
-      "assets/effects/sm-335-335-plastica---decoro/step-2.webp"
-    ]
-  },
-  {
-    "id": "sm-376-376-provence",
-    "number": "376",
-    "title": "376 Provence",
-    "family": "Травертин",
-    "intro": "Provence — фактурная штукатурка, которую наносят кельмой в один-два слоя в зависимости от нужной толщины рельефа; второй слой наращивает рисунок участками. После полного высыхания идёт полупрозрачный лессирующий слой Safari, который проявляет рельеф. Основание — Colore Struttura, защита — матовый лак Barriera.",
-    "tools": [
-      "Кельма PAVAN 817 PV пластиковая белая 240*100"
-    ],
-    "steps": [
-      {
-        "text": "Грунт-краска с кварцевым наполнителем Colore Struttura. Наносится валиком в один слой на изначально прогрунтованные стены. Можно разбавить водой на 5-15% водой в зависимости от впитывающей способности поверхности.",
-        "materialName": "Colore Struttura",
-        "materialSlug": null
-      },
-      {
-        "text": "Наносим фактурную штукатурку Provence. Материал наносится кельмой в 1-2 слоя, в зависимости от желаемой толщины и рельефа фактуры. Первый слой наносится однородно, заполняя поверхность. Второй слой при необходимости наносят участками, наращивая рельеф до необходимого. После полного высыхания наносят лессирующий слой полупрозрачного материала Safari.",
-        "materialName": "Provence",
-        "materialSlug": null
-      },
-      {
-        "text": "Рекомендуется использование защитного матового лака Barriera для усиленной защите мокрой уборке. Наносится валиком в 1 слой.",
-        "materialName": "Barriera",
-        "materialSlug": null
-      }
-    ],
-    "tags": [
-      "травертин",
-      "фактурное",
-      "повышенная"
-    ],
-    "sourceUrl": "https://sanmarco-vernici.ru/376-provence.html",
-    "mainLocal": "assets/effects/sm-376-376-provence/main.webp",
-    "interiorLocal": [
-      "assets/effects/sm-376-376-provence/interior-1.webp",
-      "assets/effects/sm-376-376-provence/interior-2.webp"
-    ],
-    "specs": {
-      "base": "Грунт-краска Colore Struttura, 1 слой",
-      "layers": "1–2 слоя: Colore Struttura → Provence → Safari → лак Barriera",
-      "finish": "матовая, под защитным матовым лаком Barriera",
-      "care": ""
-    },
-    "gallery": [
-      "assets/effects/sm-376-376-provence/main.webp",
-      "assets/effects/sm-376-376-provence/interior-1.webp",
-      "assets/effects/sm-376-376-provence/interior-2.webp",
-      "assets/effects/sm-376-376-provence/step-1.webp",
-      "assets/effects/sm-376-376-provence/step-2.webp"
-    ]
-  },
-  {
-    "id": "sm-330-330-art-beton",
-    "number": "330",
-    "title": "330 Art Beton",
-    "family": "Бетон и лофт",
-    "intro": "Art Beton строит сдержанную бетонную плоскость: первый слой кельмой заполняет поверхность, второй наносят участками, дают подсохнуть и приглаживают. Второй слой можно вести другим цветом — тогда рисунок становится заметнее. Грунт-краска Colore Struttura с кварцевым наполнителем и матовый лак Barriera завершают систему.",
-    "tools": [],
-    "steps": [
-      {
-        "text": "Грунт-краска с кварцевым наполнителем Colore Struttura. Наносится валиком в один слой на изначально прогрунтованные стены. Можно разбавить водой на 5-15% водой в зависимости от впитывающей способности поверхности.",
-        "materialName": "Colore Struttura",
-        "materialSlug": null
-      },
-      {
-        "text": "Наносим фактурную штукатурку Art Beton. Первый слой наносится кельмой, однородно, заполняя поверхность. Второй слой наносят участками, позволяя материалу подсохнуть, и приглаживают. Допускается нанесение второго слоя другим цветом с последующим приглаживанием.",
-        "materialName": "Art Beton",
-        "materialSlug": null
-      },
-      {
-        "text": "Рекомендуется использование защитного матового лака Barriera для усиленной защите мокрой уборке. Наносится валиком в 1 слой.",
-        "materialName": "Barriera",
-        "materialSlug": null
-      }
-    ],
-    "tags": [],
-    "sourceUrl": "https://sanmarco-vernici.ru/330-art-beton.html",
-    "mainLocal": "assets/effects/sm-330-330-art-beton/main.webp",
-    "interiorLocal": [
-      "assets/effects/sm-330-330-art-beton/interior-1.webp",
-      "assets/effects/sm-330-330-art-beton/interior-2.webp"
-    ],
-    "specs": {
-      "base": "Грунт-краска Colore Struttura, 1 слой",
-      "layers": "2 слоя: Colore Struttura → Art Beton → лак Barriera",
-      "finish": "матовая, под защитным матовым лаком Barriera",
-      "care": ""
-    },
-    "gallery": [
-      "assets/effects/sm-330-330-art-beton/main.webp",
-      "assets/effects/sm-330-330-art-beton/interior-1.webp",
-      "assets/effects/sm-330-330-art-beton/interior-2.webp",
-      "assets/effects/sm-330-330-art-beton/step-1.webp",
-      "assets/effects/sm-330-330-art-beton/step-2.webp"
-    ]
-  },
-  {
-    "id": "sm-311-311-art-beton",
-    "number": "311",
-    "title": "311 Art Beton",
-    "family": "Бетон и лофт",
-    "intro": "Бетонная фактура Art Beton держится на двух слоях штукатурки: первый кладут кельмой ровно, второй — участками, с приглаживанием по подсохшему материалу. Поверхность выходит матовой, с мягкими перепадами тона. Перед работой стены покрывают Colore Struttura в один слой, а для стойкости к влажной уборке рекомендуют матовый лак Barriera.",
-    "tools": [],
-    "steps": [
-      {
-        "text": "Грунт-краска с кварцевым наполнителем Colore Struttura. Наносится валиком в один слой на изначально прогрунтованные стены. Можно разбавить водой на 5-15% водой в зависимости от впитывающей способности поверхности.",
-        "materialName": "Colore Struttura",
-        "materialSlug": null
-      },
-      {
-        "text": "Наносим фактурную штукатурку Art Beton. Первый слой наносится кельмой, однородно, заполняя поверхность. Второй слой наносят участками, позволяя материалу подсохнуть, и приглаживают. Допускается нанесение второго слоя другим цветом с последующим приглаживанием.",
-        "materialName": "Art Beton",
-        "materialSlug": null
-      },
-      {
-        "text": "Рекомендуется использование защитного матового лака Barriera для усиленной защите мокрой уборке. Наносится валиком в 1 слой.",
-        "materialName": "Barriera",
-        "materialSlug": null
-      }
-    ],
-    "tags": [],
-    "sourceUrl": "https://sanmarco-vernici.ru/311-art-beton.html",
-    "mainLocal": "assets/effects/sm-311-311-art-beton/main.webp",
-    "interiorLocal": [
-      "assets/effects/sm-311-311-art-beton/interior-1.webp",
-      "assets/effects/sm-311-311-art-beton/interior-2.webp"
-    ],
-    "specs": {
-      "base": "Грунт-краска Colore Struttura, 1 слой",
-      "layers": "2 слоя: Colore Struttura → Art Beton → лак Barriera",
-      "finish": "матовая, под защитным матовым лаком Barriera",
-      "care": ""
-    },
-    "gallery": [
-      "assets/effects/sm-311-311-art-beton/main.webp",
-      "assets/effects/sm-311-311-art-beton/interior-1.webp",
-      "assets/effects/sm-311-311-art-beton/interior-2.webp",
-      "assets/effects/sm-311-311-art-beton/step-1.webp",
-      "assets/effects/sm-311-311-art-beton/step-2.webp"
+      "assets/effects/sm-299-299-marmo-antico-119y---velature-a641-50/interior-2.webp"
     ]
   },
   {
@@ -1567,55 +1385,7 @@ const effects = [
     "gallery": [
       "assets/effects/sm-304-304-marmorino-classico-t505---marmorino-classico-t505-90---velature-baza/main.webp",
       "assets/effects/sm-304-304-marmorino-classico-t505---marmorino-classico-t505-90---velature-baza/interior-1.webp",
-      "assets/effects/sm-304-304-marmorino-classico-t505---marmorino-classico-t505-90---velature-baza/interior-2.webp",
-      "assets/effects/sm-304-304-marmorino-classico-t505---marmorino-classico-t505-90---velature-baza/step-1.webp",
-      "assets/effects/sm-304-304-marmorino-classico-t505---marmorino-classico-t505-90---velature-baza/step-2.webp"
-    ]
-  },
-  {
-    "id": "sm-358-358-rustic",
-    "number": "358",
-    "title": "358 Rustic",
-    "family": "Авторские",
-    "intro": "Rustic — фактурная штукатурка, которую можно вести в один или два слоя, подбирая толщину под задуманный рельеф. Готовую поверхность закрепляют матовым лессирующим составом Cera Decor: его наносят губкой в один слой, и он же выделяет фактуру. Основание — Primer Di Quarzo с кварцевым наполнителем.",
-    "tools": [
-      "Губка целлюлоза полумесяц",
-      "Кельма Pavan 816/PIT 240*100 трапеция из нержавеющей стали"
-    ],
-    "steps": [
-      {
-        "text": "Грунт-краска с кварцевым наполнителем Primer Di Quarzo. Наносится валиком в один слой на изначально прогрунтованные стены. Можно разбавить водой на 5-15% водой в зависимости от впитывающей способности поверхности.",
-        "materialName": "Primer Di Quarzo",
-        "materialSlug": null
-      },
-      {
-        "text": "Наносим фактурную штукатурку Rustic. Допускается нанесение в 1-2 слоя, в зависимости от выбранной фактуры.",
-        "materialName": "Rustic",
-        "materialSlug": null
-      },
-      {
-        "text": "Для выделения ранее созданной фактуры на штукатурке и придания защиты к влажной уборке наносим защитный матовый лессирующий состав Cera Decor. Наносится губкой в 1 слой.",
-        "materialName": "Cera Decor",
-        "materialSlug": null
-      }
-    ],
-    "tags": [],
-    "sourceUrl": "https://sanmarco-vernici.ru/358-rustic.html",
-    "mainLocal": "assets/effects/sm-358-358-rustic/main.webp",
-    "interiorLocal": [
-      "assets/effects/sm-358-358-rustic/interior-1.webp",
-      "assets/effects/sm-358-358-rustic/interior-2.webp"
-    ],
-    "specs": {
-      "base": "Грунт-краска Primer Di Quarzo, 1 слой",
-      "layers": "1–2 слоя: Primer Di Quarzo → Rustic → Cera Decor",
-      "finish": "матовая, под защитным матовым лессирующим составом Cera Decor",
-      "care": ""
-    },
-    "gallery": [
-      "assets/effects/sm-358-358-rustic/main.webp",
-      "assets/effects/sm-358-358-rustic/interior-1.webp",
-      "assets/effects/sm-358-358-rustic/interior-2.webp"
+      "assets/effects/sm-304-304-marmorino-classico-t505---marmorino-classico-t505-90---velature-baza/interior-2.webp"
     ]
   },
   {
@@ -1660,55 +1430,10 @@ const effects = [
     "gallery": [
       "assets/effects/sm-302-302-rilievo---cadoro-0617/main.webp",
       "assets/effects/sm-302-302-rilievo---cadoro-0617/interior-1.webp",
-      "assets/effects/sm-302-302-rilievo---cadoro-0617/interior-2.webp",
-      "assets/effects/sm-302-302-rilievo---cadoro-0617/step-1.webp",
-      "assets/effects/sm-302-302-rilievo---cadoro-0617/step-2.webp"
-    ]
-  },
-  {
-    "id": "sm-357-357-romano",
-    "number": "357",
-    "title": "357 Romano",
-    "family": "Авторские",
-    "intro": "Romano начинают с ровного тонкого слоя от угла до угла; после высыхания второй слой наносят фактурным валиком или кельмой и проходят специальной щёткой-гребёнкой, которая и создаёт рисунок. Завершает перламутровый лак Perla Vernici, нанесённый губкой или валиком в один слой, причём в несколько цветов. Основание — Primer Di Quarzo.",
-    "tools": [
-      "Губка целлюлоза полумесяц",
-      "Кельма SB-PT-E нерж. 200*80 с эргономичной ручкой"
+      "assets/effects/sm-302-302-rilievo---cadoro-0617/interior-2.webp"
     ],
-    "steps": [
-      {
-        "text": "Грунт-краска с кварцевым наполнителем Primer Di Quarzo. Наносится валиком в один слой на изначально прогрунтованные стены. Можно разбавить водой на 5-15% водой в зависимости от впитывающей способности поверхности.",
-        "materialName": "Primer Di Quarzo",
-        "materialSlug": null
-      },
-      {
-        "text": "Наносим фактурную штукатурку Romano. Первый слой наносим ровно тонким слоем, заполняя поверхность от угла до угла. После высыхания, наносим второй слой фактурным валиком или кельмой, с последующим применением специальной щетки гребенки для создания подобного эффекта.",
-        "materialName": "Romano",
-        "materialSlug": null
-      },
-      {
-        "text": "Для выделения ранее созданной фактуры на штукатурке и придания защиты к влажной уборке наносим защитный перламутровый лак Perla Vernici в несколько цветов. Наносится губкой или валиком в 1 слой.",
-        "materialName": "Perla Vernici",
-        "materialSlug": null
-      }
-    ],
-    "tags": [],
-    "sourceUrl": "https://sanmarco-vernici.ru/357-romano.html",
-    "mainLocal": "assets/effects/sm-357-357-romano/main.webp",
-    "interiorLocal": [
-      "assets/effects/sm-357-357-romano/interior-1.webp",
-      "assets/effects/sm-357-357-romano/interior-2.webp"
-    ],
-    "specs": {
-      "base": "Грунт-краска Primer Di Quarzo, 1 слой",
-      "layers": "2 слоя: Primer Di Quarzo → Romano → Perla Vernici",
-      "finish": "под защитным перламутровым лаком Perla Vernici",
-      "care": ""
-    },
-    "gallery": [
-      "assets/effects/sm-357-357-romano/main.webp",
-      "assets/effects/sm-357-357-romano/interior-1.webp",
-      "assets/effects/sm-357-357-romano/interior-2.webp"
+    "swatches": [
+      "cadoro"
     ]
   },
   {
@@ -1753,432 +1478,10 @@ const effects = [
     "gallery": [
       "assets/effects/sm-298-298-marcopolo-luxury-oro-zecchino--concret-art-c124---s120/main.webp",
       "assets/effects/sm-298-298-marcopolo-luxury-oro-zecchino--concret-art-c124---s120/interior-1.webp",
-      "assets/effects/sm-298-298-marcopolo-luxury-oro-zecchino--concret-art-c124---s120/interior-2.webp",
-      "assets/effects/sm-298-298-marcopolo-luxury-oro-zecchino--concret-art-c124---s120/step-1.webp",
-      "assets/effects/sm-298-298-marcopolo-luxury-oro-zecchino--concret-art-c124---s120/step-2.webp"
-    ]
-  },
-  {
-    "id": "sm-353-353-barilievo",
-    "number": "353",
-    "title": "353 Barilievo",
-    "family": "Авторские",
-    "intro": "В этой версии Barilievo второй слой наносят кельмой круговыми движениями, и на поверхности остаются завитки-вензели. Первый слой закрывает плоскость однородно, а после высыхания неровности при желании снимают шкуркой. Фактуру выделяет матовый восковой состав Cera Decor, нанесённый губкой в один слой.",
-    "tools": [
-      "Губка морская натуральная PAVAN",
-      "Шпатель PAVAN венецианский 100 мм",
-      "Кельма SB-PT-E нерж. 200*80 с эргономичной ручкой"
+      "assets/effects/sm-298-298-marcopolo-luxury-oro-zecchino--concret-art-c124---s120/interior-2.webp"
     ],
-    "steps": [
-      {
-        "text": "Грунт-краска Base. Наносится валиком в один слой на изначально прогрунтованные стены. Можно разбавить водой на 5-15% водой в зависимости от впитывающей способности поверхности.",
-        "materialName": "Base",
-        "materialSlug": null
-      },
-      {
-        "text": "Наносим пластичную шпаклевку Barilievo. Первый слой наносится кельмой, однородно, заполняя поверхность. Второй слой наносят кельмой круговыми движениями, создавая фактуру вензелей. По высохшему второму слою допускается использование шкурки для удаления неровностей.",
-        "materialName": "Barilievo",
-        "materialSlug": null
-      },
-      {
-        "text": "Для выделения ранее созданной фактуры на предыдущем слое и придания защиты к влажной уборке наносим защитный матовый лессирующий состав на основе воска Cera Decor. Наносится губкой в 1 слой. Материал может колероваться в различные тона по каталогу.",
-        "materialName": "Cera Decor",
-        "materialSlug": null
-      }
-    ],
-    "tags": [],
-    "sourceUrl": "https://sanmarco-vernici.ru/353-barilievo.html",
-    "mainLocal": "assets/effects/sm-353-353-barilievo/main.webp",
-    "interiorLocal": [
-      "assets/effects/sm-353-353-barilievo/interior-1.webp",
-      "assets/effects/sm-353-353-barilievo/interior-2.webp"
-    ],
-    "specs": {
-      "base": "Грунт-краска Base, 1 слой",
-      "layers": "2 слоя: Base → Barilievo → Cera Decor",
-      "finish": "матовая, под защитным матовым восковым составом Cera Decor",
-      "care": ""
-    },
-    "gallery": [
-      "assets/effects/sm-353-353-barilievo/main.webp",
-      "assets/effects/sm-353-353-barilievo/interior-1.webp",
-      "assets/effects/sm-353-353-barilievo/interior-2.webp",
-      "assets/effects/sm-353-353-barilievo/step-1.webp",
-      "assets/effects/sm-353-353-barilievo/step-2.webp"
-    ]
-  },
-  {
-    "id": "sm-310-310-travertino",
-    "number": "310",
-    "title": "310 Travertino",
-    "family": "Травертин",
-    "intro": "Travertino ведут в два слоя: первый кельмой задаёт рисунок, второй наносят другим цветом участками, а затем проявляют лессирующим составом Pelle. Получается травертиновая плоскость с цветовой глубиной и спокойным рельефом. Под штукатурку — Colore Struttura, поверх — матовый лак Barriera для стойкости к мокрой уборке.",
-    "tools": [],
-    "steps": [
-      {
-        "text": "Грунт-краска с кварцевым наполнителем Colore Struttura. Наносится валиком в один слой на изначально прогрунтованные стены. Можно разбавить водой на 5-15% водой в зависимости от впитывающей способности поверхности.",
-        "materialName": "Colore Struttura",
-        "materialSlug": null
-      },
-      {
-        "text": "Наносим фактурную штукатурку Travertino. Первый слой наносится кельмой, однородно, заполняя поверхность и создавая необходимый рисунок. Второй слой наносят в другом цвете участками, создавая фактуру. После используют лессирующий состав Pelle для придания декоративного эффекта.",
-        "materialName": "Travertino",
-        "materialSlug": null
-      },
-      {
-        "text": "Рекомендуется использование защитного матового лака Barriera для усиленной защите мокрой уборке. Наносится валиком в 1 слой.",
-        "materialName": "Barriera",
-        "materialSlug": null
-      }
-    ],
-    "tags": [],
-    "sourceUrl": "https://sanmarco-vernici.ru/310-travertino.html",
-    "mainLocal": "assets/effects/sm-310-310-travertino/main.webp",
-    "interiorLocal": [
-      "assets/effects/sm-310-310-travertino/interior-1.webp",
-      "assets/effects/sm-310-310-travertino/interior-2.webp"
-    ],
-    "specs": {
-      "base": "Грунт-краска Colore Struttura, 1 слой",
-      "layers": "2 слоя: Colore Struttura → Travertino → Pelle → лак Barriera",
-      "finish": "матовая, под защитным матовым лаком Barriera",
-      "care": ""
-    },
-    "gallery": [
-      "assets/effects/sm-310-310-travertino/main.webp",
-      "assets/effects/sm-310-310-travertino/interior-1.webp",
-      "assets/effects/sm-310-310-travertino/interior-2.webp",
-      "assets/effects/sm-310-310-travertino/step-1.webp",
-      "assets/effects/sm-310-310-travertino/step-2.webp"
-    ]
-  },
-  {
-    "id": "sm-350-350-traverta",
-    "number": "350",
-    "title": "350 Traverta",
-    "family": "Авторские",
-    "intro": "Traverta создаёт травертиновую поверхность с продирами: второй слой кладут полностью и по сырому процарапывают ребром кельмы или специальной щёткой, после чего приглаживают. Штукатурка колеруется по каталогу. Фактуру подчёркивает матовый лессирующий Pastello Vernici, нанесённый губкой; основание — Primer Di Quarzo.",
-    "tools": [
-      "Губка целлюлоза полумесяц",
-      "Кельма PAVAN 894 нерж. 240*100 с пластиковой ручкой"
-    ],
-    "steps": [
-      {
-        "text": "Грунт-краска с кварцевым наполнителем Primer Di Quarzo. Наносится валиком в один слой на изначально прогрунтованные стены. Можно разбавить водой на 5-15% водой в зависимости от впитывающей способности поверхности.",
-        "materialName": "Primer Di Quarzo",
-        "materialSlug": null
-      },
-      {
-        "text": "Наносим фактурную штукатурку Traverta. Первый слой наносится кельмой, однородно, заполняя поверхность. Второй слой наносят полностью, и по сырому начинают кельмой ребром продирать поверхность, создавая продиры. Как альтернатива, можно создавать продиры специальным декоративным инструментом (щеткой). Далее материалу дают немного подсохнуть и приглаживают. Штукатурка может колероваться в разные тона по каталогу.",
-        "materialName": "Traverta",
-        "materialSlug": null
-      },
-      {
-        "text": "Для выделения ранее созданной фактуры на штукатурке и придания защиты к влажной уборке наносим защитный матовый лессирующий состав Pastello Vernici. Наносится губкой в 1 слой. Материал может колероваться в различные тона по каталогу.",
-        "materialName": "Pastello Vernici",
-        "materialSlug": null
-      }
-    ],
-    "tags": [],
-    "sourceUrl": "https://sanmarco-vernici.ru/350-traverta.html",
-    "mainLocal": "assets/effects/sm-350-350-traverta/main.webp",
-    "interiorLocal": [
-      "assets/effects/sm-350-350-traverta/interior-1.webp",
-      "assets/effects/sm-350-350-traverta/interior-2.webp"
-    ],
-    "specs": {
-      "base": "Грунт-краска Primer Di Quarzo, 1 слой",
-      "layers": "2 слоя: Primer Di Quarzo → Traverta → Pastello Vernici",
-      "finish": "матовая, под защитным матовым лессирующим составом Pastello Vernici",
-      "care": ""
-    },
-    "gallery": [
-      "assets/effects/sm-350-350-traverta/main.webp",
-      "assets/effects/sm-350-350-traverta/interior-1.webp",
-      "assets/effects/sm-350-350-traverta/interior-2.webp",
-      "assets/effects/sm-350-350-traverta/step-1.webp",
-      "assets/effects/sm-350-350-traverta/step-2.webp"
-    ]
-  },
-  {
-    "id": "sm-348-348-sollievo",
-    "number": "348",
-    "title": "348 Sollievo",
-    "family": "Авторские",
-    "intro": "Sollievo — фактурная штукатурка, которую кладут в один-два слоя, наращивая нужную толщину рельефа. Чем плотнее слой, тем заметнее игра света на выступах. Готовую поверхность закрепляют и подчёркивают матовым лессирующим составом Cera Decor, нанесённым губкой в один слой. Основание — Primer Di Quarzo с кварцевым наполнителем.",
-    "tools": [
-      "Губка искусственная для декора 160х110х60",
-      "Кельма PAVAN 803 нерж. 240*100 с деревянной ручкой"
-    ],
-    "steps": [
-      {
-        "text": "Грунт-краска с кварцевым наполнителем Primer Di Quarzo. Наносится валиком в один слой на изначально прогрунтованные стены. Можно разбавить водой на 5-15% водой в зависимости от впитывающей способности поверхности.",
-        "materialName": "Primer Di Quarzo",
-        "materialSlug": null
-      },
-      {
-        "text": "Наносим фактурную штукатурку Sollievo. Допускается нанесение в 1-2 слоя, в зависимости от необходимой толщины создаваемого рельефа.",
-        "materialName": "Sollievo",
-        "materialSlug": null
-      },
-      {
-        "text": "Для выделения ранее созданной фактуры на штукатурке и придания защиты к влажной уборке наносим защитный матовый лессирующий состав Cera Decor. Наносится губкой в 1 слой.",
-        "materialName": "Cera Decor",
-        "materialSlug": null
-      }
-    ],
-    "tags": [],
-    "sourceUrl": "https://sanmarco-vernici.ru/348-sollievo.html",
-    "mainLocal": "assets/effects/sm-348-348-sollievo/main.webp",
-    "interiorLocal": [
-      "assets/effects/sm-348-348-sollievo/interior-1.webp",
-      "assets/effects/sm-348-348-sollievo/interior-2.webp"
-    ],
-    "specs": {
-      "base": "Грунт-краска Primer Di Quarzo, 1 слой",
-      "layers": "1–2 слоя: Primer Di Quarzo → Sollievo → Cera Decor",
-      "finish": "матовая, под защитным матовым лессирующим составом Cera Decor",
-      "care": ""
-    },
-    "gallery": [
-      "assets/effects/sm-348-348-sollievo/main.webp",
-      "assets/effects/sm-348-348-sollievo/interior-1.webp",
-      "assets/effects/sm-348-348-sollievo/interior-2.webp",
-      "assets/effects/sm-348-348-sollievo/step-1.webp",
-      "assets/effects/sm-348-348-sollievo/step-2.webp"
-    ]
-  },
-  {
-    "id": "sm-345-345-traverta",
-    "number": "345",
-    "title": "345 Traverta",
-    "family": "Авторские",
-    "intro": "Здесь Traverta завершает перламутровый состав Seta: травертиновую фактуру с продирами получают во втором слое, процарапывая его ребром кельмы или щёткой, а затем приглаживают. Seta наносят губкой в один слой, и он даёт мягкое мерцание. Основание — Primer Di Quarzo; штукатурка колеруется по каталогу.",
-    "tools": [
-      "Губка целлюлоза полумесяц",
-      "Кельма PAVAN 844 нерж. 240*100 с резиновой ручкой box \"Золото Венеции\""
-    ],
-    "steps": [
-      {
-        "text": "Грунт-краска с кварцевым наполнителем Primer Di Quarzo. Наносится валиком в один слой на изначально прогрунтованные стены. Можно разбавить водой на 5-15% водой в зависимости от впитывающей способности поверхности.",
-        "materialName": "Primer Di Quarzo",
-        "materialSlug": null
-      },
-      {
-        "text": "Наносим фактурную штукатурку Traverta. Первый слой наносится кельмой, однородно, заполняя поверхность. Второй слой наносят полностью, и по сырому начинают кельмой ребром продирать поверхность, создавая продиры. Как альтернатива, можно создавать продиры специальным декоративным инструментом (щеткой). Далее материалу дают немного подсохнуть и приглаживают. Штукатурка может колероваться в разные тона по каталогу.",
-        "materialName": "Traverta",
-        "materialSlug": null
-      },
-      {
-        "text": "Для выделения ранее созданной фактуры на штукатурке и придания защиты к влажной уборке наносим защитный перламутровый лессирующий состав Seta. Наносится губкой в 1 слой. Материал может колероваться в различные тона по каталогу.",
-        "materialName": "Seta",
-        "materialSlug": null
-      }
-    ],
-    "tags": [],
-    "sourceUrl": "https://sanmarco-vernici.ru/345-traverta.html",
-    "mainLocal": "assets/effects/sm-345-345-traverta/main.webp",
-    "interiorLocal": [
-      "assets/effects/sm-345-345-traverta/interior-1.webp",
-      "assets/effects/sm-345-345-traverta/interior-2.webp"
-    ],
-    "specs": {
-      "base": "Грунт-краска Primer Di Quarzo, 1 слой",
-      "layers": "2 слоя: Primer Di Quarzo → Traverta → Seta",
-      "finish": "под защитным перламутровым лессирующим составом Seta",
-      "care": ""
-    },
-    "gallery": [
-      "assets/effects/sm-345-345-traverta/main.webp",
-      "assets/effects/sm-345-345-traverta/interior-1.webp",
-      "assets/effects/sm-345-345-traverta/interior-2.webp",
-      "assets/effects/sm-345-345-traverta/step-1.webp",
-      "assets/effects/sm-345-345-traverta/step-2.webp",
-      "assets/effects/sm-345-345-traverta/step-3.webp"
-    ]
-  },
-  {
-    "id": "sm-344-344-lucetezza-alluminio",
-    "number": "344",
-    "title": "344 Lucetezza Alluminio",
-    "family": "Авторские",
-    "intro": "Lucetezza — декоративная краска с песчаной составляющей: её наносят кистью в один слой вертикальными движениями, а в первые минуты после нанесения распределяют песок по поверхности, формируя текстуру. Рисунок получается сдержанным, с лёгким металлическим отблеском. Грунт — Base в цвет финиша, защита — матовое покрытие Finitura.",
-    "tools": [
-      "Кисть плоская 120 мм",
-      "Кисть плоская для декора фуксия 102 мм"
-    ],
-    "steps": [
-      {
-        "text": "Колерованная под цвет финишного покрытия грунт-краска Base наносится валиком в один слой на изначально прогрунтованные стены. Можно разбавить водой на 5-15% водой в зависимости от впитывающей способности поверхности.",
-        "materialName": "Base",
-        "materialSlug": null
-      },
-      {
-        "text": "Наносим декоративную краску Lucetezza. Материал наносится в 1 слой, кистью, в вертикальных направлениях. После нанесения , в течении первых 15-20 минут, у мастера есть время чтобы распределить песок по поверхности, сформировав необходимую текстуру.",
-        "materialName": "Lucetezza",
-        "materialSlug": null
-      },
-      {
-        "text": "Рекомендуется использование защитного матового лессирующего покрытия Finitura для усиленной защиты к мокрой уборке. Наносится валиком в 1 слой.",
-        "materialName": "Finitura",
-        "materialSlug": null
-      }
-    ],
-    "tags": [],
-    "sourceUrl": "https://sanmarco-vernici.ru/344-lucetezza-alluminio.html",
-    "mainLocal": "assets/effects/sm-344-344-lucetezza-alluminio/main.webp",
-    "interiorLocal": [
-      "assets/effects/sm-344-344-lucetezza-alluminio/interior-1.webp",
-      "assets/effects/sm-344-344-lucetezza-alluminio/interior-2.webp"
-    ],
-    "specs": {
-      "base": "Грунт-краска Base в цвет финиша, 1 слой",
-      "layers": "1 слой: Base → Lucetezza → Finitura",
-      "finish": "матовая, под защитным матовым лессирующим покрытием Finitura",
-      "care": ""
-    },
-    "gallery": [
-      "assets/effects/sm-344-344-lucetezza-alluminio/main.webp",
-      "assets/effects/sm-344-344-lucetezza-alluminio/interior-1.webp",
-      "assets/effects/sm-344-344-lucetezza-alluminio/interior-2.webp",
-      "assets/effects/sm-344-344-lucetezza-alluminio/step-1.webp",
-      "assets/effects/sm-344-344-lucetezza-alluminio/step-2.webp",
-      "assets/effects/sm-344-344-lucetezza-alluminio/step-3.webp"
-    ]
-  },
-  {
-    "id": "sm-337-337-materica",
-    "number": "337",
-    "title": "337 Materica",
-    "family": "Авторские",
-    "intro": "Materica — акриловая штукатурка, которую ведут в два слоя: первый равномерно закрывает плоскость, второй идёт горизонтально и местами оставляет кратеры, похожие на природные выщерблины. При приглаживании они читаются как рельеф камня. Сверху губкой наносят Velature — он укрепляет поверхность и добавляет стойкость к мытью. Основание — Color Quarz Primer.",
-    "tools": [
-      "Кельма Pavan 816/PIT 200*80 трапеция из нержавеющей стали"
-    ],
-    "steps": [
-      {
-        "text": "Грунт глубокого проникновения Color Quarz Primer. Наносится валиком в 1 слой. Время высыхания 4-6 часов. Создает на стене адгезивные свойства, а также выравнивает впитывающие свойства основания.",
-        "materialName": "Color Quarz Primer",
-        "materialSlug": "colorquarzprimer"
-      },
-      {
-        "text": "Наносим акриловую штукатурку Materica в два слоя, создавая рисунок. Для этого первый слой наносим равномерно от угла до угла, заполняя поверхность. Второй слой наносим в горизонтальных направлениях, заполняя поверхность и оставляя в некоторых местах кратеры, которые потом при приглаживании будут образовать визуально похожие на природные выщерблины поверхности.",
-        "materialName": "Materica",
-        "materialSlug": null
-      },
-      {
-        "text": "Для укрепления и стойкости к моющей способности наносим лессирующий состав Velature. Наносят губкой.",
-        "materialName": "Velature",
-        "materialSlug": "velature-neutro"
-      }
-    ],
-    "tags": [],
-    "sourceUrl": "https://sanmarco-vernici.ru/337-materica.html",
-    "mainLocal": "assets/effects/sm-337-337-materica/main.webp",
-    "interiorLocal": [
-      "assets/effects/sm-337-337-materica/interior-1.webp",
-      "assets/effects/sm-337-337-materica/interior-2.webp"
-    ],
-    "specs": {
-      "base": "Грунт глубокого проникновения Color Quarz Primer, 1 слой",
-      "layers": "2 слоя: Color Quarz Primer → Materica → Velature",
-      "finish": "",
-      "care": ""
-    },
-    "gallery": [
-      "assets/effects/sm-337-337-materica/main.webp",
-      "assets/effects/sm-337-337-materica/interior-1.webp",
-      "assets/effects/sm-337-337-materica/interior-2.webp"
-    ]
-  },
-  {
-    "id": "sm-327-327-bellisimo",
-    "number": "327",
-    "title": "327 Bellisimo",
-    "family": "Авторские",
-    "intro": "Bellissimo наносят кельмой в вертикальных направлениях: первый слой заполняет плоскость, второй идёт после высыхания, и по сырому вводится второй оттенок — неколерованная база. Для более контрастного или мягкого эффекта местами возвращают первый цвет. Грунт-краска Colore и матовый лак Barriera дополняют систему.",
-    "tools": [],
-    "steps": [
-      {
-        "text": "Колерованная под цвет финишного покрытия грунт-краска Colore наносится валиком в один слой на изначально прогрунтованные стены. Можно разбавить водой на 5-15% водой в зависимости от впитывающей способности поверхности.",
-        "materialName": "Colore",
-        "materialSlug": null
-      },
-      {
-        "text": "Наносим декоративную краску Bellissimo. Первый слой наносится кельмой, однородно, заполняя поверхность. Наносить нужно в вертикальных направлениях. Второй слой после высыхания первого наносят кельмой также в вертикальных направлениях. По сырому , не высохшему слою добавляем второй оттенок, не колерованную базу. В зависимости от желаемого эффекта, более контрастного или менее, допускается сверху опять местами нанести первый цвет.",
-        "materialName": "Bellissimo",
-        "materialSlug": null
-      },
-      {
-        "text": "Рекомендуется использование защитного матового лака Barriera для усиленной защите мокрой уборке. Наносится валиком в 1 слой.",
-        "materialName": "Barriera",
-        "materialSlug": null
-      }
-    ],
-    "tags": [],
-    "sourceUrl": "https://sanmarco-vernici.ru/327-bellisimo.html",
-    "mainLocal": "assets/effects/sm-327-327-bellisimo/main.webp",
-    "interiorLocal": [
-      "assets/effects/sm-327-327-bellisimo/interior-1.webp",
-      "assets/effects/sm-327-327-bellisimo/interior-2.webp"
-    ],
-    "specs": {
-      "base": "Грунт-краска Colore в цвет финиша, 1 слой",
-      "layers": "2 слоя: Colore → Bellissimo (второй слой со вторым оттенком) → лак Barriera",
-      "finish": "матовая, под защитным матовым лаком Barriera",
-      "care": ""
-    },
-    "gallery": [
-      "assets/effects/sm-327-327-bellisimo/main.webp",
-      "assets/effects/sm-327-327-bellisimo/interior-1.webp",
-      "assets/effects/sm-327-327-bellisimo/interior-2.webp",
-      "assets/effects/sm-327-327-bellisimo/step-1.webp",
-      "assets/effects/sm-327-327-bellisimo/step-2.webp"
-    ]
-  },
-  {
-    "id": "sm-306-306-barilievo-morskaya-gubka",
-    "number": "306",
-    "title": "306 Barilievo",
-    "family": "Авторские",
-    "intro": "В этой системе Barilievo получает выраженную фактуру: второй слой наносят морской губкой и затем приглаживают кельмой. Сверху идёт лессирующее покрытие Lucetezza, слегка разведённое водой и нанесённое губкой или кистью хаотичными мазками. Основание — Primer Di Quarzo в один слой.",
-    "tools": [
-      "Кельма PAVAN 894 нерж. 200*80 с пластиковой ручкой"
-    ],
-    "steps": [
-      {
-        "text": "Грунтовка глубокого проникновения с кварцевым наполнителем Primer Di Quarzo. Наносится валиком в один слой. Можно разбавить водой на 5-15% водой в зависимости от впитывающей способности поверхности.",
-        "materialName": "Primer Di Quarzo",
-        "materialSlug": null
-      },
-      {
-        "text": "Наносим фактурную штукатурку Barilievo. Первый слой наносится кельмой, второй наносится по высохшему первому вначале морской губкой, после приглаживается кельмой. Первый слой наносят однородно, заполняя поверхность. Второй слой наносят участками, позволяя материалу лишь немного подсохнуть.",
-        "materialName": "Barilievo",
-        "materialSlug": null
-      },
-      {
-        "text": "Наносим лессирующее покрытие Lucetezza в выбранном цвете. Материал разбавляется немного водой, наносится при помощи губки или кисти хаотичными мазками.",
-        "materialName": "Lucetezza",
-        "materialSlug": null
-      }
-    ],
-    "tags": [],
-    "sourceUrl": "https://sanmarco-vernici.ru/306-barilievo-morskaya-gubka.html",
-    "mainLocal": "assets/effects/sm-306-306-barilievo-morskaya-gubka/main.webp",
-    "interiorLocal": [
-      "assets/effects/sm-306-306-barilievo-morskaya-gubka/interior-1.webp",
-      "assets/effects/sm-306-306-barilievo-morskaya-gubka/interior-2.webp"
-    ],
-    "specs": {
-      "base": "Грунтовка глубокого проникновения Primer Di Quarzo, 1 слой",
-      "layers": "2 слоя: Primer Di Quarzo → Barilievo → Lucetezza",
-      "finish": "",
-      "care": ""
-    },
-    "gallery": [
-      "assets/effects/sm-306-306-barilievo-morskaya-gubka/main.webp",
-      "assets/effects/sm-306-306-barilievo-morskaya-gubka/interior-1.webp",
-      "assets/effects/sm-306-306-barilievo-morskaya-gubka/interior-2.webp"
+    "swatches": [
+      "marcopolo-luxury"
     ]
   },
   {
@@ -2218,9 +1521,7 @@ const effects = [
     "gallery": [
       "assets/effects/sm-297-297-concret-art-c140---baza/main.webp",
       "assets/effects/sm-297-297-concret-art-c140---baza/interior-1.webp",
-      "assets/effects/sm-297-297-concret-art-c140---baza/interior-2.webp",
-      "assets/effects/sm-297-297-concret-art-c140---baza/step-1.webp",
-      "assets/effects/sm-297-297-concret-art-c140---baza/step-2.webp"
+      "assets/effects/sm-297-297-concret-art-c140---baza/interior-2.webp"
     ]
   },
   {
@@ -2260,9 +1561,7 @@ const effects = [
     "gallery": [
       "assets/effects/sm-296-296-fenice-t647---t617---baza/main.webp",
       "assets/effects/sm-296-296-fenice-t647---t617---baza/interior-1.webp",
-      "assets/effects/sm-296-296-fenice-t647---t617---baza/interior-2.webp",
-      "assets/effects/sm-296-296-fenice-t647---t617---baza/step-1.webp",
-      "assets/effects/sm-296-296-fenice-t647---t617---baza/step-2.webp"
+      "assets/effects/sm-296-296-fenice-t647---t617---baza/interior-2.webp"
     ]
   },
   {
@@ -2306,6 +1605,9 @@ const effects = [
       "assets/effects/sm-293-293-marmo-antico---cadoro-velvet-baza/extra-1.webp",
       "assets/effects/sm-293-293-marmo-antico---cadoro-velvet-baza/extra-2.webp",
       "assets/effects/sm-293-293-marmo-antico---cadoro-velvet-baza/extra-3.webp"
+    ],
+    "swatches": [
+      "cadoro-velvet"
     ]
   },
   {
@@ -2341,8 +1643,6 @@ const effects = [
     },
     "gallery": [
       "assets/effects/sm-281-281-intonachino-minerale-t516-t524/main.webp",
-      "assets/effects/sm-281-281-intonachino-minerale-t516-t524/extra-1.webp",
-      "assets/effects/sm-281-281-intonachino-minerale-t516-t524/extra-2.webp",
       "assets/effects/sm-281-281-intonachino-minerale-t516-t524/extra-3.webp"
     ]
   },
@@ -2390,6 +1690,11 @@ const effects = [
       "assets/effects/sm-200-200/extra-1.webp",
       "assets/effects/sm-200-200/extra-2.webp",
       "assets/effects/sm-200-200/extra-3.webp"
+    ],
+    "swatches": [
+      "cadoro-velvet",
+      "cadoro",
+      "marcopolo-luxury"
     ]
   },
   {
@@ -2476,6 +1781,9 @@ const effects = [
       "assets/effects/sm-295-295-marcopolo-luxury-oro-zecchino---fenice/extra-1.webp",
       "assets/effects/sm-295-295-marcopolo-luxury-oro-zecchino---fenice/extra-2.webp",
       "assets/effects/sm-295-295-marcopolo-luxury-oro-zecchino---fenice/extra-3.webp"
+    ],
+    "swatches": [
+      "marcopolo-luxury"
     ]
   },
   {
@@ -2524,173 +1832,10 @@ const effects = [
       "assets/effects/sm-095-dekorativniy-effekt-095-cadoro-cadoro-velvet/extra-1.webp",
       "assets/effects/sm-095-dekorativniy-effekt-095-cadoro-cadoro-velvet/extra-2.webp",
       "assets/effects/sm-095-dekorativniy-effekt-095-cadoro-cadoro-velvet/extra-3.webp"
-    ]
-  },
-  {
-    "id": "sm-288-288-muratore-119y---perlaceo",
-    "number": "288",
-    "title": "288 Muratore 119Y + Perlaceo",
-    "family": "Металл и перламутр",
-    "intro": "Muratore наносят кельмой в два слоя: первый однородно, второй участками — так формируется рисунок. Завершает мерцающий Perlaceo, который наносят губкой по высохшей поверхности; он даёт перламутровый отблеск и дополнительную защиту. Основание — Color Quarz Primer в один слой.",
-    "tools": [
-      "Кельма PAVAN 844 нерж. 200*80 с резиновой ручкой box \"Золото Венеции\""
     ],
-    "steps": [
-      {
-        "text": "Грунт глубокого проникновения Color Quarz Primer. Наносится валиком в 1 слой. Время высыхания 4-6 часов. Создает на стене адгезивные свойства, а также выравнивает впитывающие свойства основания.",
-        "materialName": "Color Quarz Primer",
-        "materialSlug": "colorquarzprimer"
-      },
-      {
-        "text": "Фактурная штукатурка Muratore. Наносится кельмой в 2 слоя. Первый слой наносят однородно, заполняя поверхность. Второй слой наносят участками, создавая рисунок.",
-        "materialName": "Muratore",
-        "materialSlug": "muratore-bianco"
-      },
-      {
-        "text": "Мерцающий состав Perlaceo. Наносят губкой по высохшему предыдущему слою для создания декоративного эффекта и дополнительной защиты материала.",
-        "materialName": "Perlaceo",
-        "materialSlug": null
-      }
-    ],
-    "tags": [],
-    "sourceUrl": "https://sanmarco-vernici.ru/288-muratore-119y---perlaceo.html",
-    "mainLocal": "assets/effects/sm-288-288-muratore-119y---perlaceo/main.webp",
-    "interiorLocal": [],
-    "specs": {
-      "base": "Грунт глубокого проникновения Color Quarz Primer, 1 слой",
-      "layers": "2 слоя: Color Quarz Primer → Muratore → Perlaceo",
-      "finish": "",
-      "care": ""
-    },
-    "gallery": [
-      "assets/effects/sm-288-288-muratore-119y---perlaceo/main.webp",
-      "assets/effects/sm-288-288-muratore-119y---perlaceo/extra-1.webp",
-      "assets/effects/sm-288-288-muratore-119y---perlaceo/extra-2.webp",
-      "assets/effects/sm-288-288-muratore-119y---perlaceo/extra-3.webp"
-    ]
-  },
-  {
-    "id": "sm-287-287-muratore-131y---lunanuova-argento",
-    "number": "287",
-    "title": "287 Muratore 131Y + Lunanuova (argento)",
-    "family": "Металл и перламутр",
-    "intro": "Muratore даёт каменную основу из двух слоёв кельмой, второй из которых наносят участками. Сверху губкой или кистью идёт мерцающий Lunanuova в серебристом тоне — он проявляет фактуру и защищает материал. Основание — Color Quarz Primer глубокого проникновения в один слой.",
-    "tools": [
-      "Кельма PAVAN 824 нерж. 200*80 с резиновой ручкой box"
-    ],
-    "steps": [
-      {
-        "text": "Грунт глубокого проникновения Color Quarz Primer. Наносится валиком в 1 слой. Время высыхания 4-6 часов. Создает на стене адгезивные свойства, а также выравнивает впитывающие свойства основания.",
-        "materialName": "Color Quarz Primer",
-        "materialSlug": "colorquarzprimer"
-      },
-      {
-        "text": "Фактурная штукатурка Muratore. Наносится кельмой в 2 слоя. Первый слой наносят однородно, заполняя поверхность. Второй слой наносят участками, создавая рисунок.",
-        "materialName": "Muratore",
-        "materialSlug": "muratore-bianco"
-      },
-      {
-        "text": "Мерцающий состав Lunanuova. Наносят губкой или кистью по высохшему предыдущему слою для создания декоративного эффекта и дополнительной защиты материала.",
-        "materialName": "Lunanuova",
-        "materialSlug": null
-      }
-    ],
-    "tags": [],
-    "sourceUrl": "https://sanmarco-vernici.ru/287-muratore-131y---lunanuova-argento.html",
-    "mainLocal": "assets/effects/sm-287-287-muratore-131y---lunanuova-argento/main.webp",
-    "interiorLocal": [],
-    "specs": {
-      "base": "Грунт глубокого проникновения Color Quarz Primer, 1 слой",
-      "layers": "2 слоя: Color Quarz Primer → Muratore → Lunanuova",
-      "finish": "",
-      "care": ""
-    },
-    "gallery": [
-      "assets/effects/sm-287-287-muratore-131y---lunanuova-argento/main.webp",
-      "assets/effects/sm-287-287-muratore-131y---lunanuova-argento/extra-1.webp",
-      "assets/effects/sm-287-287-muratore-131y---lunanuova-argento/extra-2.webp"
-    ]
-  },
-  {
-    "id": "sm-315-315-travertino",
-    "number": "315",
-    "title": "315 Travertino",
-    "family": "Травертин",
-    "intro": "Двухцветный вариант Travertino: кельмой первый слой заполняет плоскость, второй наносят другим оттенком участками, а затем поверхность проходят составом Pelle, который добавляет глубину. Рисунок получается мягким, без жёсткого рельефа. Основание — Colore Struttura, финиш защищает матовый лак Barriera.",
-    "tools": [],
-    "steps": [
-      {
-        "text": "Грунт-краска с кварцевым наполнителем Colore Struttura. Наносится валиком в один слой на изначально прогрунтованные стены. Можно разбавить водой на 5-15% водой в зависимости от впитывающей способности поверхности.",
-        "materialName": "Colore Struttura",
-        "materialSlug": null
-      },
-      {
-        "text": "Наносим фактурную штукатурку Travertino. Первый слой наносится кельмой, однородно, заполняя поверхность и создавая необходимый рисунок. Второй слой наносят в другом цвете участками, создавая фактуру. После используют лессирующий состав Pelle для придания декоративного эффекта.",
-        "materialName": "Travertino",
-        "materialSlug": null
-      },
-      {
-        "text": "Рекомендуется использование защитного матового лака Barriera для усиленной защите мокрой уборке. Наносится валиком в 1 слой.",
-        "materialName": "Barriera",
-        "materialSlug": null
-      }
-    ],
-    "tags": [],
-    "sourceUrl": "https://sanmarco-vernici.ru/315-travertino.html",
-    "mainLocal": "assets/effects/sm-315-315-travertino/main.webp",
-    "interiorLocal": [],
-    "specs": {
-      "base": "Грунт-краска Colore Struttura, 1 слой",
-      "layers": "2 слоя: Colore Struttura → Travertino → Pelle → лак Barriera",
-      "finish": "матовая, под защитным матовым лаком Barriera",
-      "care": ""
-    },
-    "gallery": [
-      "assets/effects/sm-315-315-travertino/main.webp",
-      "assets/effects/sm-315-315-travertino/extra-1.webp",
-      "assets/effects/sm-315-315-travertino/extra-2.webp",
-      "assets/effects/sm-315-315-travertino/extra-3.webp"
-    ]
-  },
-  {
-    "id": "sm-284-284-muratore---easy-art-argento",
-    "number": "284",
-    "title": "284 Muratore + Easy Art (argento)",
-    "family": "Металл и перламутр",
-    "intro": "Muratore укладывают кельмой в два слоя, второй — участками, чтобы получился рисунок. Сверху губкой наносят лессирующий Easy Art в серебристом тоне: он подчёркивает фактуру и защищает материал. Основание — Color Quarz Primer, нанесённый валиком в один слой.",
-    "tools": [
-      "5674 100 Кельма нержавеющая с пластиковой ручкой 240*100"
-    ],
-    "steps": [
-      {
-        "text": "Грунт глубокого проникновения Color Quarz Primer. Наносится валиком в 1 слой. Время высыхания 4-6 часов. Создает на стене адгезивные свойства, а также выравнивает впитывающие свойства основания.",
-        "materialName": "Color Quarz Primer",
-        "materialSlug": "colorquarzprimer"
-      },
-      {
-        "text": "Фактурная штукатурка Muratore. Наносится кельмой в 2 слоя. Первый слой наносят однородно, заполняя поверхность. Второй слой наносят участками, создавая рисунок.",
-        "materialName": "Muratore",
-        "materialSlug": "muratore-bianco"
-      },
-      {
-        "text": "Лессирующий состав Easy Art. Наносят губкой по высохшему предыдущему слою для создания декоративного эффекта и дополнительной защиты материала.",
-        "materialName": "Easy Art",
-        "materialSlug": null
-      }
-    ],
-    "tags": [],
-    "sourceUrl": "https://sanmarco-vernici.ru/284-muratore---easy-art-argento.html",
-    "mainLocal": "assets/effects/sm-284-284-muratore---easy-art-argento/main.webp",
-    "interiorLocal": [],
-    "specs": {
-      "base": "Грунт глубокого проникновения Color Quarz Primer, 1 слой",
-      "layers": "2 слоя: Color Quarz Primer → Muratore → Easy Art",
-      "finish": "",
-      "care": ""
-    },
-    "gallery": [
-      "assets/effects/sm-284-284-muratore---easy-art-argento/main.webp",
-      "assets/effects/sm-284-284-muratore---easy-art-argento/extra-1.webp"
+    "swatches": [
+      "cadoro",
+      "cadoro-velvet"
     ]
   },
   {
@@ -2819,6 +1964,9 @@ const effects = [
       "assets/effects/sm-277-277-forma---cadoro-c003/extra-1.webp",
       "assets/effects/sm-277-277-forma---cadoro-c003/extra-2.webp",
       "assets/effects/sm-277-277-forma---cadoro-c003/extra-3.webp"
+    ],
+    "swatches": [
+      "cadoro"
     ]
   },
   {
@@ -2903,9 +2051,10 @@ const effects = [
     },
     "gallery": [
       "assets/effects/sm-260-dekorativniy-effekt-260-cadoro-m404/main.webp",
-      "assets/effects/sm-260-dekorativniy-effekt-260-cadoro-m404/extra-1.webp",
-      "assets/effects/sm-260-dekorativniy-effekt-260-cadoro-m404/extra-2.webp",
-      "assets/effects/sm-260-dekorativniy-effekt-260-cadoro-m404/extra-3.webp"
+      "assets/effects/sm-260-dekorativniy-effekt-260-cadoro-m404/extra-2.webp"
+    ],
+    "swatches": [
+      "cadoro"
     ]
   },
   {
@@ -3026,8 +2175,7 @@ const effects = [
     "gallery": [
       "assets/effects/sm-185-dekorativniy-effekt-185-marmo-antico/main.webp",
       "assets/effects/sm-185-dekorativniy-effekt-185-marmo-antico/extra-1.webp",
-      "assets/effects/sm-185-dekorativniy-effekt-185-marmo-antico/extra-2.webp",
-      "assets/effects/sm-185-dekorativniy-effekt-185-marmo-antico/extra-3.webp"
+      "assets/effects/sm-185-dekorativniy-effekt-185-marmo-antico/extra-2.webp"
     ]
   },
   {
@@ -3062,8 +2210,7 @@ const effects = [
     "gallery": [
       "assets/effects/sm-184-184-marmo-antico-baza/main.webp",
       "assets/effects/sm-184-184-marmo-antico-baza/extra-1.webp",
-      "assets/effects/sm-184-184-marmo-antico-baza/extra-2.webp",
-      "assets/effects/sm-184-184-marmo-antico-baza/extra-3.webp"
+      "assets/effects/sm-184-184-marmo-antico-baza/extra-2.webp"
     ]
   },
   {
@@ -3143,6 +2290,9 @@ const effects = [
       "assets/effects/sm-256-dekorativniy-effekt-256-sadoro-m456/extra-1.webp",
       "assets/effects/sm-256-dekorativniy-effekt-256-sadoro-m456/extra-2.webp",
       "assets/effects/sm-256-dekorativniy-effekt-256-sadoro-m456/extra-3.webp"
+    ],
+    "swatches": [
+      "cadoro"
     ]
   }
 ];
@@ -3595,4 +2745,1426 @@ const briz = {
       "priceNote": "элемент с окраской по RAL"
     }
   ]
+};
+
+const swatchSets = {
+  "cadoro": {
+    "title": "Cadoro",
+    "items": [
+      {
+        "code": "Base",
+        "item": "0019",
+        "label": "Base 0019",
+        "src": "assets/swatches/cadoro/001-base-0019.webp"
+      },
+      {
+        "code": "Base",
+        "item": "0070",
+        "label": "Base 0070",
+        "src": "assets/swatches/cadoro/002-base-0070.webp"
+      },
+      {
+        "code": "Base",
+        "item": "0170",
+        "label": "Base 0170",
+        "src": "assets/swatches/cadoro/003-base-0170.webp"
+      },
+      {
+        "code": "Base",
+        "item": "0180",
+        "label": "Base 0180",
+        "src": "assets/swatches/cadoro/004-base-0180.webp"
+      },
+      {
+        "code": "Base",
+        "item": "0190",
+        "label": "Base 0190",
+        "src": "assets/swatches/cadoro/005-base-0190.webp"
+      },
+      {
+        "code": "Base",
+        "item": "0195",
+        "label": "Base 0195",
+        "src": "assets/swatches/cadoro/006-base-0195.webp"
+      },
+      {
+        "code": "M401",
+        "item": "M401",
+        "label": "M401",
+        "src": "assets/swatches/cadoro/007-m401-m401.webp"
+      },
+      {
+        "code": "M402",
+        "item": "M402",
+        "label": "M402",
+        "src": "assets/swatches/cadoro/008-m402-m402.webp"
+      },
+      {
+        "code": "M403",
+        "item": "M403",
+        "label": "M403",
+        "src": "assets/swatches/cadoro/009-m403-m403.webp"
+      },
+      {
+        "code": "M404",
+        "item": "M404",
+        "label": "M404",
+        "src": "assets/swatches/cadoro/010-m404-m404.webp"
+      },
+      {
+        "code": "M405",
+        "item": "M405",
+        "label": "M405",
+        "src": "assets/swatches/cadoro/011-m405-m405.webp"
+      },
+      {
+        "code": "M406",
+        "item": "M406",
+        "label": "M406",
+        "src": "assets/swatches/cadoro/012-m406-m406.webp"
+      },
+      {
+        "code": "M407",
+        "item": "M407",
+        "label": "M407",
+        "src": "assets/swatches/cadoro/013-m407-m407.webp"
+      },
+      {
+        "code": "M408",
+        "item": "M408",
+        "label": "M408",
+        "src": "assets/swatches/cadoro/014-m408-m408.webp"
+      },
+      {
+        "code": "M409",
+        "item": "M409",
+        "label": "M409",
+        "src": "assets/swatches/cadoro/015-m409-m409.webp"
+      },
+      {
+        "code": "M410",
+        "item": "M410",
+        "label": "M410",
+        "src": "assets/swatches/cadoro/016-m410-m410.webp"
+      },
+      {
+        "code": "M411",
+        "item": "M411",
+        "label": "M411",
+        "src": "assets/swatches/cadoro/017-m411-m411.webp"
+      },
+      {
+        "code": "M412",
+        "item": "M412",
+        "label": "M412",
+        "src": "assets/swatches/cadoro/018-m412-m412.webp"
+      },
+      {
+        "code": "M413",
+        "item": "M413",
+        "label": "M413",
+        "src": "assets/swatches/cadoro/019-m413-m413.webp"
+      },
+      {
+        "code": "M414",
+        "item": "M414",
+        "label": "M414",
+        "src": "assets/swatches/cadoro/020-m414-m414.webp"
+      },
+      {
+        "code": "M415",
+        "item": "M415",
+        "label": "M415",
+        "src": "assets/swatches/cadoro/021-m415-m415.webp"
+      },
+      {
+        "code": "M416",
+        "item": "M416",
+        "label": "M416",
+        "src": "assets/swatches/cadoro/022-m416-m416.webp"
+      },
+      {
+        "code": "M417",
+        "item": "M417",
+        "label": "M417",
+        "src": "assets/swatches/cadoro/023-m417-m417.webp"
+      },
+      {
+        "code": "M418",
+        "item": "M418",
+        "label": "M418",
+        "src": "assets/swatches/cadoro/024-m418-m418.webp"
+      },
+      {
+        "code": "M419",
+        "item": "M419",
+        "label": "M419",
+        "src": "assets/swatches/cadoro/025-m419-m419.webp"
+      },
+      {
+        "code": "M420",
+        "item": "M420",
+        "label": "M420",
+        "src": "assets/swatches/cadoro/026-m420-m420.webp"
+      },
+      {
+        "code": "M421",
+        "item": "M421",
+        "label": "M421",
+        "src": "assets/swatches/cadoro/027-m421-m421.webp"
+      },
+      {
+        "code": "M422",
+        "item": "M422",
+        "label": "M422",
+        "src": "assets/swatches/cadoro/028-m422-m422.webp"
+      },
+      {
+        "code": "M423",
+        "item": "M423",
+        "label": "M423",
+        "src": "assets/swatches/cadoro/029-m423-m423.webp"
+      },
+      {
+        "code": "M424",
+        "item": "M424",
+        "label": "M424",
+        "src": "assets/swatches/cadoro/030-m424-m424.webp"
+      },
+      {
+        "code": "M425",
+        "item": "M425",
+        "label": "M425",
+        "src": "assets/swatches/cadoro/031-m425-m425.webp"
+      },
+      {
+        "code": "M426",
+        "item": "M426",
+        "label": "M426",
+        "src": "assets/swatches/cadoro/032-m426-m426.webp"
+      },
+      {
+        "code": "M427",
+        "item": "M427",
+        "label": "M427",
+        "src": "assets/swatches/cadoro/033-m427-m427.webp"
+      },
+      {
+        "code": "M429",
+        "item": "M429",
+        "label": "M429",
+        "src": "assets/swatches/cadoro/034-m429-m429.webp"
+      },
+      {
+        "code": "M430",
+        "item": "M430",
+        "label": "M430",
+        "src": "assets/swatches/cadoro/035-m430-m430.webp"
+      },
+      {
+        "code": "M431",
+        "item": "M431",
+        "label": "M431",
+        "src": "assets/swatches/cadoro/036-m431-m431.webp"
+      },
+      {
+        "code": "M432",
+        "item": "M432",
+        "label": "M432",
+        "src": "assets/swatches/cadoro/037-m432-m432.webp"
+      },
+      {
+        "code": "M433",
+        "item": "M433",
+        "label": "M433",
+        "src": "assets/swatches/cadoro/038-m433-m433.webp"
+      },
+      {
+        "code": "M434",
+        "item": "M434",
+        "label": "M434",
+        "src": "assets/swatches/cadoro/039-m434-m434.webp"
+      },
+      {
+        "code": "M435",
+        "item": "M435",
+        "label": "M435",
+        "src": "assets/swatches/cadoro/040-m435-m435.webp"
+      },
+      {
+        "code": "M436",
+        "item": "M436",
+        "label": "M436",
+        "src": "assets/swatches/cadoro/041-m436-m436.webp"
+      },
+      {
+        "code": "M437",
+        "item": "M437",
+        "label": "M437",
+        "src": "assets/swatches/cadoro/042-m437-m437.webp"
+      },
+      {
+        "code": "M438",
+        "item": "M438",
+        "label": "M438",
+        "src": "assets/swatches/cadoro/043-m438-m438.webp"
+      },
+      {
+        "code": "M439",
+        "item": "M439",
+        "label": "M439",
+        "src": "assets/swatches/cadoro/044-m439-m439.webp"
+      },
+      {
+        "code": "M440",
+        "item": "M440",
+        "label": "M440",
+        "src": "assets/swatches/cadoro/045-m440-m440.webp"
+      },
+      {
+        "code": "M441",
+        "item": "M441",
+        "label": "M441",
+        "src": "assets/swatches/cadoro/046-m441-m441.webp"
+      },
+      {
+        "code": "M442",
+        "item": "M442",
+        "label": "M442",
+        "src": "assets/swatches/cadoro/047-m442-m442.webp"
+      },
+      {
+        "code": "M443",
+        "item": "M443",
+        "label": "M443",
+        "src": "assets/swatches/cadoro/048-m443-m443.webp"
+      },
+      {
+        "code": "M444",
+        "item": "M444",
+        "label": "M444",
+        "src": "assets/swatches/cadoro/049-m444-m444.webp"
+      },
+      {
+        "code": "M445",
+        "item": "M445",
+        "label": "M445",
+        "src": "assets/swatches/cadoro/050-m445-m445.webp"
+      },
+      {
+        "code": "M446",
+        "item": "M446",
+        "label": "M446",
+        "src": "assets/swatches/cadoro/051-m446-m446.webp"
+      },
+      {
+        "code": "M447",
+        "item": "M447",
+        "label": "M447",
+        "src": "assets/swatches/cadoro/052-m447-m447.webp"
+      },
+      {
+        "code": "M448",
+        "item": "M448",
+        "label": "M448",
+        "src": "assets/swatches/cadoro/053-m448-m448.webp"
+      },
+      {
+        "code": "M449",
+        "item": "M449",
+        "label": "M449",
+        "src": "assets/swatches/cadoro/054-m449-m449.webp"
+      },
+      {
+        "code": "M450",
+        "item": "M450",
+        "label": "M450",
+        "src": "assets/swatches/cadoro/055-m450-m450.webp"
+      },
+      {
+        "code": "M451",
+        "item": "M451",
+        "label": "M451",
+        "src": "assets/swatches/cadoro/056-m451-m451.webp"
+      },
+      {
+        "code": "M452",
+        "item": "M452",
+        "label": "M452",
+        "src": "assets/swatches/cadoro/057-m452-m452.webp"
+      },
+      {
+        "code": "M453",
+        "item": "M453",
+        "label": "M453",
+        "src": "assets/swatches/cadoro/058-m453-m453.webp"
+      },
+      {
+        "code": "M454",
+        "item": "M454",
+        "label": "M454",
+        "src": "assets/swatches/cadoro/059-m454-m454.webp"
+      },
+      {
+        "code": "M455",
+        "item": "M455",
+        "label": "M455",
+        "src": "assets/swatches/cadoro/060-m455-m455.webp"
+      },
+      {
+        "code": "M456",
+        "item": "M456",
+        "label": "M456",
+        "src": "assets/swatches/cadoro/061-m456-m456.webp"
+      },
+      {
+        "code": "M457",
+        "item": "M457",
+        "label": "M457",
+        "src": "assets/swatches/cadoro/062-m457-m457.webp"
+      },
+      {
+        "code": "M458",
+        "item": "M458",
+        "label": "M458",
+        "src": "assets/swatches/cadoro/063-m458-m458.webp"
+      },
+      {
+        "code": "M459",
+        "item": "M459",
+        "label": "M459",
+        "src": "assets/swatches/cadoro/064-m459-m459.webp"
+      },
+      {
+        "code": "M460",
+        "item": "M460",
+        "label": "M460",
+        "src": "assets/swatches/cadoro/065-m460-m460.webp"
+      },
+      {
+        "code": "M461",
+        "item": "M461",
+        "label": "M461",
+        "src": "assets/swatches/cadoro/066-m461-m461.webp"
+      },
+      {
+        "code": "M462",
+        "item": "M462",
+        "label": "M462",
+        "src": "assets/swatches/cadoro/067-m462-m462.webp"
+      },
+      {
+        "code": "M463",
+        "item": "M463",
+        "label": "M463",
+        "src": "assets/swatches/cadoro/068-m463-m463.webp"
+      },
+      {
+        "code": "M465",
+        "item": "M465",
+        "label": "M465",
+        "src": "assets/swatches/cadoro/069-m465-m465.webp"
+      },
+      {
+        "code": "M466",
+        "item": "M466",
+        "label": "M466",
+        "src": "assets/swatches/cadoro/070-m466-m466.webp"
+      },
+      {
+        "code": "M467",
+        "item": "M467",
+        "label": "M467",
+        "src": "assets/swatches/cadoro/071-m467-m467.webp"
+      },
+      {
+        "code": "M468",
+        "item": "M468",
+        "label": "M468",
+        "src": "assets/swatches/cadoro/072-m468-m468.webp"
+      },
+      {
+        "code": "M469",
+        "item": "M469",
+        "label": "M469",
+        "src": "assets/swatches/cadoro/073-m469-m469.webp"
+      },
+      {
+        "code": "M470",
+        "item": "M470",
+        "label": "M470",
+        "src": "assets/swatches/cadoro/074-m470-m470.webp"
+      },
+      {
+        "code": "M471",
+        "item": "M471",
+        "label": "M471",
+        "src": "assets/swatches/cadoro/075-m471-m471.webp"
+      },
+      {
+        "code": "M473",
+        "item": "M473",
+        "label": "M473",
+        "src": "assets/swatches/cadoro/076-m473-m473.webp"
+      },
+      {
+        "code": "M474",
+        "item": "M474",
+        "label": "M474",
+        "src": "assets/swatches/cadoro/077-m474-m474.webp"
+      },
+      {
+        "code": "M475",
+        "item": "M475",
+        "label": "M475",
+        "src": "assets/swatches/cadoro/078-m475-m475.webp"
+      },
+      {
+        "code": "M476",
+        "item": "M476",
+        "label": "M476",
+        "src": "assets/swatches/cadoro/079-m476-m476.webp"
+      },
+      {
+        "code": "M477",
+        "item": "M477",
+        "label": "M477",
+        "src": "assets/swatches/cadoro/080-m477-m477.webp"
+      },
+      {
+        "code": "M478",
+        "item": "M478",
+        "label": "M478",
+        "src": "assets/swatches/cadoro/081-m478-m478.webp"
+      },
+      {
+        "code": "M479",
+        "item": "M479",
+        "label": "M479",
+        "src": "assets/swatches/cadoro/082-m479-m479.webp"
+      },
+      {
+        "code": "M480",
+        "item": "M480",
+        "label": "M480",
+        "src": "assets/swatches/cadoro/083-m480-m480.webp"
+      },
+      {
+        "code": "M481",
+        "item": "M481",
+        "label": "M481",
+        "src": "assets/swatches/cadoro/084-m481-m481.webp"
+      },
+      {
+        "code": "M482",
+        "item": "M482",
+        "label": "M482",
+        "src": "assets/swatches/cadoro/085-m482-m482.webp"
+      },
+      {
+        "code": "M483",
+        "item": "M483",
+        "label": "M483",
+        "src": "assets/swatches/cadoro/086-m483-m483.webp"
+      },
+      {
+        "code": "M484",
+        "item": "M484",
+        "label": "M484",
+        "src": "assets/swatches/cadoro/087-m484-m484.webp"
+      },
+      {
+        "code": "M485",
+        "item": "M485",
+        "label": "M485",
+        "src": "assets/swatches/cadoro/088-m485-m485.webp"
+      },
+      {
+        "code": "M486",
+        "item": "M486",
+        "label": "M486",
+        "src": "assets/swatches/cadoro/089-m486-m486.webp"
+      },
+      {
+        "code": "M487",
+        "item": "M487",
+        "label": "M487",
+        "src": "assets/swatches/cadoro/090-m487-m487.webp"
+      },
+      {
+        "code": "M488",
+        "item": "M488",
+        "label": "M488",
+        "src": "assets/swatches/cadoro/091-m488-m488.webp"
+      },
+      {
+        "code": "M489",
+        "item": "M489",
+        "label": "M489",
+        "src": "assets/swatches/cadoro/092-m489-m489.webp"
+      },
+      {
+        "code": "M490",
+        "item": "M490",
+        "label": "M490",
+        "src": "assets/swatches/cadoro/093-m490-m490.webp"
+      },
+      {
+        "code": "M491",
+        "item": "M491",
+        "label": "M491",
+        "src": "assets/swatches/cadoro/094-m491-m491.webp"
+      },
+      {
+        "code": "M492",
+        "item": "M492",
+        "label": "M492",
+        "src": "assets/swatches/cadoro/095-m492-m492.webp"
+      }
+    ]
+  },
+  "marcopolo-luxury": {
+    "title": "Marcopolo Luxury",
+    "items": [
+      {
+        "code": "Base",
+        "item": "0070",
+        "label": "Base Argento 0070",
+        "src": "assets/swatches/marcopolo-luxury/001-base-argento-0070.webp"
+      },
+      {
+        "code": "Base",
+        "item": "0019",
+        "label": "Base Bianco 0019",
+        "src": "assets/swatches/marcopolo-luxury/002-base-bianco-0019.webp"
+      },
+      {
+        "code": "Base",
+        "item": "0170",
+        "label": "Base Alluminio 0170",
+        "src": "assets/swatches/marcopolo-luxury/003-base-alluminio-0170.webp"
+      },
+      {
+        "code": "Base",
+        "item": "0190",
+        "label": "Base Oro 0190",
+        "src": "assets/swatches/marcopolo-luxury/004-base-oro-0190.webp"
+      },
+      {
+        "code": "Base",
+        "item": "0195",
+        "label": "Base OroZecchino 0195",
+        "src": "assets/swatches/marcopolo-luxury/005-base-orozecchino-0195.webp"
+      },
+      {
+        "code": "M001",
+        "item": "M001",
+        "label": "M001",
+        "src": "assets/swatches/marcopolo-luxury/006-m001-m001.webp"
+      },
+      {
+        "code": "M002",
+        "item": "M002",
+        "label": "M002",
+        "src": "assets/swatches/marcopolo-luxury/007-m002-m002.webp"
+      },
+      {
+        "code": "M003",
+        "item": "M003",
+        "label": "M003",
+        "src": "assets/swatches/marcopolo-luxury/008-m003-m003.webp"
+      },
+      {
+        "code": "M004",
+        "item": "M004",
+        "label": "M004",
+        "src": "assets/swatches/marcopolo-luxury/009-m004-m004.webp"
+      },
+      {
+        "code": "M005",
+        "item": "M005",
+        "label": "M005",
+        "src": "assets/swatches/marcopolo-luxury/010-m005-m005.webp"
+      },
+      {
+        "code": "M006",
+        "item": "M006",
+        "label": "M006",
+        "src": "assets/swatches/marcopolo-luxury/011-m006-m006.webp"
+      },
+      {
+        "code": "M007",
+        "item": "M007",
+        "label": "M007",
+        "src": "assets/swatches/marcopolo-luxury/012-m007-m007.webp"
+      },
+      {
+        "code": "M008",
+        "item": "M008",
+        "label": "M008",
+        "src": "assets/swatches/marcopolo-luxury/013-m008-m008.webp"
+      },
+      {
+        "code": "M009",
+        "item": "M009",
+        "label": "M009",
+        "src": "assets/swatches/marcopolo-luxury/014-m009-m009.webp"
+      },
+      {
+        "code": "M010",
+        "item": "M010",
+        "label": "M010",
+        "src": "assets/swatches/marcopolo-luxury/015-m010-m010.webp"
+      },
+      {
+        "code": "M011",
+        "item": "M011",
+        "label": "M011",
+        "src": "assets/swatches/marcopolo-luxury/016-m011-m011.webp"
+      },
+      {
+        "code": "M012",
+        "item": "M012",
+        "label": "M012",
+        "src": "assets/swatches/marcopolo-luxury/017-m012-m012.webp"
+      },
+      {
+        "code": "M013",
+        "item": "M013",
+        "label": "M013",
+        "src": "assets/swatches/marcopolo-luxury/018-m013-m013.webp"
+      },
+      {
+        "code": "M014",
+        "item": "M014",
+        "label": "M014",
+        "src": "assets/swatches/marcopolo-luxury/019-m014-m014.webp"
+      },
+      {
+        "code": "M015",
+        "item": "M015",
+        "label": "M015",
+        "src": "assets/swatches/marcopolo-luxury/020-m015-m015.webp"
+      },
+      {
+        "code": "M016",
+        "item": "M016",
+        "label": "M016",
+        "src": "assets/swatches/marcopolo-luxury/021-m016-m016.webp"
+      },
+      {
+        "code": "M017",
+        "item": "M017",
+        "label": "M017",
+        "src": "assets/swatches/marcopolo-luxury/022-m017-m017.webp"
+      },
+      {
+        "code": "M018",
+        "item": "M018",
+        "label": "M018",
+        "src": "assets/swatches/marcopolo-luxury/023-m018-m018.webp"
+      },
+      {
+        "code": "M019",
+        "item": "M019",
+        "label": "M019",
+        "src": "assets/swatches/marcopolo-luxury/024-m019-m019.webp"
+      },
+      {
+        "code": "M020",
+        "item": "M020",
+        "label": "M020",
+        "src": "assets/swatches/marcopolo-luxury/025-m020-m020.webp"
+      },
+      {
+        "code": "M021",
+        "item": "M021",
+        "label": "M021",
+        "src": "assets/swatches/marcopolo-luxury/026-m021-m021.webp"
+      },
+      {
+        "code": "M022",
+        "item": "M022",
+        "label": "M022",
+        "src": "assets/swatches/marcopolo-luxury/027-m022-m022.webp"
+      },
+      {
+        "code": "M023",
+        "item": "M023",
+        "label": "M023",
+        "src": "assets/swatches/marcopolo-luxury/028-m023-m023.webp"
+      },
+      {
+        "code": "M024",
+        "item": "M024",
+        "label": "M024",
+        "src": "assets/swatches/marcopolo-luxury/029-m024-m024.webp"
+      },
+      {
+        "code": "M025",
+        "item": "M025",
+        "label": "M025",
+        "src": "assets/swatches/marcopolo-luxury/030-m025-m025.webp"
+      },
+      {
+        "code": "M026",
+        "item": "M026",
+        "label": "M026",
+        "src": "assets/swatches/marcopolo-luxury/031-m026-m026.webp"
+      },
+      {
+        "code": "M027",
+        "item": "M027",
+        "label": "M027",
+        "src": "assets/swatches/marcopolo-luxury/032-m027-m027.webp"
+      },
+      {
+        "code": "M028",
+        "item": "M028",
+        "label": "M028",
+        "src": "assets/swatches/marcopolo-luxury/033-m028-m028.webp"
+      },
+      {
+        "code": "M029",
+        "item": "M029",
+        "label": "M029",
+        "src": "assets/swatches/marcopolo-luxury/034-m029-m029.webp"
+      },
+      {
+        "code": "M030",
+        "item": "M030",
+        "label": "M030",
+        "src": "assets/swatches/marcopolo-luxury/035-m030-m030.webp"
+      },
+      {
+        "code": "M031",
+        "item": "M031",
+        "label": "M031",
+        "src": "assets/swatches/marcopolo-luxury/036-m031-m031.webp"
+      },
+      {
+        "code": "M032",
+        "item": "M032",
+        "label": "M032",
+        "src": "assets/swatches/marcopolo-luxury/037-m032-m032.webp"
+      },
+      {
+        "code": "M033",
+        "item": "M033",
+        "label": "M033",
+        "src": "assets/swatches/marcopolo-luxury/038-m033-m033.webp"
+      },
+      {
+        "code": "M034",
+        "item": "M034",
+        "label": "M034",
+        "src": "assets/swatches/marcopolo-luxury/039-m034-m034.webp"
+      },
+      {
+        "code": "M035",
+        "item": "M035",
+        "label": "M035",
+        "src": "assets/swatches/marcopolo-luxury/040-m035-m035.webp"
+      },
+      {
+        "code": "M036",
+        "item": "M036",
+        "label": "M036",
+        "src": "assets/swatches/marcopolo-luxury/041-m036-m036.webp"
+      },
+      {
+        "code": "M037",
+        "item": "M037",
+        "label": "M037",
+        "src": "assets/swatches/marcopolo-luxury/042-m037-m037.webp"
+      },
+      {
+        "code": "M038",
+        "item": "M038",
+        "label": "M038",
+        "src": "assets/swatches/marcopolo-luxury/043-m038-m038.webp"
+      },
+      {
+        "code": "M039",
+        "item": "M039",
+        "label": "M039",
+        "src": "assets/swatches/marcopolo-luxury/044-m039-m039.webp"
+      },
+      {
+        "code": "M040",
+        "item": "M040",
+        "label": "M040",
+        "src": "assets/swatches/marcopolo-luxury/045-m040-m040.webp"
+      },
+      {
+        "code": "M041",
+        "item": "M041",
+        "label": "M041",
+        "src": "assets/swatches/marcopolo-luxury/046-m041-m041.webp"
+      },
+      {
+        "code": "M042",
+        "item": "M042",
+        "label": "M042",
+        "src": "assets/swatches/marcopolo-luxury/047-m042-m042.webp"
+      },
+      {
+        "code": "M043",
+        "item": "M043",
+        "label": "M043",
+        "src": "assets/swatches/marcopolo-luxury/048-m043-m043.webp"
+      },
+      {
+        "code": "M044",
+        "item": "M044",
+        "label": "M044",
+        "src": "assets/swatches/marcopolo-luxury/049-m044-m044.webp"
+      },
+      {
+        "code": "M045",
+        "item": "M045",
+        "label": "M045",
+        "src": "assets/swatches/marcopolo-luxury/050-m045-m045.webp"
+      },
+      {
+        "code": "M046",
+        "item": "M046",
+        "label": "M046",
+        "src": "assets/swatches/marcopolo-luxury/051-m046-m046.webp"
+      },
+      {
+        "code": "M047",
+        "item": "M047",
+        "label": "M047",
+        "src": "assets/swatches/marcopolo-luxury/052-m047-m047.webp"
+      },
+      {
+        "code": "M048",
+        "item": "M048",
+        "label": "M048",
+        "src": "assets/swatches/marcopolo-luxury/053-m048-m048.webp"
+      },
+      {
+        "code": "M049",
+        "item": "M049",
+        "label": "M049",
+        "src": "assets/swatches/marcopolo-luxury/054-m049-m049.webp"
+      },
+      {
+        "code": "M050",
+        "item": "M050",
+        "label": "M050",
+        "src": "assets/swatches/marcopolo-luxury/055-m050-m050.webp"
+      },
+      {
+        "code": "M051",
+        "item": "M051",
+        "label": "M051",
+        "src": "assets/swatches/marcopolo-luxury/056-m051-m051.webp"
+      },
+      {
+        "code": "M052",
+        "item": "M052",
+        "label": "M052",
+        "src": "assets/swatches/marcopolo-luxury/057-m052-m052.webp"
+      },
+      {
+        "code": "M053",
+        "item": "M053",
+        "label": "M053",
+        "src": "assets/swatches/marcopolo-luxury/058-m053-m053.webp"
+      },
+      {
+        "code": "M055",
+        "item": "M055",
+        "label": "M055",
+        "src": "assets/swatches/marcopolo-luxury/059-m055-m055.webp"
+      },
+      {
+        "code": "M056",
+        "item": "M056",
+        "label": "M056",
+        "src": "assets/swatches/marcopolo-luxury/060-m056-m056.webp"
+      },
+      {
+        "code": "M057",
+        "item": "M057",
+        "label": "M057",
+        "src": "assets/swatches/marcopolo-luxury/061-m057-m057.webp"
+      },
+      {
+        "code": "M058",
+        "item": "M058",
+        "label": "M058",
+        "src": "assets/swatches/marcopolo-luxury/062-m058-m058.webp"
+      },
+      {
+        "code": "M059",
+        "item": "M059",
+        "label": "M059",
+        "src": "assets/swatches/marcopolo-luxury/063-m059-m059.webp"
+      },
+      {
+        "code": "M060",
+        "item": "M060",
+        "label": "M060",
+        "src": "assets/swatches/marcopolo-luxury/064-m060-m060.webp"
+      },
+      {
+        "code": "M061",
+        "item": "M061",
+        "label": "M061",
+        "src": "assets/swatches/marcopolo-luxury/065-m061-m061.webp"
+      },
+      {
+        "code": "M062",
+        "item": "M062",
+        "label": "M062",
+        "src": "assets/swatches/marcopolo-luxury/066-m062-m062.webp"
+      },
+      {
+        "code": "M063",
+        "item": "M063",
+        "label": "M063",
+        "src": "assets/swatches/marcopolo-luxury/067-m063-m063.webp"
+      },
+      {
+        "code": "M064",
+        "item": "M064",
+        "label": "M064",
+        "src": "assets/swatches/marcopolo-luxury/068-m064-m064.webp"
+      },
+      {
+        "code": "M065",
+        "item": "M065",
+        "label": "M065",
+        "src": "assets/swatches/marcopolo-luxury/069-m065-m065.webp"
+      },
+      {
+        "code": "M066",
+        "item": "M066",
+        "label": "M066",
+        "src": "assets/swatches/marcopolo-luxury/070-m066-m066.webp"
+      },
+      {
+        "code": "M067",
+        "item": "M067",
+        "label": "M067",
+        "src": "assets/swatches/marcopolo-luxury/071-m067-m067.webp"
+      },
+      {
+        "code": "M068",
+        "item": "M068",
+        "label": "M068",
+        "src": "assets/swatches/marcopolo-luxury/072-m068-m068.webp"
+      },
+      {
+        "code": "M069",
+        "item": "M069",
+        "label": "M069",
+        "src": "assets/swatches/marcopolo-luxury/073-m069-m069.webp"
+      },
+      {
+        "code": "M070",
+        "item": "M070",
+        "label": "M070",
+        "src": "assets/swatches/marcopolo-luxury/074-m070-m070.webp"
+      },
+      {
+        "code": "M071",
+        "item": "M071",
+        "label": "M071",
+        "src": "assets/swatches/marcopolo-luxury/075-m071-m071.webp"
+      },
+      {
+        "code": "M072",
+        "item": "M072",
+        "label": "M072",
+        "src": "assets/swatches/marcopolo-luxury/076-m072-m072.webp"
+      },
+      {
+        "code": "M073",
+        "item": "M073",
+        "label": "M073",
+        "src": "assets/swatches/marcopolo-luxury/077-m073-m073.webp"
+      },
+      {
+        "code": "M074",
+        "item": "M074",
+        "label": "M074",
+        "src": "assets/swatches/marcopolo-luxury/078-m074-m074.webp"
+      },
+      {
+        "code": "M075",
+        "item": "M075",
+        "label": "M075",
+        "src": "assets/swatches/marcopolo-luxury/079-m075-m075.webp"
+      },
+      {
+        "code": "M076",
+        "item": "M076",
+        "label": "M076",
+        "src": "assets/swatches/marcopolo-luxury/080-m076-m076.webp"
+      }
+    ]
+  },
+  "cadoro-velvet": {
+    "title": "Cadoro Velvet",
+    "items": [
+      {
+        "code": "Base",
+        "item": "0019",
+        "label": "Base 0019",
+        "src": "assets/swatches/cadoro-velvet/001-base-0019.webp"
+      },
+      {
+        "code": "Base",
+        "item": "0070",
+        "label": "Base 0070",
+        "src": "assets/swatches/cadoro-velvet/002-base-0070.webp"
+      },
+      {
+        "code": "M601",
+        "item": "M601",
+        "label": "M601",
+        "src": "assets/swatches/cadoro-velvet/003-m601-m601.webp"
+      },
+      {
+        "code": "M602",
+        "item": "M602",
+        "label": "M602",
+        "src": "assets/swatches/cadoro-velvet/004-m602-m602.webp"
+      },
+      {
+        "code": "M603",
+        "item": "M603",
+        "label": "M603",
+        "src": "assets/swatches/cadoro-velvet/005-m603-m603.webp"
+      },
+      {
+        "code": "M604",
+        "item": "M604",
+        "label": "M604",
+        "src": "assets/swatches/cadoro-velvet/006-m604-m604.webp"
+      },
+      {
+        "code": "M605",
+        "item": "M605",
+        "label": "M605",
+        "src": "assets/swatches/cadoro-velvet/007-m605-m605.webp"
+      },
+      {
+        "code": "M606",
+        "item": "M606",
+        "label": "M606",
+        "src": "assets/swatches/cadoro-velvet/008-m606-m606.webp"
+      },
+      {
+        "code": "M607",
+        "item": "M607",
+        "label": "M607",
+        "src": "assets/swatches/cadoro-velvet/009-m607-m607.webp"
+      },
+      {
+        "code": "M608",
+        "item": "M608",
+        "label": "M608",
+        "src": "assets/swatches/cadoro-velvet/010-m608-m608.webp"
+      },
+      {
+        "code": "M609",
+        "item": "M609",
+        "label": "M609",
+        "src": "assets/swatches/cadoro-velvet/011-m609-m609.webp"
+      },
+      {
+        "code": "M610",
+        "item": "M610",
+        "label": "M610",
+        "src": "assets/swatches/cadoro-velvet/012-m610-m610.webp"
+      },
+      {
+        "code": "M611",
+        "item": "M611",
+        "label": "M611",
+        "src": "assets/swatches/cadoro-velvet/013-m611-m611.webp"
+      },
+      {
+        "code": "M612",
+        "item": "M612",
+        "label": "M612",
+        "src": "assets/swatches/cadoro-velvet/014-m612-m612.webp"
+      },
+      {
+        "code": "M613",
+        "item": "M613",
+        "label": "M613",
+        "src": "assets/swatches/cadoro-velvet/015-m613-m613.webp"
+      },
+      {
+        "code": "M614",
+        "item": "M614",
+        "label": "M614",
+        "src": "assets/swatches/cadoro-velvet/016-m614-m614.webp"
+      },
+      {
+        "code": "M615",
+        "item": "M615",
+        "label": "M615",
+        "src": "assets/swatches/cadoro-velvet/017-m615-m615.webp"
+      },
+      {
+        "code": "M616",
+        "item": "M616",
+        "label": "M616",
+        "src": "assets/swatches/cadoro-velvet/018-m616-m616.webp"
+      },
+      {
+        "code": "M617",
+        "item": "M617",
+        "label": "M617",
+        "src": "assets/swatches/cadoro-velvet/019-m617-m617.webp"
+      },
+      {
+        "code": "M618",
+        "item": "M618",
+        "label": "M618",
+        "src": "assets/swatches/cadoro-velvet/020-m618-m618.webp"
+      },
+      {
+        "code": "M619",
+        "item": "M619",
+        "label": "M619",
+        "src": "assets/swatches/cadoro-velvet/021-m619-m619.webp"
+      },
+      {
+        "code": "M620",
+        "item": "M620",
+        "label": "M620",
+        "src": "assets/swatches/cadoro-velvet/022-m620-m620.webp"
+      },
+      {
+        "code": "M621",
+        "item": "M621",
+        "label": "M621",
+        "src": "assets/swatches/cadoro-velvet/023-m621-m621.webp"
+      },
+      {
+        "code": "M622",
+        "item": "M622",
+        "label": "M622",
+        "src": "assets/swatches/cadoro-velvet/024-m622-m622.webp"
+      },
+      {
+        "code": "M623",
+        "item": "M623",
+        "label": "M623",
+        "src": "assets/swatches/cadoro-velvet/025-m623-m623.webp"
+      },
+      {
+        "code": "M624",
+        "item": "M624",
+        "label": "M624",
+        "src": "assets/swatches/cadoro-velvet/026-m624-m624.webp"
+      },
+      {
+        "code": "M625",
+        "item": "M625",
+        "label": "M625",
+        "src": "assets/swatches/cadoro-velvet/027-m625-m625.webp"
+      },
+      {
+        "code": "M626",
+        "item": "M626",
+        "label": "M626",
+        "src": "assets/swatches/cadoro-velvet/028-m626-m626.webp"
+      },
+      {
+        "code": "M627",
+        "item": "M627",
+        "label": "M627",
+        "src": "assets/swatches/cadoro-velvet/029-m627-m627.webp"
+      },
+      {
+        "code": "M628",
+        "item": "M628",
+        "label": "M628",
+        "src": "assets/swatches/cadoro-velvet/030-m628-m628.webp"
+      },
+      {
+        "code": "M629",
+        "item": "M629",
+        "label": "M629",
+        "src": "assets/swatches/cadoro-velvet/031-m629-m629.webp"
+      },
+      {
+        "code": "M630",
+        "item": "M630",
+        "label": "M630",
+        "src": "assets/swatches/cadoro-velvet/032-m630-m630.webp"
+      },
+      {
+        "code": "M631",
+        "item": "M631",
+        "label": "M631",
+        "src": "assets/swatches/cadoro-velvet/033-m631-m631.webp"
+      },
+      {
+        "code": "M632",
+        "item": "M632",
+        "label": "M632",
+        "src": "assets/swatches/cadoro-velvet/034-m632-m632.webp"
+      },
+      {
+        "code": "M633",
+        "item": "M633",
+        "label": "M633",
+        "src": "assets/swatches/cadoro-velvet/035-m633-m633.webp"
+      },
+      {
+        "code": "M634",
+        "item": "M634",
+        "label": "M634",
+        "src": "assets/swatches/cadoro-velvet/036-m634-m634.webp"
+      },
+      {
+        "code": "M635",
+        "item": "M635",
+        "label": "M635",
+        "src": "assets/swatches/cadoro-velvet/037-m635-m635.webp"
+      },
+      {
+        "code": "M636",
+        "item": "M636",
+        "label": "M636",
+        "src": "assets/swatches/cadoro-velvet/038-m636-m636.webp"
+      },
+      {
+        "code": "M637",
+        "item": "M637",
+        "label": "M637",
+        "src": "assets/swatches/cadoro-velvet/039-m637-m637.webp"
+      },
+      {
+        "code": "M638",
+        "item": "M638",
+        "label": "M638",
+        "src": "assets/swatches/cadoro-velvet/040-m638-m638.webp"
+      },
+      {
+        "code": "M639",
+        "item": "M639",
+        "label": "M639",
+        "src": "assets/swatches/cadoro-velvet/041-m639-m639.webp"
+      },
+      {
+        "code": "M640",
+        "item": "M640",
+        "label": "M640",
+        "src": "assets/swatches/cadoro-velvet/042-m640-m640.webp"
+      },
+      {
+        "code": "M641",
+        "item": "M641",
+        "label": "M641",
+        "src": "assets/swatches/cadoro-velvet/043-m641-m641.webp"
+      },
+      {
+        "code": "M642",
+        "item": "M642",
+        "label": "M642",
+        "src": "assets/swatches/cadoro-velvet/044-m642-m642.webp"
+      },
+      {
+        "code": "M643",
+        "item": "M643",
+        "label": "M643",
+        "src": "assets/swatches/cadoro-velvet/045-m643-m643.webp"
+      },
+      {
+        "code": "M644",
+        "item": "M644",
+        "label": "M644",
+        "src": "assets/swatches/cadoro-velvet/046-m644-m644.webp"
+      },
+      {
+        "code": "M645",
+        "item": "M645",
+        "label": "M645",
+        "src": "assets/swatches/cadoro-velvet/047-m645-m645.webp"
+      },
+      {
+        "code": "M646",
+        "item": "M646",
+        "label": "M646",
+        "src": "assets/swatches/cadoro-velvet/048-m646-m646.webp"
+      },
+      {
+        "code": "M647",
+        "item": "M647",
+        "label": "M647",
+        "src": "assets/swatches/cadoro-velvet/049-m647-m647.webp"
+      },
+      {
+        "code": "M648",
+        "item": "M648",
+        "label": "M648",
+        "src": "assets/swatches/cadoro-velvet/050-m648-m648.webp"
+      },
+      {
+        "code": "M649",
+        "item": "M649",
+        "label": "M649",
+        "src": "assets/swatches/cadoro-velvet/051-m649-m649.webp"
+      },
+      {
+        "code": "M650",
+        "item": "M650",
+        "label": "M650",
+        "src": "assets/swatches/cadoro-velvet/052-m650-m650.webp"
+      },
+      {
+        "code": "M651",
+        "item": "M651",
+        "label": "M651",
+        "src": "assets/swatches/cadoro-velvet/053-m651-m651.webp"
+      },
+      {
+        "code": "M652",
+        "item": "M652",
+        "label": "M652",
+        "src": "assets/swatches/cadoro-velvet/054-m652-m652.webp"
+      },
+      {
+        "code": "M653",
+        "item": "M653",
+        "label": "M653",
+        "src": "assets/swatches/cadoro-velvet/055-m653-m653.webp"
+      },
+      {
+        "code": "M654",
+        "item": "M654",
+        "label": "M654",
+        "src": "assets/swatches/cadoro-velvet/056-m654-m654.webp"
+      },
+      {
+        "code": "M655",
+        "item": "M655",
+        "label": "M655",
+        "src": "assets/swatches/cadoro-velvet/057-m655-m655.webp"
+      },
+      {
+        "code": "M658",
+        "item": "M658",
+        "label": "M658",
+        "src": "assets/swatches/cadoro-velvet/058-m658-m658.webp"
+      },
+      {
+        "code": "M659",
+        "item": "M659",
+        "label": "M659",
+        "src": "assets/swatches/cadoro-velvet/059-m659-m659.webp"
+      }
+    ]
+  }
 };
