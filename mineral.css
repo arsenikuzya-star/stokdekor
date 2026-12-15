@@ -197,7 +197,7 @@ body::before { content: none; }
 .branch-maps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 36px); }
 .branch-map__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
 .branch-map__head .text-link { font-size: .82rem; white-space: normal; text-align: right; }
-.branch-map__frame { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--paper-2); aspect-ratio: 16 / 10; min-height: 340px; }
+.branch-map__frame { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--paper-2); aspect-ratio: 16 / 10; min-height: 0; }
 .branch-map__frame iframe { display: block; width: 100%; height: 100%; border: 0; }
 .footer-contacts .footer-branch { display: grid; gap: 5px; }
 .footer-contacts .footer-branch + .footer-branch { margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
@@ -247,7 +247,7 @@ body::before { content: none; }
     background-image: linear-gradient(105deg, #10100ff5 5%, #151412cf 40%, #17161555 84%), linear-gradient(0deg, #171615 0%, transparent 45%), image-set(url(assets/hero-mineral-960.avif) type('image/avif'), url(assets/hero-mineral-960.webp) type('image/webp'));
   }
   .branches-grid, .branch-maps { grid-template-columns: 1fr; }
-  .branch-map__frame { min-height: 280px; }
+  .branch-map__frame { aspect-ratio: 4 / 3; }
   .branch-card.showroom-panel { padding: 20px; }
   .branch-card .h2 { font-size: 2.3rem; }
   .branch-card__tagline { font-size: .86rem; }
@@ -377,4 +377,68 @@ body::before { content: none; }
 .product-card:hover .card__media img { transform: scale(1.05); }
 @media (max-width: 760px) {
   .sanmarco-family__content { padding: 12px 12px 16px; }
+}
+
+/* ---------- Мобильная полировка ---------- */
+@media (max-width: 1050px) {
+  .brand { min-height: 44px; }
+  .text-link { min-height: 44px; }
+  .breadcrumbs { align-items: center; }
+  .breadcrumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (max-width: 680px) {
+  /* Карточки эффектов: компактные строки вместо узких колонок */
+  .grid-3.compact-card-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .compact-card-grid .card:not(.product-card) {
+    display: grid; grid-template-columns: clamp(88px, 27vw, 108px) minmax(0, 1fr); align-items: stretch;
+    border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-2); overflow: hidden;
+  }
+  .compact-card-grid .card:not(.product-card) .card__media {
+    aspect-ratio: auto; height: 100%; min-height: 104px; border-radius: 0; background: var(--paper-3);
+  }
+  .compact-card-grid .card:not(.product-card) .card__media img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  }
+  .compact-card-grid .card:not(.product-card) .card__body { padding: 10px 12px 9px; gap: 3px; justify-content: center; min-width: 0; }
+  .compact-card-grid .card:not(.product-card) .card__kicker {
+    font-size: .78rem; letter-spacing: 0; line-height: 1.25; color: var(--ink-dim);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .compact-card-grid .card:not(.product-card) .card__title {
+    font-size: 1.02rem; line-height: 1.2;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .compact-card-grid .card:not(.product-card) .card__foot { margin-top: 4px; padding-top: 0; border-top: 0; gap: 2px 8px; font-size: .78rem; }
+  .compact-card-grid .card:not(.product-card) .note { font-size: .76rem; }
+
+  /* Товарные карточки: читаемые подписи и цены */
+  .compact-card-grid .card__kicker { font-size: .78rem; letter-spacing: 0; }
+  .compact-card-grid .note { font-size: .76rem; }
+  .compact-card-grid .price { font-size: .88rem; }
+
+  /* Характеристики: подпись и значение в одной строке */
+  .spec-list li { grid-template-columns: minmax(96px, 36%) minmax(0, 1fr); gap: 4px 12px; align-items: baseline; }
+
+  /* Подвал: разделы, контакты и график в две колонки */
+  .footer-grid { gap: 22px 18px; }
+  .footer-col { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+  .footer-col h2 { grid-column: 1 / -1; }
+  .footer-col.footer-contacts { column-gap: 14px; }
+  .footer-contacts .footer-branch { align-content: start; }
+  .footer-contacts .footer-branch + .footer-branch { margin-top: 0; padding-top: 0; border-top: 0; }
+
+  /* Мелкие подписи чуть крупнее */
+  .briz-group__meta span { font-size: .75rem; }
+  .feature-tags span { font-size: .76rem; }
+  .gallery__count { font-size: .78rem; }
+  .swatch-box__label { font-size: .76rem; }
+  .branch-card__service-title { font-size: .76rem; }
+  .branch-features__num { font-size: .74rem; }
+  .collection-stage__topline { font-size: .76rem; }
+  .collection-stage__note { font-size: .72rem; }
+  .brand-facts span { font-size: .8rem; }
+}
+@media (max-width: 560px) {
+  .briz-group__summary .eyebrow { font-size: .68rem; letter-spacing: .02em; }
+  .briz-group__meta strong { font-size: .96rem; }
 }
