@@ -189,6 +189,7 @@ const Motion = (() => {
       dragging = false;
       el.classList.remove('is-dragging');
       suppressClick = true;
+      setTimeout(() => { suppressClick = false; }, 80);
       const velocity = pointerVelocity(history);
       if (opts.onDragEnd) opts.onDragEnd(value, velocity);
       settle(velocity);

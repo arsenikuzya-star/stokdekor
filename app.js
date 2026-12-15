@@ -306,7 +306,10 @@
         <div class="hero__stage collection-stage" data-collection>
           <div class="collection-backdrop collection-backdrop--a" data-collection-backdrop-a aria-hidden="true"></div>
           <div class="collection-backdrop collection-backdrop--b" data-collection-backdrop-b aria-hidden="true"></div>
-          <div class="collection-stage__topline"><span>Коллекция покрытий</span><span>Свет меняет поверхность</span></div>
+          <div class="collection-stage__topline">
+            <span class="collection-stage__label"><i aria-hidden="true"></i>Коллекция покрытий</span>
+            <span class="collection-stage__note">Свет меняет поверхность</span>
+          </div>
           <div class="collection-viewport" data-collection-viewport tabindex="0" role="group" aria-roledescription="коллекция" aria-label="Коллекция фактур. Проведите вверх или вниз или используйте стрелки">
             <div class="collection-track" data-collection-track>
               ${collection.map((e, i) => `<a class="collection-card ${i === 0 ? 'is-active' : ''}" data-collection-card data-index="${i}" data-effect-id="${esc(e.id)}" data-texture="${esc(e.mainLocal)}" data-interior="${esc(e.interiorLocal?.[0] || e.mainLocal)}" href="#/effect/${encodeURIComponent(e.id)}" aria-label="Открыть ${esc(e.title)}">
@@ -316,15 +319,28 @@
             </div>
           </div>
           <div class="collection-caption" aria-live="polite">
-            <div><span class="collection-caption__kicker" data-collection-family>${esc(hero.family)}</span><strong data-collection-title>${esc(hero.title)}</strong></div>
-            <span class="collection-caption__hint">Проведите или используйте стрелки</span>
+            <div class="collection-caption__text">
+              <span class="collection-caption__kicker" data-collection-family>${esc(hero.family)}</span>
+              <strong data-collection-title>${esc(hero.title)}</strong>
+            </div>
+            <div class="collection-caption__side">
+              <span class="collection-caption__count" aria-hidden="true"><span data-collection-index>01</span><i>/</i><span>${String(collection.length).padStart(2, '0')}</span></span>
+              <span class="collection-caption__hint">Проведите или используйте стрелки</span>
+            </div>
+          </div>
+          <div class="collection-rail" data-collection-rail aria-hidden="true">
+            ${collection.map((e, i) => `<span class="${i === 0 ? 'is-active' : ''}" data-collection-tick></span>`).join('')}
           </div>
           <div class="collection-controls" role="group" aria-label="Управление коллекцией">
-            <div class="collection-modes" role="group" aria-label="Режим просмотра">
+            <div class="collection-modes" role="group" aria-label="Режим просмотра" data-mode="texture">
+              <span class="collection-modes__thumb" aria-hidden="true"></span>
               <button type="button" class="collection-mode is-active pressable" data-collection-mode="texture" aria-pressed="true">Фактура</button>
               <button type="button" class="collection-mode pressable" data-collection-mode="interior" aria-pressed="false">В интерьере</button>
             </div>
-            <div class="collection-arrows"><button type="button" class="collection-control pressable" data-collection-prev aria-label="Предыдущая фактура ↑">↑</button><button type="button" class="collection-control pressable" data-collection-next aria-label="Следующая фактура ↓">↓</button></div>
+            <div class="collection-arrows">
+              <button type="button" class="collection-control pressable" data-collection-prev aria-label="Предыдущая фактура"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+              <button type="button" class="collection-control pressable" data-collection-next aria-label="Следующая фактура"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+            </div>
           </div>
         </div>
       </section>
@@ -940,42 +956,68 @@
     const cards = [...(root?.querySelectorAll('[data-collection-card]') || [])];
     const title = root?.querySelector('[data-collection-title]');
     const family = root?.querySelector('[data-collection-family]');
+    const indexEl = root?.querySelector('[data-collection-index]');
+    const caption = root?.querySelector('.collection-caption');
+    const ticks = [...(root?.querySelectorAll('[data-collection-tick]') || [])];
     const backdropA = root?.querySelector('[data-collection-backdrop-a]');
     const backdropB = root?.querySelector('[data-collection-backdrop-b]');
+    const modesGroup = root?.querySelector('.collection-modes');
     const modeButtons = [...(root?.querySelectorAll('[data-collection-mode]') || [])];
     if (!root || !viewport || !track || cards.length < 2) return;
+    const count = cards.length;
+    const reduced = Motion.prefersReduced();
     let orbitPosition = 0;
-    let activeIndex = 0;
+    let activeIndex = -1;
     let mode = 'texture';
     let backdropFront = true;
-    const count = cards.length;
-    const step = () => Math.max(1, viewport.clientHeight * 0.34);
-    const updateBackdrop = (card, immediate = false) => {
+    let stepSize = 1;
+    let captionTimer = 0;
+
+    const buildSnaps = () => {
+      stepSize = Math.max(1, viewport.clientHeight * 0.34);
+      const snaps = [];
+      for (let i = -80; i <= 80; i++) snaps.push(i * stepSize);
+      return snaps;
+    };
+
+    const updateBackdrop = (card) => {
       const src = mode === 'interior' ? card.dataset.interior : card.dataset.texture;
       if (!src || !backdropA || !backdropB) return;
       const front = backdropFront ? backdropA : backdropB;
       const back = backdropFront ? backdropB : backdropA;
       back.style.backgroundImage = backdropUrl(src);
       back.classList.add('is-visible');
-      if (immediate) front.classList.remove('is-visible');
-      else front.classList.remove('is-visible');
+      front.classList.remove('is-visible');
       backdropFront = !backdropFront;
     };
+
     const updateCaption = (index) => {
       const target = cards[index];
       const effect = target ? effectById(target.dataset.effectId) : null;
+      if (caption && !reduced) {
+        caption.classList.add('is-swapping');
+        clearTimeout(captionTimer);
+        captionTimer = setTimeout(() => caption.classList.remove('is-swapping'), 170);
+      }
       if (title) title.textContent = effect?.title || '';
       if (family) family.textContent = effect?.family || '';
-      updateBackdrop(target, index === 0 && !backdropA.style.backgroundImage);
+      if (indexEl) indexEl.textContent = String(index + 1).padStart(2, '0');
+      ticks.forEach((tick, i) => tick.classList.toggle('is-active', i === index));
+      updateBackdrop(target);
     };
+
     const update = (value) => {
-      orbitPosition = -value / step();
-      const radiusX = Math.min(viewport.clientWidth * .24, 145);
-      const radiusY = viewport.clientHeight * (viewport.clientWidth < 680 ? .37 : .43);
-      const radiusZ = Math.min(viewport.clientWidth * .3, 190);
+      orbitPosition = -value / stepSize;
+      const radiusX = Math.min(viewport.clientWidth * 0.2, 130);
+      const radiusY = viewport.clientHeight * (viewport.clientWidth < 520 ? 0.33 : 0.4);
+      const radiusZ = Math.min(viewport.clientWidth * 0.26, 170);
       let nearest = 0;
       let nearestDistance = Infinity;
-      cards.forEach((card) => card.classList.remove('is-active'));
+      for (let i = 0; i < count; i++) {
+        const angle = ((i - orbitPosition) / count) * Math.PI * 2;
+        const distance = Math.abs(Math.atan2(Math.sin(angle), Math.cos(angle)));
+        if (distance < nearestDistance) { nearestDistance = distance; nearest = i; }
+      }
       cards.forEach((card, i) => {
         const angle = ((i - orbitPosition) / count) * Math.PI * 2;
         const front = Math.cos(angle);
@@ -983,32 +1025,35 @@
         const y = Math.sin(angle) * radiusY;
         const z = front * radiusZ;
         const depth = (front + 1) / 2;
-        const scale = .58 + depth * .42;
-        const distance = Math.abs(Math.atan2(Math.sin(angle), Math.cos(angle)));
-        if (distance < nearestDistance) { nearestDistance = distance; nearest = i; }
-        card.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateX(0deg) rotateY(0deg) rotateZ(${Math.sin(angle) * -2}deg) scale(${scale})`;
-        card.style.opacity = String(.12 + depth * .88);
+        const scale = 0.55 + Math.pow(depth, 2.2) * 0.45;
+        card.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, ${z.toFixed(2)}px) rotateZ(${(Math.sin(angle) * -1.2).toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+        card.style.opacity = String((0.08 + depth * 0.92).toFixed(3));
         card.style.zIndex = String(Math.round(100 + z));
-        card.style.filter = `saturate(${.58 + depth * .42}) blur(${Math.max(0, (1 - depth) * 1.5)}px)`;
+        card.style.filter = `saturate(${(0.5 + depth * 0.5).toFixed(3)}) brightness(${(0.68 + depth * 0.32).toFixed(3)}) blur(${Math.max(0, (1 - depth) * 1.6).toFixed(2)}px)`;
+        card.classList.toggle('is-active', i === nearest);
       });
-      cards[nearest]?.classList.add('is-active');
-      if (nearest !== activeIndex || !backdropA.style.backgroundImage) {
+      if (nearest !== activeIndex) {
         activeIndex = nearest;
         updateCaption(activeIndex);
       }
     };
+
+    const snaps = buildSnaps();
     const drag = Motion.createDrag(viewport, {
       axis: 'y', dimension: viewport.clientHeight, value: 0, min: -Infinity, max: Infinity,
-      snaps: [], onChange: update, momentumDamping: .86, response: .4
+      snaps, onChange: update, momentumDamping: 0.86, response: 0.42
     });
+
     const go = (direction) => {
-      const target = -(orbitPosition + direction) * step();
-      drag.animateTo(target, direction > 0 ? -120 : 120);
+      const target = -(Math.round(orbitPosition) + direction) * stepSize;
+      drag.animateTo(target, direction > 0 ? -280 : 280);
     };
     root.querySelector('[data-collection-prev]')?.addEventListener('click', () => go(-1));
     root.querySelector('[data-collection-next]')?.addEventListener('click', () => go(1));
+
     modeButtons.forEach((button) => button.addEventListener('click', () => {
       mode = button.dataset.collectionMode || 'texture';
+      if (modesGroup) modesGroup.dataset.mode = mode;
       modeButtons.forEach((item) => {
         const active = item === button;
         item.classList.toggle('is-active', active);
@@ -1016,37 +1061,47 @@
       });
       cards.forEach((card) => {
         const img = card.querySelector('img');
-        if (img) {
-          img.classList.add('is-changing');
-          setResponsiveSrc(img, mode === 'interior' ? card.dataset.interior : card.dataset.texture);
-          img.addEventListener('load', () => img.classList.remove('is-changing'), { once: true });
-        }
+        if (!img) return;
+        img.classList.add('is-changing');
+        setResponsiveSrc(img, mode === 'interior' ? card.dataset.interior : card.dataset.texture);
+        const clear = () => img.classList.remove('is-changing');
+        img.addEventListener('load', clear, { once: true });
+        setTimeout(clear, 700);
       });
       root.classList.add('is-mode-switching');
       requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('is-mode-switching')));
       updateCaption(activeIndex);
     }));
+
     viewport.addEventListener('keydown', (event) => {
       if (event.key === 'ArrowDown' || event.key === 'ArrowRight') { event.preventDefault(); go(1); }
       if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') { event.preventDefault(); go(-1); }
     });
-    window.addEventListener('resize', () => drag.setBounds({ min: -Infinity, max: Infinity, snaps: [] }));
+
+    window.addEventListener('resize', () => {
+      const snapped = Math.round(orbitPosition);
+      const nextSnaps = buildSnaps();
+      drag.setBounds({ min: -Infinity, max: Infinity, snaps: nextSnaps });
+      drag.setValue(-snapped * stepSize);
+    });
+
     viewport.addEventListener('pointermove', (event) => {
-      if (event.pointerType === 'touch') return;
+      if (event.pointerType === 'touch' || viewport.classList.contains('is-dragging')) return;
       const rect = viewport.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - .5;
-      const y = (event.clientY - rect.top) / rect.height - .5;
-      track.style.setProperty('--orbit-tilt-x', `${-y * 5}deg`);
-      track.style.setProperty('--orbit-tilt-y', `${x * 7}deg`);
-      root.style.setProperty('--light-x', `${50 + x * 28}%`);
-      root.style.setProperty('--light-y', `${36 + y * 24}%`);
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      track.style.setProperty('--orbit-tilt-x', `${(-y * 4).toFixed(2)}deg`);
+      track.style.setProperty('--orbit-tilt-y', `${(x * 6).toFixed(2)}deg`);
+      root.style.setProperty('--light-x', `${(50 + x * 26).toFixed(1)}%`);
+      root.style.setProperty('--light-y', `${(32 + y * 18).toFixed(1)}%`);
     });
     viewport.addEventListener('pointerleave', () => {
       track.style.setProperty('--orbit-tilt-x', '0deg');
       track.style.setProperty('--orbit-tilt-y', '0deg');
       root.style.setProperty('--light-x', '50%');
-      root.style.setProperty('--light-y', '34%');
+      root.style.setProperty('--light-y', '32%');
     });
+
     update(0);
   }
 
