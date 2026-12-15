@@ -2703,8 +2703,8 @@ const briz = {
         "assets/briz/microcement/photo-2.webp",
         "assets/briz/microcement/photo-3.webp"
       ],
-      "unit": "комплект",
-      "priceNote": "комплект состава, уточняем при заказе"
+      "unit": "м²",
+      "priceNote": "материал, стоимость уточняйте при заказе"
     },
     {
       "slug": "3d-beton",
@@ -2722,7 +2722,7 @@ const briz = {
       "bullets": [
         "Две серии рельефа",
         "Окраска по RAL",
-        "Цена от 650 ₽"
+        "Цена от 650 ₽ / м²"
       ],
       "steps": [
         {
@@ -2741,8 +2741,8 @@ const briz = {
       "gallery": [
         "assets/briz/3d-beton/photo-1.webp"
       ],
-      "unit": "элемент",
-      "priceNote": "элемент с окраской по RAL"
+      "unit": "м²",
+      "priceNote": "с окраской по RAL, стоимость уточняйте при заказе"
     }
   ]
 };

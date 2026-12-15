@@ -28,6 +28,66 @@
     .trim();
   const productImage = (p) => `assets/products/${p.slug}.webp`;
 
+  /* Адаптивные изображения: AVIF + WebP из images.js */
+  const variantMeta = (src) => (typeof imageVariants !== 'undefined' && imageVariants[src]) || null;
+  const variantSrc = (src, w, ext, origW) => (ext === 'webp' && w === origW ? src : src.replace(/\.webp$/i, `-${w}.${ext}`));
+  const srcSetFor = (src, ext) => {
+    const meta = variantMeta(src);
+    if (!meta) return '';
+    return meta.widths.map((w) => `${variantSrc(src, w, ext, meta.w)} ${w}w`).join(', ');
+  };
+  const SIZES = {
+    detail: '(max-width: 1050px) 92vw, 560px',
+    brizDetail: '(max-width: 900px) 92vw, 520px',
+    thumb: '74px',
+    card3: '(max-width: 680px) 46vw, (max-width: 1050px) 31vw, 400px',
+    card4: '(max-width: 1050px) 46vw, 300px',
+    collection: '(max-width: 760px) 62vw, (max-width: 1050px) 36vw, 30vw',
+    brizTeaser: '(max-width: 760px) 46vw, 400px',
+    brizCover: '(max-width: 560px) 45vw, 112px',
+    sheet: '(max-width: 760px) 92vw, 640px',
+    swatch: '(max-width: 760px) 92vw, 420px',
+    swatchThumb: '64px'
+  };
+  function responsiveImg(src, alt, { sizes = '100vw', loading = 'lazy', decoding = 'async', fetchpriority = '', className = '' } = {}) {
+    const meta = variantMeta(src);
+    const attrs = [
+      `alt="${esc(alt)}"`,
+      `decoding="${decoding}"`,
+      loading ? `loading="${loading}"` : '',
+      fetchpriority ? `fetchpriority="${fetchpriority}"` : '',
+      className ? `class="${className}"` : '',
+      'draggable="false"'
+    ].filter(Boolean).join(' ');
+    if (!meta) return `<img src="${esc(src)}" ${attrs}>`;
+    return `<picture><source type="image/avif" srcset="${srcSetFor(src, 'avif')}" sizes="${sizes}"><img src="${esc(src)}" srcset="${srcSetFor(src, 'webp')}" sizes="${sizes}" ${attrs}></picture>`;
+  }
+  function setResponsiveSrc(img, src) {
+    if (!img) return;
+    const meta = variantMeta(src);
+    const pic = img.closest('picture');
+    const source = pic ? pic.querySelector('source') : null;
+    if (meta) {
+      if (source) {
+        source.srcset = srcSetFor(src, 'avif');
+        if (img.sizes) source.sizes = img.sizes;
+      }
+      img.srcset = srcSetFor(src, 'webp');
+      img.src = src;
+    } else {
+      if (source) source.remove();
+      img.removeAttribute('srcset');
+      img.src = src;
+    }
+  }
+  const backdropUrl = (src) => {
+    const meta = variantMeta(src);
+    if (!meta) return `url("${src}")`;
+    const avail = meta.widths.filter((w) => w <= 640);
+    const w = avail.length ? avail[avail.length - 1] : meta.widths[0];
+    return `url("${variantSrc(src, w, 'webp', meta.w)}")`;
+  };
+
   const branches = [
     {
       id: 'moscow',
@@ -35,7 +95,7 @@
       address: 'Москва, ул. Нижняя Сыромятническая, 10, стр. 9',
       addressExtra: 'Центр дизайна Artplay, помещения 321 и 344',
       hours: 'Пн–сб, 10:00–18:00',
-      phones: ['+7 953 130-77-74', '+7 495 109-29-77', '+7 925 289-55-83'],
+      phones: ['+7 495 109-29-77', '+7 925 289-55-83'],
       mapLink: 'https://yandex.ru/maps/org/stokdekor/123768342778/',
       mapEmbed: 'https://www.openstreetmap.org/export/embed.html?bbox=37.663277%2C55.750403%2C37.673277%2C55.755403&layer=mapnik&marker=55.752903%2C37.668277',
       mapOpen: 'https://www.openstreetmap.org/?mlat=55.752903&mlon=37.668277#map=17/55.752903/37.668277',
@@ -47,7 +107,7 @@
       address: 'Киров, ул. Ленина, 190',
       addressExtra: '',
       hours: 'Пн–пт, 10:00–17:00',
-      phones: ['+7 953 130-77-74', '+7 912 826-88-21', '+7 922 918-24-02'],
+      phones: ['+7 953 130-77-74', '+7 912 826-88-21'],
       mapLink: 'https://yandex.ru/maps/?text=Киров%2C%20улица%20Ленина%2C%20190&z=17',
       mapEmbed: 'https://www.openstreetmap.org/export/embed.html?bbox=49.680656%2C58.569220%2C49.690656%2C58.574220&layer=mapnik&marker=58.571720%2C49.685656',
       mapOpen: 'https://www.openstreetmap.org/?mlat=58.571720&mlon=49.685656#map=17/58.571720/49.685656',
@@ -58,17 +118,17 @@
   const callButton = (label = 'Позвонить', extra = 'button--accent') =>
     `<button class="button pressable ${extra}" type="button" data-call>${label}</button>`;
 
-  const galleryHTML = (images, alt, { eager = false } = {}) => {
+  const galleryHTML = (images, alt, { eager = false, sizes = SIZES.detail } = {}) => {
     const pics = (images || []).filter(Boolean);
     if (!pics.length) return `<div class="detail-visual detail-visual--empty" role="img" aria-label="${esc(alt)}: фото готовится"></div>`;
     if (pics.length === 1) {
-      return `<div class="detail-visual"><img src="${pics[0]}" alt="${esc(alt)}" decoding="async" loading="${eager ? 'eager' : 'lazy'}"></div>`;
+      return `<div class="detail-visual">${responsiveImg(pics[0], alt, { sizes, loading: eager ? 'eager' : 'lazy', fetchpriority: eager ? 'high' : '' })}</div>`;
     }
     return `
       <div class="gallery" data-gallery tabindex="0" role="group" aria-roledescription="галерея" aria-label="${esc(alt)}: ${pics.length} фото">
         <div class="gallery__viewport" data-gallery-viewport>
           <div class="gallery__track" data-gallery-track>
-            ${pics.map((src, i) => `<figure class="gallery__slide" aria-hidden="${i === 0 ? 'false' : 'true'}"><img src="${src}" alt="${esc(alt)} — фото ${i + 1}" draggable="false" decoding="async" loading="${eager && i === 0 ? 'eager' : 'lazy'}"></figure>`).join('')}
+            ${pics.map((src, i) => `<figure class="gallery__slide" aria-hidden="${i === 0 ? 'false' : 'true'}">${responsiveImg(src, `${alt} — фото ${i + 1}`, { sizes, loading: eager && i === 0 ? 'eager' : 'lazy', fetchpriority: eager && i === 0 ? 'high' : '' })}</figure>`).join('')}
           </div>
           <button class="gallery__arrow gallery__arrow--prev pressable" type="button" data-gallery-prev aria-label="Предыдущее фото">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
@@ -79,7 +139,7 @@
           <span class="gallery__count" data-gallery-count aria-live="polite">1 / ${pics.length}</span>
         </div>
         <div class="gallery__thumbs" data-gallery-thumbs>
-          ${pics.map((src, i) => `<button class="gallery__thumb pressable${i === 0 ? ' is-active' : ''}" type="button" data-goto="${i}" aria-label="Фото ${i + 1}" aria-current="${i === 0 ? 'true' : 'false'}"><img src="${src}" alt="" loading="lazy" decoding="async" draggable="false"></button>`).join('')}
+          ${pics.map((src, i) => `<button class="gallery__thumb pressable${i === 0 ? ' is-active' : ''}" type="button" data-goto="${i}" aria-label="Фото ${i + 1}" aria-current="${i === 0 ? 'true' : 'false'}">${responsiveImg(src, `${alt} — фото ${i + 1}`, { sizes: SIZES.thumb })}</button>`).join('')}
         </div>
       </div>`;
   };
@@ -102,8 +162,8 @@
         </div>
         ${sets.length > 1 ? `<div class="swatch-tabs" role="tablist" aria-label="Материалы">${sets.map((s, i) => `<button class="swatch-tab pressable${i === 0 ? ' is-active' : ''}" type="button" role="tab" aria-selected="${i === 0 ? 'true' : 'false'}" data-swatch-set="${i}">${esc(s.title || s.key)}</button>`).join('')}</div>` : ''}
         <div class="swatch-box__stage">
-          <div class="swatch-box__preview" data-swatch-preview tabindex="0" role="group" aria-label="Выкрасы: ${first.items.length} вариантов. Листайте стрелками или свайпом">
-            <img data-swatch-img src="${esc(item.src)}" alt="${esc(first.title || label)} — ${esc(item.label || item.code)}" draggable="false" decoding="async">
+          <div class="swatch-box__preview" data-swatch-preview tabindex="0" role="group" aria-label="Выкрасы: ${first.items.length} ${plural(first.items.length, 'вариант', 'варианта', 'вариантов')}. Листайте стрелками или свайпом">
+            ${responsiveImg(item.src, `${first.title || label} — ${item.label || item.code}`, { sizes: SIZES.swatch, loading: 'eager' }).replace('<img ', '<img data-swatch-img ')}
             <span class="swatch-box__label" data-swatch-label aria-live="polite">${esc(item.label || item.code)}</span>
           </div>
           <button class="gallery__arrow gallery__arrow--prev pressable" type="button" data-swatch-prev aria-label="Предыдущий выкрас">
@@ -114,7 +174,7 @@
           </button>
         </div>
         <div class="swatch-box__thumbs" data-swatch-thumbs>
-          ${first.items.map((it, i) => `<button class="swatch-thumb pressable${i === 0 ? ' is-active' : ''}" type="button" data-swatch-index="${i}" aria-label="${esc(it.label || it.code)}" aria-current="${i === 0 ? 'true' : 'false'}"><img src="${esc(it.src)}" alt="" loading="lazy" decoding="async" draggable="false"></button>`).join('')}
+          ${first.items.map((it, i) => `<button class="swatch-thumb pressable${i === 0 ? ' is-active' : ''}" type="button" data-swatch-index="${i}" aria-label="${esc(it.label || it.code)}" aria-current="${i === 0 ? 'true' : 'false'}">${responsiveImg(it.src, it.label || it.code, { sizes: SIZES.swatchThumb })}</button>`).join('')}
         </div>
         <p class="swatch-box__hint">Кликните по выкрасу или листайте стрелками</p>
       </div>`;
@@ -151,7 +211,7 @@
 
   const productCard = (p, level = 3, compact = false) => `
     <article class="card product-card reveal">
-      <div class="card__media"><img src="${productImage(p)}" alt="${esc(p.name)}" loading="lazy" decoding="async"></div>
+      <div class="card__media">${responsiveImg(productImage(p), p.name, { sizes: SIZES.card4 })}</div>
       <div class="card__body">
         <span class="card__kicker">${esc(p.category)} · San Marco</span>
         <h${level} class="card__title"><a href="#/product/${encodeURIComponent(p.slug)}">${esc(p.name)}</a></h${level}>
@@ -159,20 +219,20 @@
         <div class="feature-tags">${p.features.slice(0, 3).map((f) => `<span>${esc(cut(f, 34))}</span>`).join('')}</div>`}
         <div class="card__foot">
           <span class="price">от ${rub(p.priceFrom)}</span>
-          <button class="text-link pressable" type="button" data-quick="${esc(p.slug)}">Подробнее <span aria-hidden="true">→</span></button>
+          <button class="text-link pressable" type="button" data-quick="${esc(p.slug)}" aria-label="Подробнее о товаре ${esc(p.name)}">Подробнее <span aria-hidden="true">→</span></button>
         </div>
       </div>
     </article>`;
 
   const effectCard = (e, level = 3, eager = false, compact = false) => `
     <a class="card reveal" href="#/effect/${encodeURIComponent(e.id)}">
-      <div class="card__media"><img src="${e.mainLocal}" alt="${esc(e.title)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async"></div>
+      <div class="card__media">${responsiveImg(e.mainLocal, e.title, { sizes: SIZES.card3, loading: eager ? 'eager' : 'lazy', fetchpriority: eager ? 'high' : '' })}</div>
       <div class="card__body">
         <span class="card__kicker">№${esc(e.number)} · ${esc(e.family)}</span>
         <h${level} class="card__title">${esc(e.title)}</h${level}>
         ${compact ? '' : `<p class="card__copy">${esc(cut(e.intro, 110))}</p>`}
         <div class="card__foot">
-          <span class="note">${e.steps.length} этапа · ${e.tools.length} инструментов</span>
+          <span class="note">${e.steps.length} ${plural(e.steps.length, 'этап', 'этапа', 'этапов')} · ${e.tools.length} ${plural(e.tools.length, 'инструмент', 'инструмента', 'инструментов')}</span>
           <span class="card__arrow" aria-hidden="true">→</span>
         </div>
       </div>
@@ -224,13 +284,14 @@
     const hero = collection[0] || effects[0];
     const picks = effects.slice(1, 7);
     const works = [effects[8], effects[9], effects[10]].filter(Boolean);
+    const brizTotal = briz.groups.reduce((sum, g) => sum + (Number(g.variants) || 0), 0);
 
     return `
       <section class="container hero hero--collection" data-hero>
         <div class="hero__copy">
           <p class="eyebrow">Стокдекор · Москва, Artplay</p>
-          <h1 class="display">Поверхности<br>с характером</h1>
-          <p class="lead">Подберём фактуру и цвет под ваш интерьер, покажем выкрасы в Artplay и рассчитаем систему материалов.</p>
+          <h1 class="display">Декоративные<br>покрытия</h1>
+          <p class="lead">San Marco и Краски Бриз в Москве: подберём фактуру и цвет под ваш интерьер, покажем выкрасы в Artplay и рассчитаем систему материалов.</p>
           <div class="hero__actions">
             ${button('Подобрать покрытие', '#/effects', 'button--accent')}
             ${button('Приехать за образцами', '#/showroom')}
@@ -241,22 +302,15 @@
             <span>Своими мастерами · по технологической карте</span>
           </div>
           <div class="hero__proof"><span class="hero__proof-dot"></span><span>Живая коллекция фактур</span><span class="hero__proof-line"></span><span>Artplay, Москва</span></div>
-          <div class="hero__categories" aria-label="Быстрый выбор характера фактуры">
-            <span class="hero__categories-label">Искать по характеру</span>
-            <a class="hero__category pressable" href="#/effects?search=бетон">Бетон</a>
-            <a class="hero__category pressable" href="#/effects?search=травертин">Травертин</a>
-            <a class="hero__category pressable" href="#/effects?search=венецианская">Венецианская</a>
-            <a class="hero__category pressable" href="#/effects?search=металл">Металл</a>
-          </div>
         </div>
         <div class="hero__stage collection-stage" data-collection>
           <div class="collection-backdrop collection-backdrop--a" data-collection-backdrop-a aria-hidden="true"></div>
           <div class="collection-backdrop collection-backdrop--b" data-collection-backdrop-b aria-hidden="true"></div>
           <div class="collection-stage__topline"><span>Коллекция покрытий</span><span>Свет меняет поверхность</span></div>
-          <div class="collection-viewport" data-collection-viewport tabindex="0" aria-label="Коллекция фактур. Проведите вверх или вниз">
+          <div class="collection-viewport" data-collection-viewport tabindex="0" role="group" aria-roledescription="коллекция" aria-label="Коллекция фактур. Проведите вверх или вниз или используйте стрелки">
             <div class="collection-track" data-collection-track>
               ${collection.map((e, i) => `<a class="collection-card ${i === 0 ? 'is-active' : ''}" data-collection-card data-index="${i}" data-effect-id="${esc(e.id)}" data-texture="${esc(e.mainLocal)}" data-interior="${esc(e.interiorLocal?.[0] || e.mainLocal)}" href="#/effect/${encodeURIComponent(e.id)}" aria-label="Открыть ${esc(e.title)}">
-                <img src="${e.mainLocal}" alt="${esc(e.title)}" ${i < 3 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
+                ${responsiveImg(e.mainLocal, '', { sizes: SIZES.collection, loading: i < 3 ? 'eager' : 'lazy', fetchpriority: i < 3 ? 'high' : '' })}
                 <span class="collection-card__shade"></span><span class="collection-card__label">${esc(e.title)}</span>
               </a>`).join('')}
             </div>
@@ -265,12 +319,12 @@
             <div><span class="collection-caption__kicker" data-collection-family>${esc(hero.family)}</span><strong data-collection-title>${esc(hero.title)}</strong></div>
             <span class="collection-caption__hint">Проведите или используйте стрелки</span>
           </div>
-          <div class="collection-controls" aria-label="Управление коллекцией">
+          <div class="collection-controls" role="group" aria-label="Управление коллекцией">
             <div class="collection-modes" role="group" aria-label="Режим просмотра">
               <button type="button" class="collection-mode is-active pressable" data-collection-mode="texture" aria-pressed="true">Фактура</button>
               <button type="button" class="collection-mode pressable" data-collection-mode="interior" aria-pressed="false">В интерьере</button>
             </div>
-            <div class="collection-arrows"><button type="button" class="collection-control pressable" data-collection-prev aria-label="Предыдущая фактура">↑</button><button type="button" class="collection-control pressable" data-collection-next aria-label="Следующая фактура">↓</button></div>
+            <div class="collection-arrows"><button type="button" class="collection-control pressable" data-collection-prev aria-label="Предыдущая фактура ↑">↑</button><button type="button" class="collection-control pressable" data-collection-next aria-label="Следующая фактура ↓">↓</button></div>
           </div>
         </div>
       </section>
@@ -285,14 +339,14 @@
 
       <section class="section briz-teaser">
         <div class="container">
-          ${sectionHead('02', 'Краски Бриз', 'Второй бренд — российские системы', 'Бетон, ржавчина и патина, металлы, ткани, камень и замша: 75 вариантов с ценами за м². Показываем образцы и считаем материал.',
+          ${sectionHead('02', 'Краски Бриз', 'Второй бренд — российские системы', `Бетон, ржавчина и патина, металлы, ткани, камень и замша: ${brizTotal} ${plural(brizTotal, 'вариант', 'варианта', 'вариантов')} с ценами за м². Показываем образцы и считаем материал.`,
             `<a class="text-link pressable" href="#/briz">Краски Бриз <span aria-hidden="true">→</span></a>`)}
           <div class="briz-teaser__grid">
             ${['art-beton', 'corrosione', 'metalli'].map((slug) => {
               const g = briz.groups.find((x) => x.slug === slug);
               return `<a class="briz-teaser__card pressable" href="#/briz#briz-${slug}">
-                <img src="${g.gallery[0]}" alt="${esc(g.title)}" loading="lazy" decoding="async">
-                <span class="briz-teaser__body"><strong>${esc(g.title)}</strong><span>от ${rub(g.priceFrom)} / м² · ${g.variants} вариантов</span></span>
+                ${responsiveImg(g.gallery[0], g.title, { sizes: SIZES.brizTeaser })}
+                <span class="briz-teaser__body"><strong>${esc(g.title)}</strong><span>от ${rub(g.priceFrom)} / м² · ${g.variants} ${plural(g.variants, 'вариант', 'варианта', 'вариантов')}</span></span>
               </a>`;
             }).join('')}
           </div>
@@ -321,7 +375,7 @@
   function catalog() {
     return `
       <section class="page-head"><div class="container">
-        <p class="eyebrow">Каталог · ${products.length} позиций</p>
+        <p class="eyebrow">Каталог · ${products.length} ${plural(products.length, 'позиция', 'позиции', 'позиций')}</p>
         <h1 class="display">Материалы</h1>
         <p class="lead">Товары, которые можно купить в шоуруме. Цены и фасовки из приложенного каталога — уточняйте при звонке.</p>
       </div></section>
@@ -338,7 +392,7 @@
   function effectsPage(initialSearch = '') {
     return `
       <section class="page-head"><div class="container">
-        <p class="eyebrow">Каталог эффектов · ${effects.length} вариантов</p>
+        <p class="eyebrow">Каталог эффектов · ${effects.length} ${plural(effects.length, 'эффект', 'эффекта', 'эффектов')}</p>
         <h1 class="display">Декоративные покрытия</h1>
         <p class="lead">Фактура, система материалов и технологическая карта для каждого эффекта. Материалы со ссылкой ведут на карточки товаров Стокдекора.</p>
       </div></section>
@@ -385,7 +439,7 @@
             ${p.sanmarco.docs && p.sanmarco.docs.length ? `<div class="product-block docs-list"><p class="eyebrow">Документация</p>${p.sanmarco.docs.map((d) => `<a class="material-link pressable" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.title)}</a>`).join('')}</div>` : ''}
           ` : ''}
           <div class="detail-actions">${callButton('Позвонить', 'button--accent')}${button('Приехать в шоурум', '#/showroom')}</div>
-          <p class="disclaimer">Цены, фасовки и характеристики перенесены из приложенного каталога Стокдекора и каталога ru.san-marco.com. Перед публикацией подтвердите их по официальной документации.</p>
+          <p class="disclaimer">Цены, фасовки и характеристики перенесены из каталога Стокдекора и каталога San Marco. Актуальные цены и наличие уточняйте в шоуруме или по телефону +7 495 109-29-77.</p>
         </div>
       </section>`;
   }
@@ -460,13 +514,13 @@
 
       <div class="container briz-groups">
         ${groups.map((g, gi) => `
-          <details class="briz-group reveal" id="briz-${esc(g.slug)}">
+          <details class="briz-group reveal" id="briz-${esc(g.slug)}"${gi === 0 ? ' open' : ''}>
             <summary class="briz-group__summary">
-              <div class="briz-group__cover"><img src="${g.gallery[0]}" alt="${esc(g.title)}" loading="lazy" decoding="async"></div>
+              <div class="briz-group__cover">${responsiveImg(g.gallery[0], g.title, { sizes: SIZES.brizCover })}</div>
               <div class="briz-group__summary-copy">
                 <p class="eyebrow"><span class="index">${String(gi + 1).padStart(2, '0')}</span> &nbsp; ${esc(g.surfaces)}</p>
                 <h2 class="h2">${esc(g.title)}</h2>
-                <div class="briz-group__meta"><strong>${g.priceFrom === g.priceTo ? `${rub(g.priceFrom)}${g.unit === 'м²' ? ' / м²' : ''}` : `от ${rub(g.priceFrom)}${g.unit === 'м²' ? ' / м²' : ''}`}</strong><span>${g.variants} вариантов</span></div>
+                <div class="briz-group__meta"><strong>${g.priceFrom === g.priceTo ? `${rub(g.priceFrom)}${g.unit === 'м²' ? ' / м²' : ''}` : `от ${rub(g.priceFrom)}${g.unit === 'м²' ? ' / м²' : ''}`}</strong><span>${g.variants} ${plural(g.variants, 'вариант', 'варианта', 'вариантов')}</span></div>
               </div>
               <span class="briz-group__open" aria-hidden="true">+</span>
             </summary>
@@ -475,7 +529,7 @@
                 <p class="lead">${esc(g.description)}</p>
               </header>
               <div class="briz-group__body">
-              <div class="briz-group__gallery">${galleryHTML(g.gallery, g.title)}</div>
+              <div class="briz-group__gallery">${galleryHTML(g.gallery, g.title, { sizes: SIZES.brizDetail })}</div>
               <div class="briz-group__info">
                 <div class="price-block">
                   <strong>${g.priceFrom === g.priceTo ? `${rub(g.priceFrom)}${g.unit === 'м²' ? ' / м²' : ''}` : `от ${rub(g.priceFrom)}${g.unit === 'м²' ? ' / м²' : ''}`}</strong>
@@ -571,42 +625,60 @@
     return { name: parts[0] || 'home', param: parts[1] || '', anchor: anchor || '', search: query.get('search') || '' };
   }
 
+  const decodeParam = (v) => { try { return decodeURIComponent(v); } catch (_) { return v; } };
+  const HOME_TITLE = 'Стокдекор — декоративные покрытия San Marco и Краски Бриз в Москве';
+  const NOT_FOUND_TITLE = 'Страница не найдена — Стокдекор';
+  let anchorToken = 0;
+
   function render() {
     const { name, param, anchor, search } = parseRoute();
-    let html, title = 'Стокдекор — декоративные покрытия San Marco и Краски Бриз';
+    let html, title = HOME_TITLE, missing = false;
     switch (name) {
+      case 'home': html = home(); break;
       case 'catalog': html = catalog(); title = 'Материалы — Стокдекор'; break;
       case 'product': {
-        const p = productBySlug(decodeURIComponent(param));
-        html = productDetail(decodeURIComponent(param));
-        title = p ? `${p.name} — Стокдекор` : 'Материал — Стокдекор';
+        const slug = decodeParam(param);
+        const p = productBySlug(slug);
+        if (p) { html = productDetail(slug); title = `${p.name} — Стокдекор`; }
+        else { html = notFound(); title = NOT_FOUND_TITLE; missing = true; }
         break;
       }
       case 'effects': case 'solutions': html = effectsPage(search); title = 'Эффекты — Стокдекор'; break;
       case 'effect': case 'solution': {
-        const e = effectById(decodeURIComponent(param));
-        html = effectDetail(decodeURIComponent(param));
-        title = e ? `${e.title} — Стокдекор` : 'Эффект — Стокдекор';
+        const id = decodeParam(param);
+        const e = effectById(id);
+        if (e) { html = effectDetail(id); title = `${e.title} — Стокдекор`; }
+        else { html = notFound(); title = NOT_FOUND_TITLE; missing = true; }
         break;
       }
       case 'briz': html = brizPage(); title = 'Краски Бриз — Стокдекор'; break;
       case 'showroom': html = showroom(); title = 'Шоурум — Стокдекор'; break;
-      default: html = home();
+      default: html = notFound(); title = NOT_FOUND_TITLE; missing = true;
     }
     runGalleryCleanups();
     app.innerHTML = html;
     document.title = title;
-    app.classList.remove('route-ready');
-    requestAnimationFrame(() => app.classList.add('route-ready'));
+    const robots = document.querySelector('[data-robots]');
+    if (robots) robots.setAttribute('content', missing ? 'noindex,follow' : 'index,follow');
+    closeMenu(true);
+    closeSheet(true);
     window.scrollTo({ top: 0, behavior: 'instant' });
     bindPage(name);
     updateNav(name);
-    closeMenu(true);
-    closeSheet(true);
-    if (anchor) requestAnimationFrame(() => {
-      const target = document.getElementById(anchor);
-      if (target) target.scrollIntoView({ behavior: Motion.prefersReduced() ? 'auto' : 'smooth', block: 'start' });
-    });
+    if (anchor) scrollToAnchor(anchor);
+    else anchorToken += 1;
+  }
+
+  async function scrollToAnchor(id) {
+    const token = ++anchorToken;
+    const target = document.getElementById(id);
+    if (!target) return;
+    const details = target.tagName === 'DETAILS' ? target : target.closest('details');
+    if (details) details.open = true;
+    try { await document.fonts.ready; } catch (_) {}
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    if (token !== anchorToken || !document.contains(target)) return;
+    target.scrollIntoView({ behavior: Motion.prefersReduced() ? 'auto' : 'smooth', block: 'start' });
   }
 
   function updateNav(name) {
@@ -626,7 +698,7 @@
     if (name === 'effects' || name === 'solutions') bindEffects();
     app.querySelectorAll('[data-gallery]').forEach(bindGallery);
     app.querySelectorAll('[data-swatch-viewer]').forEach(bindSwatches);
-    app.querySelectorAll('[data-quick]').forEach((b) => b.addEventListener('click', () => openSheet(b.dataset.quick)));
+    app.querySelectorAll('[data-quick]').forEach((b) => b.addEventListener('click', () => openSheet(b.dataset.quick, b)));
   }
 
   function bindSwatches(root) {
@@ -647,7 +719,7 @@
       const arr = items();
       const it = arr[index];
       if (!it) return;
-      img.src = it.src;
+      setResponsiveSrc(img, it.src);
       img.alt = `${sets[si].title || label.textContent} — ${it.label || it.code}`;
       if (animate && !Motion.prefersReduced()) {
         img.classList.remove('swatch-in');
@@ -670,7 +742,7 @@
       }
     }
     function renderThumbs() {
-      thumbs.innerHTML = items().map((it, i) => `<button class="swatch-thumb pressable${i === index ? ' is-active' : ''}" type="button" data-swatch-index="${i}" aria-label="${esc(it.label || it.code)}" aria-current="${i === index ? 'true' : 'false'}"><img src="${esc(it.src)}" alt="" loading="lazy" decoding="async" draggable="false"></button>`).join('');
+      thumbs.innerHTML = items().map((it, i) => `<button class="swatch-thumb pressable${i === index ? ' is-active' : ''}" type="button" data-swatch-index="${i}" aria-label="${esc(it.label || it.code)}" aria-current="${i === index ? 'true' : 'false'}">${responsiveImg(it.src, it.label || it.code, { sizes: SIZES.swatchThumb })}</button>`).join('');
       thumbs.querySelectorAll('[data-swatch-index]').forEach((b) => b.addEventListener('click', () => {
         index = Number(b.dataset.swatchIndex);
         update();
@@ -883,7 +955,7 @@
       if (!src || !backdropA || !backdropB) return;
       const front = backdropFront ? backdropA : backdropB;
       const back = backdropFront ? backdropB : backdropA;
-      back.style.backgroundImage = `url("${src}")`;
+      back.style.backgroundImage = backdropUrl(src);
       back.classList.add('is-visible');
       if (immediate) front.classList.remove('is-visible');
       else front.classList.remove('is-visible');
@@ -946,7 +1018,7 @@
         const img = card.querySelector('img');
         if (img) {
           img.classList.add('is-changing');
-          img.src = mode === 'interior' ? card.dataset.interior : card.dataset.texture;
+          setResponsiveSrc(img, mode === 'interior' ? card.dataset.interior : card.dataset.texture);
           img.addEventListener('load', () => img.classList.remove('is-changing'), { once: true });
         }
       });
@@ -990,7 +1062,7 @@
         `${p.name} ${p.category} ${p.features.join(' ')} ${p.description}`.toLowerCase().includes(term));
       grid.innerHTML = shown.length ? shown.map((p) => productCard(p, 2, true)).join('') : '<p class="empty">Ничего не найдено.</p>';
       count.textContent = `${shown.length} ${plural(shown.length, 'позиция', 'позиции', 'позиций')}`;
-      grid.querySelectorAll('[data-quick]').forEach((b) => b.addEventListener('click', () => openSheet(b.dataset.quick)));
+      grid.querySelectorAll('[data-quick]').forEach((b) => b.addEventListener('click', () => openSheet(b.dataset.quick, b)));
       if (revealObserver) grid.querySelectorAll('.reveal').forEach((n) => revealObserver.observe(n));
     }
     search.addEventListener('input', update);
@@ -1036,6 +1108,48 @@
 
   /* ---------------- Chrome ---------------- */
 
+  const pageRegions = [header, app, document.querySelector('.site-footer'), document.querySelector('.mobile-call'), document.querySelector('.skip-link')].filter(Boolean);
+  const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  let callBranch = 'moscow';
+
+  function activeDialog() {
+    if (sheet.classList.contains('is-open')) return sheet;
+    if (menuPanel.classList.contains('is-open')) return menuPanel;
+    return null;
+  }
+  function focusables(root) {
+    return [...root.querySelectorAll(FOCUSABLE)].filter((el) => !el.hidden && !el.disabled && !el.closest('[inert], [hidden]') && el.getClientRects().length > 0);
+  }
+  function focusInto(dialog, preferred) {
+    const tryFocus = () => {
+      if (!dialog.classList.contains('is-open')) return;
+      const target = preferred && dialog.contains(preferred) ? preferred : focusables(dialog)[0];
+      if (target) target.focus({ preventScroll: true });
+    };
+    tryFocus();
+    if (!dialog.contains(document.activeElement)) requestAnimationFrame(tryFocus);
+  }
+  let lockedGap = 0;
+  function syncModalState() {
+    const open = !!activeDialog();
+    const wasOpen = document.documentElement.classList.contains('is-modal-open');
+    if (open && !wasOpen) lockedGap = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
+    pageRegions.forEach((el) => { el.inert = open; });
+    document.documentElement.classList.toggle('is-modal-open', open);
+    document.body.classList.toggle('is-modal-open', open);
+    document.body.style.paddingRight = open && lockedGap ? `${lockedGap}px` : '';
+    if (!open) lockedGap = 0;
+  }
+  function setTrigger(el) {
+    if (!el) return;
+    if (el.closest && el.closest('[data-menu-panel]')) { lastFocused = menuToggle; return; }
+    if (sheet.contains(el)) return;
+    lastFocused = el;
+  }
+  function returnFocus() {
+    if (lastFocused && document.contains(lastFocused) && !lastFocused.closest('[inert]')) lastFocused.focus({ preventScroll: true });
+  }
+
   function initChrome() {
     Motion.initPressFeedback();
     if ('IntersectionObserver' in window && !Motion.prefersReduced()) document.documentElement.classList.add('js-motion');
@@ -1048,6 +1162,7 @@
     menuPanel.style.transform = `translate3d(0, ${-menuPanel.offsetHeight}px, 0)`;
     menuToggle.addEventListener('click', () => menuPanel.classList.contains('is-open') ? closeMenu() : openMenu());
     menuScrim.addEventListener('click', closeMenu);
+    menuPanel.querySelector('[data-menu-close]')?.addEventListener('click', () => closeMenu());
     menuPanel.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => closeMenu(true)));
 
     sheetDrag = Motion.createDrag(sheet, {
@@ -1062,14 +1177,35 @@
       const trigger = e.target.closest('[data-call]');
       if (!trigger) return;
       e.preventDefault();
+      setTrigger(trigger);
       if (menuPanel.classList.contains('is-open')) closeMenu(true);
       openCallSheet();
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape') return;
-      if (sheet.classList.contains('is-open')) closeSheet();
-      else if (menuPanel.classList.contains('is-open')) closeMenu();
+      const dialog = activeDialog();
+      if (!dialog) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        if (dialog === sheet) closeSheet(); else closeMenu();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      const items = focusables(dialog);
+      if (!items.length) { e.preventDefault(); return; }
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+      if (!dialog.contains(active)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); return; }
+      if (e.shiftKey && active === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && active === last) { e.preventDefault(); first.focus(); }
+    });
+    document.addEventListener('focusin', (e) => {
+      const dialog = activeDialog();
+      if (dialog && !dialog.contains(e.target)) {
+        const items = focusables(dialog);
+        if (items.length) items[0].focus({ preventScroll: true });
+      }
     });
     window.addEventListener('scroll', () => header.classList.toggle('is-scrolled', window.scrollY > 24), { passive: true });
     header.classList.toggle('is-scrolled', window.scrollY > 24);
@@ -1078,7 +1214,7 @@
   }
 
   function openMenu() {
-    lastFocused = document.activeElement;
+    lastFocused = menuToggle;
     menuScrim.hidden = false;
     requestAnimationFrame(() => menuScrim.classList.add('is-visible'));
     menuPanel.inert = false;
@@ -1086,9 +1222,10 @@
     menuPanel.classList.add('is-open');
     menuToggle.setAttribute('aria-expanded', 'true');
     menuToggle.setAttribute('aria-label', 'Закрыть меню');
+    syncModalState();
     menuDrag.setBounds({ min: -menuPanel.offsetHeight, max: 0, snaps: [-menuPanel.offsetHeight, 0] });
     menuDrag.animateTo(0, 0);
-    menuPanel.querySelector('a')?.focus({ preventScroll: true });
+    focusInto(menuPanel);
   }
 
   function closeMenu(immediate = false) {
@@ -1097,10 +1234,11 @@
     menuToggle.setAttribute('aria-expanded', 'false');
     menuToggle.setAttribute('aria-label', 'Открыть меню');
     menuScrim.classList.remove('is-visible');
+    syncModalState();
     const target = -menuPanel.offsetHeight;
     if (immediate || Motion.prefersReduced()) { menuDrag.setValue(target); finishMenuClose(); }
     else menuDrag.animateTo(target, 0, finishMenuClose);
-    if (lastFocused && document.contains(lastFocused)) lastFocused.focus({ preventScroll: true });
+    returnFocus();
   }
   function finishMenuClose() { menuPanel.inert = true; menuPanel.setAttribute('aria-hidden', 'true'); menuScrim.hidden = true; }
 
@@ -1111,37 +1249,49 @@
     sheet.inert = false;
     sheet.setAttribute('aria-hidden', 'false');
     sheet.classList.add('is-open');
+    syncModalState();
     sheetDrag.setBounds({ min: 0, max: sheet.offsetHeight, snaps: [0, sheet.offsetHeight] });
     sheetDrag.animateTo(0, 0);
-    sheetClose.focus({ preventScroll: true });
+    focusInto(sheet, sheetClose);
+  }
+
+  function renderCallSheet() {
+    const b = branches.find((x) => x.id === callBranch) || branches[0];
+    sheetBody.innerHTML = `
+      <p class="eyebrow">Связь со Стокдекором</p>
+      <h2 class="h3">Позвонить в шоурум</h2>
+      <div class="branch-switch" role="group" aria-label="Выберите филиал">
+        ${branches.map((x) => `<button class="branch-switch__btn pressable${x.id === b.id ? ' is-active' : ''}" type="button" data-call-branch="${x.id}" aria-pressed="${x.id === b.id ? 'true' : 'false'}">${x.city}${x.id === 'moscow' ? '<span class="branch-switch__hint">основной</span>' : ''}</button>`).join('')}
+      </div>
+      <section class="call-branch" aria-live="polite">
+        <h3>${b.city}</h3>
+        <p class="note">${esc(b.address)}${b.addressExtra ? `<br>${esc(b.addressExtra)}` : ''}<br>${esc(b.hours)}</p>
+        <div class="call-branch__phones">
+          ${b.phones.map((phone, i) => `<a class="call-phone pressable${i === 0 ? ' call-phone--primary' : ''}" href="${telHref(phone)}">${phone}</a>`).join('')}
+        </div>
+      </section>
+      <p class="sheet-note">Выберите филиал и позвоните — подскажем по материалам, наличию, колеровке и записи в шоурум.</p>`;
+    sheetBody.querySelectorAll('[data-call-branch]').forEach((btn) => btn.addEventListener('click', () => {
+      callBranch = btn.dataset.callBranch;
+      renderCallSheet();
+      sheetBody.querySelector(`[data-call-branch="${callBranch}"]`)?.focus({ preventScroll: true });
+    }));
   }
 
   function openCallSheet() {
-    lastFocused = document.activeElement;
-    sheetBody.innerHTML = `
-      <p class="eyebrow">Два филиала</p>
-      <h2 class="h3">Куда позвонить?</h2>
-      <div class="call-branches">
-        ${branches.map((b) => `
-          <section class="call-branch">
-            <h3>${b.city}</h3>
-            <p class="note">${esc(b.address)}<br>${esc(b.hours)}</p>
-            <div class="call-branch__phones">
-              ${b.phones.map((phone, i) => `<a class="call-phone pressable${i === 0 ? ' call-phone--primary' : ''}" href="${telHref(phone)}">${phone}</a>`).join('')}
-            </div>
-          </section>`).join('')}
-      </div>`;
+    callBranch = 'moscow';
+    renderCallSheet();
     showSheet('Выбор филиала для звонка');
   }
 
-  function openSheet(slug) {
+  function openSheet(slug, trigger) {
     const p = productBySlug(slug);
     if (!p) return;
-    lastFocused = document.activeElement;
+    setTrigger(trigger || document.activeElement);
     sheetBody.innerHTML = `
       <p class="eyebrow">${esc(p.category)} · San Marco</p>
       <h2 class="h3">${esc(p.name)}</h2>
-      <div class="card__media"><img src="${productImage(p)}" alt="${esc(p.name)}"></div>
+      <div class="card__media">${responsiveImg(productImage(p), p.name, { sizes: SIZES.sheet, loading: 'eager' })}</div>
       <p class="detail-copy">${esc(p.description)}</p>
       <div class="price-block"><strong>от ${rub(p.priceFrom)}</strong></div>
       <table class="price-table"><tbody>${p.prices.map((x) => `<tr><td>${esc(x.pack)}</td><td>${rub(x.price)}</td></tr>`).join('')}</tbody></table>
@@ -1154,10 +1304,11 @@
     if (!sheet.classList.contains('is-open')) return;
     sheet.classList.remove('is-open');
     sheetScrim.classList.remove('is-visible');
+    syncModalState();
     const target = sheet.offsetHeight;
     if (immediate || Motion.prefersReduced()) { sheetDrag.setValue(target); finishSheetClose(); }
     else sheetDrag.animateTo(target, 0, finishSheetClose);
-    if (lastFocused && document.contains(lastFocused)) lastFocused.focus({ preventScroll: true });
+    returnFocus();
   }
   function finishSheetClose() { sheet.inert = true; sheet.setAttribute('aria-hidden', 'true'); sheetScrim.hidden = true; }
 
