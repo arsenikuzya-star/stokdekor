@@ -603,7 +603,7 @@
     const swatchTotal = Object.values(swatchSets).reduce((n, s) => n + s.items.length, 0);
     const facts = [
       'Итальянский производитель декоративных покрытий, с 1962 года',
-      `${effects.length} эффектов: венецианские, камень и минералы, металл и перламутр, бархат и замша, авторские`,
+      `${effects.length} эффектов: венецианские, камень и минералы, фактура и шёлк, бархат и замша, авторские`,
       `${products.length} материалов и ${swatchTotal} выкрасов в шоуруме Artplay`,
       'Технологические карты, паспорта безопасности и колеровка по NCS'
     ];
@@ -944,7 +944,14 @@
       });
     };
 
+    const syncBounds = () => {
+      width = viewport.clientWidth || 1;
+      const snaps = slides.map((_, i) => -i * width);
+      if (drag) drag.setBounds({ min: -(slides.length - 1) * width, max: 0, snaps });
+    };
+
     const goTo = (i, immediate = false) => {
+      syncBounds();
       index = Math.max(0, Math.min(slides.length - 1, i));
       const target = -index * width;
       if (!drag || immediate) { if (drag) drag.setValue(target); else track.style.transform = `translate3d(${target}px,0,0)`; }
@@ -988,6 +995,13 @@
       else if (e.key === 'ArrowRight') { e.preventDefault(); goTo(index + 1); }
       else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
       else if (e.key === 'End') { e.preventDefault(); goTo(slides.length - 1); }
+    });
+
+    const host = root.closest('details');
+    if (host) host.addEventListener('toggle', () => {
+      if (!host.open) return;
+      syncBounds();
+      if (drag) drag.setValue(-index * width);
     });
 
     measure();
