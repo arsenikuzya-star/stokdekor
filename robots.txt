@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://arsenikuzya-star.github.io/stokdekor/sitemap.xml
+Sitemap: https://stockdecor.ru/sitemap.xml
