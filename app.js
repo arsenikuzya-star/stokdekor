@@ -27,6 +27,22 @@
     .replace(/\s+/g, ' ')
     .trim();
   const productImage = (p) => `assets/products/${p.slug}.webp`;
+  const assetUrl = (u) => {
+    const s = String(u || '');
+    return /^(?:[a-z]+:)?\/\//i.test(s) || s.startsWith('data:') || s.startsWith('/') ? s : '/' + s;
+  };
+
+  const PAGE_URLS = {
+    home: '/',
+    effects: '/effekty/',
+    catalog: '/materialy/',
+    sanmarco: '/effekty/san-marco/',
+    briz: '/effekty/kraski-briz/',
+    showroom: '/showroom/',
+    articles: '/stati/'
+  };
+  const effectUrl = (id) => `${PAGE_URLS.effects}${encodeURIComponent(String(id))}/`;
+  const productUrl = (slug) => `${PAGE_URLS.catalog}${encodeURIComponent(String(slug))}/`;
 
   /* Адаптивные изображения: AVIF + WebP из images.js */
   const variantMeta = (src) => (typeof imageVariants !== 'undefined' && imageVariants[src]) || null;
@@ -34,7 +50,7 @@
   const srcSetFor = (src, ext) => {
     const meta = variantMeta(src);
     if (!meta) return '';
-    return meta.widths.map((w) => `${variantSrc(src, w, ext, meta.w)} ${w}w`).join(', ');
+    return meta.widths.map((w) => `${assetUrl(variantSrc(src, w, ext, meta.w))} ${w}w`).join(', ');
   };
   const SIZES = {
     detail: '(max-width: 1050px) 92vw, 560px',
@@ -59,8 +75,8 @@
       className ? `class="${className}"` : '',
       'draggable="false"'
     ].filter(Boolean).join(' ');
-    if (!meta) return `<img src="${esc(src)}" ${attrs}>`;
-    return `<picture><source type="image/avif" srcset="${srcSetFor(src, 'avif')}" sizes="${sizes}"><img src="${esc(src)}" srcset="${srcSetFor(src, 'webp')}" sizes="${sizes}" ${attrs}></picture>`;
+    if (!meta) return `<img src="${esc(assetUrl(src))}" ${attrs}>`;
+    return `<picture><source type="image/avif" srcset="${srcSetFor(src, 'avif')}" sizes="${sizes}"><img src="${esc(assetUrl(src))}" srcset="${srcSetFor(src, 'webp')}" sizes="${sizes}" ${attrs}></picture>`;
   }
   function setResponsiveSrc(img, src) {
     if (!img) return;
@@ -73,19 +89,19 @@
         if (img.sizes) source.sizes = img.sizes;
       }
       img.srcset = srcSetFor(src, 'webp');
-      img.src = src;
+      img.src = assetUrl(src);
     } else {
       if (source) source.remove();
       img.removeAttribute('srcset');
-      img.src = src;
+      img.src = assetUrl(src);
     }
   }
   const backdropUrl = (src) => {
     const meta = variantMeta(src);
-    if (!meta) return `url("${src}")`;
+    if (!meta) return `url("${assetUrl(src)}")`;
     const avail = meta.widths.filter((w) => w <= 640);
     const w = avail.length ? avail[avail.length - 1] : meta.widths[0];
-    return `url("${variantSrc(src, w, 'webp', meta.w)}")`;
+    return `url("${assetUrl(variantSrc(src, w, 'webp', meta.w))}")`;
   };
 
   const branches = [
@@ -223,7 +239,7 @@
     </div>`;
 
   const productCard = (p, level = 3, compact = false) => `
-    <a class="card product-card reveal pressable" href="#/product/${encodeURIComponent(p.slug)}">
+    <a class="card product-card reveal pressable" href="${productUrl(p.slug)}">
       <div class="card__media">${responsiveImg(productImage(p), p.name, { sizes: SIZES.card4 })}</div>
       <div class="card__body">
         <span class="card__kicker">${esc(p.category)} · San Marco</span>
@@ -238,7 +254,7 @@
     </a>`;
 
   const effectCard = (e, level = 3, eager = false, compact = false) => `
-    <a class="card reveal" href="#/effect/${encodeURIComponent(e.id)}">
+    <a class="card reveal" href="${effectUrl(e.id)}">
       <div class="card__media">${responsiveImg(e.mainLocal, e.title, { sizes: SIZES.card3, loading: eager ? 'eager' : 'lazy', fetchpriority: eager ? 'high' : '' })}</div>
       <div class="card__body">
         <span class="card__kicker">№${esc(e.number)} · ${esc(e.family)}</span>
@@ -274,7 +290,7 @@
         </ul>
         <div class="showroom-actions">
           ${callButton('Позвонить', 'button--accent')}
-          ${button('Адреса и карты', '#/showroom')}
+          ${button('Адреса и карты', PAGE_URLS.showroom)}
         </div>
       </div>
       <div class="home-branches">${branches.map(branchSummary).join('')}</div>
@@ -307,8 +323,8 @@
           <h1 class="display">Декоративные<br>покрытия</h1>
           <p class="lead">San Marco и Краски Бриз в Москве: подберём фактуру и цвет под ваш интерьер, покажем выкрасы в Artplay и рассчитаем систему материалов.</p>
           <div class="hero__actions">
-            ${button('Подобрать покрытие', '#/effects', 'button--accent')}
-            ${button('Приехать за образцами', '#/showroom')}
+            ${button('Подобрать покрытие', PAGE_URLS.effects, 'button--accent')}
+            ${button('Приехать за образцами', PAGE_URLS.showroom)}
           </div>
           <div class="hero__meta">
             <span>Образцы можно потрогать и забрать с собой</span>
@@ -326,7 +342,7 @@
           </div>
           <div class="collection-viewport" data-collection-viewport tabindex="0" role="group" aria-roledescription="коллекция" aria-label="Коллекция фактур. Проведите вверх или вниз или используйте стрелки">
             <div class="collection-track" data-collection-track>
-              ${collection.map((e, i) => `<a class="collection-card ${i === 0 ? 'is-active' : ''}" data-collection-card data-index="${i}" data-effect-id="${esc(e.id)}" data-texture="${esc(e.mainLocal)}" data-interior="${esc(e.interiorLocal?.[0] || e.mainLocal)}" href="#/effect/${encodeURIComponent(e.id)}" aria-label="Открыть ${esc(e.title)}">
+              ${collection.map((e, i) => `<a class="collection-card ${i === 0 ? 'is-active' : ''}" data-collection-card data-index="${i}" data-effect-id="${esc(e.id)}" data-texture="${esc(e.mainLocal)}" data-interior="${esc(e.interiorLocal?.[0] || e.mainLocal)}" href="${effectUrl(e.id)}" aria-label="Открыть ${esc(e.title)}">
                 ${responsiveImg(e.mainLocal, '', { sizes: SIZES.collection, loading: i < 3 ? 'eager' : 'lazy', fetchpriority: i < 3 ? 'high' : '' })}
                 <span class="collection-card__shade"></span><span class="collection-card__label">${esc(e.title)}</span>
               </a>`).join('')}
@@ -362,7 +378,7 @@
       <section class="section" id="effects">
         <div class="container">
           ${sectionHead('01', 'Эффекты', 'Фактуры, которые работают на интерьер', 'Каждая карточка — готовая система: материалы, инструменты и последовательность нанесения.',
-            `<a class="text-link pressable" href="#/effects">Все эффекты <span aria-hidden="true">→</span></a>`)}
+            `<a class="text-link pressable" href="${PAGE_URLS.effects}">Все эффекты <span aria-hidden="true">→</span></a>`)}
           ${works.length ? `<div class="grid-3 compact-card-grid">${works.map((e, i) => effectCard(e, 3, i === 0, true)).join('')}</div>` : ''}
         </div>
       </section>
@@ -370,11 +386,11 @@
       <section class="section briz-teaser">
         <div class="container">
           ${sectionHead('02', 'Краски Бриз', 'Второй бренд — российские системы', `Бетон, ржавчина и патина, металлы, ткани, камень и замша: ${brizTotal} ${plural(brizTotal, 'вариант', 'варианта', 'вариантов')} с ценами за м². Плюс покрытия на мебель — по согласованию. Показываем образцы и считаем материал.`,
-            `<a class="text-link pressable" href="#/briz">Краски Бриз <span aria-hidden="true">→</span></a>`)}
+            `<a class="text-link pressable" href="${PAGE_URLS.briz}">Краски Бриз <span aria-hidden="true">→</span></a>`)}
           <div class="briz-teaser__grid">
             ${['art-beton', 'corrosione', 'metalli'].map((slug) => {
               const g = briz.groups.find((x) => x.slug === slug);
-              return `<a class="briz-teaser__card pressable" href="#/briz#briz-${slug}">
+              return `<a class="briz-teaser__card pressable" href="${PAGE_URLS.briz}#briz-${slug}">
                 ${responsiveImg(g.gallery[0], g.title, { sizes: SIZES.brizTeaser })}
                 <span class="briz-teaser__body"><strong>${esc(g.title)}</strong><span>от ${rub(g.priceFrom)} / м² · ${g.variants} ${plural(g.variants, 'вариант', 'варианта', 'вариантов')}</span></span>
               </a>`;
@@ -386,7 +402,7 @@
       <section class="section section--tight">
         <div class="container">
           ${sectionHead('03', 'Материалы', 'Товары в шоуруме', 'Краски, грунты, декоративные штукатурки и защитные составы — можно посмотреть, потрогать и заколеровать на месте.',
-            `<a class="text-link pressable" href="#/catalog">Весь каталог <span aria-hidden="true">→</span></a>`)}
+            `<a class="text-link pressable" href="${PAGE_URLS.catalog}">Весь каталог <span aria-hidden="true">→</span></a>`)}
           <div class="grid-4 compact-card-grid">${products.slice(0, 4).map((p) => productCard(p, 3, true)).join('')}</div>
         </div>
       </section>
@@ -394,7 +410,7 @@
       <section class="section section--tight">
         <div class="container">
           ${sectionHead('04', 'Подборка', 'Начать с этих эффектов', 'Шесть направлений с разной фактурой и характером поверхности.',
-            `<a class="text-link pressable" href="#/effects">Смотреть каталог <span aria-hidden="true">→</span></a>`)}
+            `<a class="text-link pressable" href="${PAGE_URLS.effects}">Смотреть каталог <span aria-hidden="true">→</span></a>`)}
           <div class="grid-3 compact-card-grid">${picks.map((e) => effectCard(e, 3, false, true)).join('')}</div>
         </div>
       </section>
@@ -422,11 +438,16 @@
   function effectsPage(initialSearch = '') {
     return `
       <section class="page-head"><div class="container">
-        <p class="eyebrow">Каталог эффектов · ${effects.length} ${plural(effects.length, 'эффект', 'эффекта', 'эффектов')}</p>
-        <h1 class="display">Декоративные покрытия</h1>
-        <p class="lead">Фактура, система материалов и технологическая карта для каждого эффекта. Материалы со ссылкой ведут на карточки товаров Стокдекора.</p>
+        <nav class="breadcrumbs" aria-label="Навигация"><a href="/">Главная</a><span>/</span><span>Эффекты</span></nav>
+        <p class="eyebrow">Каталог · ${effects.length} эффектов San Marco · ${briz.groups.length} направлений Краски Бриз</p>
+        <h1 class="display">Эффекты декоративных покрытий</h1>
+        <p class="lead">Два бренда в одном разделе: итальянские фактуры San Marco и российские системы Краски Бриз. Выберите бренд, чтобы подобрать покрытие, посмотреть технологическую карту и материалы.</p>
+        <div class="brand-tabs" role="tablist" aria-label="Бренды">
+          <button class="brand-tab pressable is-active" type="button" role="tab" id="brand-tab-sanmarco" aria-controls="brand-panel-sanmarco" aria-selected="true" data-brand-tab="sanmarco">San Marco <span>${effects.length} эффектов</span></button>
+          <button class="brand-tab pressable" type="button" role="tab" id="brand-tab-briz" aria-controls="brand-panel-briz" aria-selected="false" data-brand-tab="briz">Краски Бриз <span>${briz.groups.length} направлений</span></button>
+        </div>
       </div></section>
-      <section class="container grid-section">
+      <section class="container grid-section" id="brand-panel-sanmarco" role="tabpanel" aria-labelledby="brand-tab-sanmarco" data-brand-panel="sanmarco">
         <div class="toolbar">
           <label class="search"><input type="search" data-effect-search value="${esc(initialSearch)}" placeholder="Найти по названию или эффекту" aria-label="Поиск по эффектам"></label>
           <div class="chips" data-effect-filters>${families.map((f) => `<button class="chip pressable ${f === 'all' ? 'is-active' : ''}" type="button" data-family="${esc(f)}">${f === 'all' ? 'Все' : esc(f)}</button>`).join('')}</div>
@@ -434,6 +455,26 @@
         </div>
         <div class="grid-3 compact-card-grid" data-effect-grid></div>
         <div class="toolbar" data-effect-more-wrap hidden><button class="button pressable" type="button" data-effect-more>Показать ещё</button></div>
+        <div class="detail-actions"><a class="button pressable" href="${PAGE_URLS.sanmarco}">San Marco: материалы и выкрасы</a><a class="button pressable" href="${PAGE_URLS.catalog}">Все материалы</a></div>
+      </section>
+      <section class="container grid-section" id="brand-panel-briz" role="tabpanel" aria-labelledby="brand-tab-briz" data-brand-panel="briz" hidden>
+        <div class="brand-panel__head">
+          <div><p class="eyebrow">Краски Бриз · Россия</p><h2 class="h2">Фактуры Краски Бриз</h2><p class="lead">Бетон, ржавчина, металлы, шёлк, камень, замша, микробетон и мебель — 9 направлений с ценами и образцами в шоуруме.</p></div>
+          <a class="button pressable" href="${PAGE_URLS.briz}">Вся линейка и цены</a>
+        </div>
+        <div class="grid-3 compact-card-grid briz-effects-grid">
+          ${briz.groups.map((g) => `
+            <a class="card reveal pressable" href="${PAGE_URLS.briz}#briz-${esc(g.slug)}">
+              <div class="card__media">${responsiveImg(g.gallery[0], g.title, { sizes: SIZES.card3 })}</div>
+              <div class="card__body">
+                <span class="card__kicker">Краски Бриз · ${esc(g.surfaces)}</span>
+                <h3 class="card__title">${esc(g.title)}</h3>
+                <p class="card__copy">${esc(cut(g.description, 110))}</p>
+                <div class="card__foot"><span class="price">${esc(brizPriceLabel(g))}</span><span class="card__arrow" aria-hidden="true">→</span></div>
+              </div>
+            </a>`).join('')}
+        </div>
+        <div class="detail-actions"><a class="button pressable" href="${PAGE_URLS.briz}">Подробнее о Краски Бриз</a><a class="button pressable" href="/effekty/kraski-briz/mikrotsement/">Микроцемент</a></div>
       </section>`;
   }
 
@@ -442,7 +483,7 @@
     if (!p) return notFound();
     return `
       <section class="detail-head"><div class="container">
-        <nav class="breadcrumbs" aria-label="Навигация"><a href="#/">Главная</a><span>/</span><a href="#/catalog">Материалы</a><span>/</span><span>${esc(p.name)}</span></nav>
+        <nav class="breadcrumbs" aria-label="Навигация"><a href="/">Главная</a><span>/</span><a href="${PAGE_URLS.catalog}">Материалы</a><span>/</span><span>${esc(p.name)}</span></nav>
       </div></section>
       <section class="container detail-layout">
         <div class="reveal detail-media">
@@ -468,7 +509,7 @@
             ${p.sanmarco.steps && p.sanmarco.steps.length ? `<div class="tech-map"><p class="eyebrow">Как наносить</p>${p.sanmarco.steps.map((s, i) => `<div class="tech-step"><span class="tech-step__num">${String(i + 1).padStart(2, '0')}</span><div><strong>${esc(s.title || '')}</strong><p>${esc(tidy(s.text || ''))}</p></div></div>`).join('')}</div>` : ''}
             ${p.sanmarco.docs && p.sanmarco.docs.length ? `<div class="product-block docs-list"><p class="eyebrow">Документация</p>${p.sanmarco.docs.map((d) => `<a class="material-link pressable" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.title)}</a>`).join('')}</div>` : ''}
           ` : ''}
-          <div class="detail-actions">${callButton('Позвонить', 'button--accent')}${button('Приехать в шоурум', '#/showroom')}</div>
+          <div class="detail-actions">${callButton('Позвонить', 'button--accent')}${button('Приехать в шоурум', PAGE_URLS.showroom)}</div>
           <p class="disclaimer">Цены, фасовки и характеристики перенесены из каталога Стокдекора и каталога San Marco. Актуальные цены и наличие уточняйте в шоуруме или по телефону +7 495 109-29-77.</p>
         </div>
       </section>`;
@@ -481,7 +522,7 @@
 
     return `
       <section class="detail-head"><div class="container">
-        <nav class="breadcrumbs" aria-label="Навигация"><a href="#/">Главная</a><span>/</span><a href="#/effects">Эффекты</a><span>/</span><span>${esc(e.title)}</span></nav>
+        <nav class="breadcrumbs" aria-label="Навигация"><a href="/">Главная</a><span>/</span><a href="${PAGE_URLS.effects}">Эффекты</a><span>/</span><span>${esc(e.title)}</span></nav>
       </div></section>
       <section class="container detail-layout">
         <div class="reveal detail-media">
@@ -498,7 +539,7 @@
             ${e.specs.finish ? `<li><span>Финиш</span><span>${esc(e.specs.finish)}</span></li>` : ''}
           </ul>` : ''}
           <div class="tools-row">${e.tools.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
-          <div class="detail-actions">${callButton('Позвонить', 'button--accent')}${button('Приехать в шоурум', '#/showroom')}</div>
+          <div class="detail-actions">${callButton('Позвонить', 'button--accent')}${button('Приехать в шоурум', PAGE_URLS.showroom)}</div>
 
           <div class="tech-map">
             <p class="eyebrow">Технологическая карта</p>
@@ -508,7 +549,7 @@
                 <div>
                   <p>${esc(tidy(s.text))}</p>
                   ${s.materialSlug
-                    ? `<a class="material-link pressable" href="#/product/${encodeURIComponent(s.materialSlug)}">${esc(s.materialName || 'Материал')}</a>`
+                    ? `<a class="material-link pressable" href="${productUrl(s.materialSlug)}">${esc(s.materialName || 'Материал')}</a>`
                     : s.materialName ? `<span class="material-plain">${esc(s.materialName)} · уточните в шоуруме</span>` : ''}
                 </div>
               </div>`).join('')}
@@ -534,6 +575,8 @@
     const groups = briz.groups;
     return `
       <section class="page-head"><div class="container">
+        <nav class="breadcrumbs" aria-label="Навигация"><a href="/">Главная</a><span>/</span><a href="${PAGE_URLS.effects}">Эффекты</a><span>/</span><span>Краски Бриз</span></nav>
+        <nav class="brand-switch" aria-label="Бренды"><a href="${PAGE_URLS.effects}">Все эффекты</a><a class="is-active" href="${PAGE_URLS.briz}">Краски Бриз</a><a href="${PAGE_URLS.sanmarco}">San Marco</a></nav>
         <p class="eyebrow">Краски Бриз · с ${briz.brand.since} года · ${esc(briz.brand.city)}</p>
         <h1 class="display">Краски Бриз</h1>
         <p class="lead">${esc(briz.brand.motto)} Российские декоративные системы: бетон, ржавчина, металлы, ткани, камень, замша и мебель. В Стокдекоре — образцы, колеровка и мастера.</p>
@@ -585,7 +628,7 @@
                 </div>
                 <div class="detail-actions">
                   ${callButton('Записаться на мастер-класс', 'button--accent')}
-                  ${button('Смотреть эффекты San Marco', '#/effects')}
+                  ${button('Смотреть эффекты San Marco', PAGE_URLS.effects)}
                 </div>
               </div>
             </div>
@@ -609,6 +652,8 @@
     ];
     return `
       <section class="page-head"><div class="container">
+        <nav class="breadcrumbs" aria-label="Навигация"><a href="/">Главная</a><span>/</span><a href="${PAGE_URLS.effects}">Эффекты</a><span>/</span><span>San Marco</span></nav>
+        <nav class="brand-switch" aria-label="Бренды"><a href="${PAGE_URLS.effects}">Все эффекты</a><a href="${PAGE_URLS.briz}">Краски Бриз</a><a class="is-active" href="${PAGE_URLS.sanmarco}">San Marco</a></nav>
         <p class="eyebrow">San Marco · Италия · с 1962 года</p>
         <h1 class="display">San Marco</h1>
         <p class="lead">Итальянские декоративные покрытия для стен и интерьеров: венецианские штукатурки, минеральные фактуры, металлы и перламутр. В Стокдекоре — образцы, выкрасы, колеровка и нанесение.</p>
@@ -629,7 +674,7 @@
 
       <section class="section section--tight"><div class="container">
         ${sectionHead('01', 'Эффекты San Marco', 'Фактуры по направлениям', 'Откройте направление, чтобы посмотреть готовые эффекты с технологическими картами.',
-          `<a class="text-link pressable" href="#/effects">Все эффекты <span aria-hidden="true">→</span></a>`)}
+          `<a class="text-link pressable" href="${PAGE_URLS.effects}">Все эффекты <span aria-hidden="true">→</span></a>`)}
         <div class="briz-groups briz-groups--sanmarco">
           ${fams.map((family, fi) => {
             const list = effects.filter((e) => e.family === family);
@@ -653,7 +698,7 @@
 
       <section class="section section--tight"><div class="container">
         ${sectionHead('02', 'Материалы San Marco', 'Товары в каталоге', 'Нажмите на карточку, чтобы открыть описание, фасовки, характеристики и документы.',
-          `<a class="text-link pressable" href="#/catalog">Весь каталог <span aria-hidden="true">→</span></a>`)}
+          `<a class="text-link pressable" href="${PAGE_URLS.catalog}">Весь каталог <span aria-hidden="true">→</span></a>`)}
         <div class="grid-4 compact-card-grid">${products.map((p) => productCard(p, 3, true)).join('')}</div>
       </div></section>
 
@@ -671,7 +716,7 @@
     return `
       <section class="page-head"><div class="container">
         <p class="eyebrow">Контакты · Москва и Киров</p>
-        <h1 class="display">Шоурум</h1>
+        <h1 class="display">Шоурум декоративных покрытий</h1>
         <p class="lead">Приезжайте без записи: посмотрите образцы, выберите цвет, закажите колеровку и обсудите ремонт с нашими мастерами. Мы работаем в двух филиалах — в Москве и Кирове.</p>
       </div></section>
       <section class="section section--tight"><div class="container branches-grid">
@@ -721,7 +766,7 @@
     return `<section class="page-head"><div class="container">
       <p class="eyebrow">404</p><h1 class="display">Страница не найдена</h1>
       <p class="lead">Возможно, ссылка устарела. Вернитесь на главную или откройте каталог.</p>
-      <div class="detail-actions">${button('На главную', '#/')}${button('Каталог', '#/catalog')}</div>
+      <div class="detail-actions">${button('На главную', PAGE_URLS.home)}${button('Каталог', PAGE_URLS.catalog)}</div>
     </div></section>`;
   }
 
@@ -794,7 +839,8 @@
   }
 
   function updateNav(name) {
-    const key = name === 'effect' || name === 'solution' ? 'effects' : name === 'product' ? 'catalog' : name;
+    const map = { effect: 'effects', solution: 'effects', sanmarco: 'effects', briz: 'effects', microcement: 'effects', venetian: 'effects', product: 'catalog', article: 'articles', 'showroom-moskva': 'showroom', 'showroom-kirov': 'showroom' };
+    const key = map[name] || name;
     document.querySelectorAll('[data-nav]').forEach((link) => link.classList.toggle('is-active', link.dataset.nav === key));
   }
 
@@ -1240,6 +1286,26 @@
   }
 
   function bindEffects() {
+    const tabs = [...app.querySelectorAll('[data-brand-tab]')];
+    const panels = [...app.querySelectorAll('[data-brand-panel]')];
+    const activateBrand = (key) => {
+      tabs.forEach((tab) => {
+        const active = tab.dataset.brandTab === key;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', String(active));
+      });
+      panels.forEach((panel) => { panel.hidden = panel.dataset.brandPanel !== key; });
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => activateBrand(tab.dataset.brandTab));
+      tab.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+        event.preventDefault();
+        const next = tabs[(i + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+        next.focus();
+        activateBrand(next.dataset.brandTab);
+      });
+    });
     const search = app.querySelector('[data-effect-search]');
     const grid = app.querySelector('[data-effect-grid]');
     const count = app.querySelector('[data-effect-count]');
@@ -1247,7 +1313,7 @@
     const more = app.querySelector('[data-effect-more]');
     if (!search || !grid) return;
     let family = 'all';
-    effectLimit = 18;
+    effectLimit = effects.length;
     const filtered = () => {
       const term = search.value.trim().toLowerCase();
       return effects.filter((e) => (family === 'all' || e.family === family) && `${e.title} ${e.family} ${e.tools.join(' ')} ${e.tags.join(' ')}`.toLowerCase().includes(term));
@@ -1261,9 +1327,9 @@
       if (more) more.textContent = `Показать ещё · осталось ${remaining}`;
       if (revealObserver) grid.querySelectorAll('.reveal').forEach((n) => revealObserver.observe(n));
     }
-    search.addEventListener('input', () => { effectLimit = 18; update(); });
+    search.addEventListener('input', () => { effectLimit = effects.length; update(); });
     app.querySelectorAll('[data-effect-filters] .chip').forEach((chip) => chip.addEventListener('click', () => {
-      family = chip.dataset.family; effectLimit = 18;
+      family = chip.dataset.family; effectLimit = effects.length;
       app.querySelectorAll('[data-effect-filters] .chip').forEach((c) => c.classList.toggle('is-active', c === chip));
       update();
     }));
@@ -1374,8 +1440,6 @@
     });
     window.addEventListener('scroll', () => header.classList.toggle('is-scrolled', window.scrollY > 24), { passive: true });
     header.classList.toggle('is-scrolled', window.scrollY > 24);
-    window.addEventListener('hashchange', render);
-    window.addEventListener('popstate', render);
   }
 
   function openMenu() {
@@ -1460,7 +1524,7 @@
       <p class="detail-copy">${esc(p.description)}</p>
       <div class="price-block"><strong>от ${rub(p.priceFrom)}</strong></div>
       <table class="price-table"><tbody>${p.prices.map((x) => `<tr><td>${esc(x.pack)}</td><td>${rub(x.price)}</td></tr>`).join('')}</tbody></table>
-      <div class="detail-actions">${callButton('Позвонить', 'button--accent')}<a class="button pressable" href="#/product/${encodeURIComponent(p.slug)}">Открыть карточку</a></div>`;
+      <div class="detail-actions">${callButton('Позвонить', 'button--accent')}<a class="button pressable" href="${productUrl(p.slug)}">Открыть карточку</a></div>`;
     showSheet();
     sheet.querySelectorAll('a:not([data-call])').forEach((a) => a.addEventListener('click', () => closeSheet(true)));
   }
@@ -1477,6 +1541,83 @@
   }
   function finishSheetClose() { sheet.inert = true; sheet.setAttribute('aria-hidden', 'true'); sheetScrim.hidden = true; }
 
+  function legacyHashTarget(hash = location.hash) {
+    if (!hash || !hash.startsWith('#/')) return '';
+    const raw = hash.replace(/^#/, '');
+    const [pathAndQuery, anchor = ''] = raw.split('#');
+    const [pathPart] = pathAndQuery.split('?');
+    const parts = pathPart.split('/').filter(Boolean);
+    const name = parts[0] || 'home';
+    const param = parts[1] ? decodeParam(parts[1]) : '';
+    const anchorSuffix = anchor ? `#${anchor}` : '';
+    switch (name) {
+      case 'home': return PAGE_URLS.home;
+      case 'effects': case 'solutions': return PAGE_URLS.effects;
+      case 'catalog': return PAGE_URLS.catalog;
+      case 'sanmarco': return PAGE_URLS.sanmarco;
+      case 'briz': return PAGE_URLS.briz + anchorSuffix;
+      case 'showroom': return PAGE_URLS.showroom;
+      case 'product': {
+        const p = productBySlug(param);
+        return p ? productUrl(p.slug) : '/404.html';
+      }
+      case 'effect': case 'solution': {
+        const e = effectById(param);
+        return e ? effectUrl(e.id) : '/404.html';
+      }
+      default: return '/404.html';
+    }
+  }
+
+  function legacyPathTarget(pathname = location.pathname) {
+    if (!/\.html$/i.test(pathname)) return '';
+    const file = pathname.split('/').pop().toLowerCase();
+    if (file === 'index.html' || file === '404.html') return '';
+    if (file === 'effekty.html') return PAGE_URLS.effects;
+    if (file === 'materialy.html') return PAGE_URLS.catalog;
+    if (file === 'sanmarco.html') return PAGE_URLS.sanmarco;
+    if (file === 'kraski-briz.html') return PAGE_URLS.briz;
+    if (file === 'showroom.html') return PAGE_URLS.showroom;
+    if (file === 'showroom-moskva.html') return '/showroom/moskva/';
+    if (file === 'showroom-kirov.html') return '/showroom/kirov/';
+    if (file === 'mikrotsement.html') return '/effekty/kraski-briz/mikrotsement/';
+    if (file === 'venetsianskaya-shtukatura.html') return '/effekty/venetsianskaya-shtukatura/';
+    if (file === 'ceny.html') return '/ceny/';
+    const em = file.match(/^effekt-(.+)\.html$/);
+    if (em) return effectById(em[1]) ? effectUrl(em[1]) : '/404.html';
+    const pm = file.match(/^material-(.+)\.html$/);
+    if (pm) return productBySlug(pm[1]) ? productUrl(pm[1]) : '/404.html';
+    return '';
+  }
+
+  function bindStaticPage(route) {
+    const name = route && route.name ? route.name : 'home';
+    runGalleryCleanups();
+    bindPage(name);
+    updateNav(name);
+    const hash = location.hash;
+    if (hash && !hash.startsWith('#/')) {
+      const anchor = decodeParam(hash.slice(1));
+      if (anchor) scrollToAnchor(anchor);
+    }
+  }
+
   initChrome();
-  render();
+  if (window.__FORCE_SPA__) {
+    window.addEventListener('hashchange', render);
+    window.addEventListener('popstate', render);
+    render();
+  } else {
+    const legacyTarget = legacyHashTarget() || legacyPathTarget();
+    if (legacyTarget) {
+      location.replace(legacyTarget);
+    } else if (window.__PAGE_ROUTE__) {
+      bindStaticPage(window.__PAGE_ROUTE__);
+    } else if (app.children.length) {
+      bindStaticPage({ name: document.body.dataset.page || 'home' });
+    } else {
+      window.addEventListener('hashchange', render);
+      render();
+    }
+  }
 })();
